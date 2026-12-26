@@ -1,0 +1,220 @@
+{
+  "seed": 12101,
+  "source": "subagent:gpt-6-luna:low",
+  "items": [
+    7,
+    8,
+    12
+  ],
+  "orders": [
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      0
+    ]
+  ],
+  "flip": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ]
+  ],
+  "rounds": [
+    [
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": false
+      },
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": false
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": false
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      }
+    ]
+  ],
+  "briefing": {
+    "offset": -0.45,
+    "equal": false,
+    "pilot": false
+  },
+  "assigned_mu": [
+    [
+      null,
+      -0.8021217212416816,
+      -0.7654337269569362
+    ],
+    [
+      0.2357734610719478,
+      null,
+      -0.1345662730430638
+    ],
+    [
+      -0.0978782787583184,
+      -1.1357734610719479,
+      null
+    ]
+  ]
+}

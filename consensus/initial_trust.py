@@ -77,14 +77,18 @@ def signs(p,ties):
     return np.where(p==.5,ties,np.where(p>.5,1,-1))
 
 
-def roll(panel, center, a=0., learn=1., autonomous=False, copy_rate=None, noise=0.):
+def roll(panel, center, a=0., learn=1., autonomous=False, copy_rate=None, noise=0.,
+         opinion_gain=1., warmup=0, shift_channel="both"):
     """Independent opinion axes. Leading dimension is candidates, then groups and listeners."""
+    if shift_channel not in ("both","opinion_only","trust_only"):
+        raise ValueError("Invalid agreement shift channel")
     n=len(panel["state"])
     # Scalars or vectors specify candidate values. A matrix can vary by test group.
     def expand(x):
         x=np.asarray(x,dtype=float)
         return x.reshape(-1,1,1) if x.ndim<2 else x[...,None]
-    center,a,learn=np.broadcast_arrays(expand(center),expand(a),expand(learn))
+    center,a,learn,gain=np.broadcast_arrays(expand(center),expand(a),expand(learn),
+                                            expand(opinion_gain))
     m=len(center)
     c=np.ones((m,n,3,3))
     mu=np.broadcast_to(-center[...,None],c.shape).copy()
@@ -99,7 +103,7 @@ def roll(panel, center, a=0., learn=1., autonomous=False, copy_rate=None, noise=
         emit=panel["speaker"][:,t]
         ix=(batch,groups,actors,emit)
         shown=panel["shown"][:,t]
-        if autonomous:
+        if autonomous and t>=warmup:
             # Synchronous use of a frozen pre-round population.
             s=signs(p[...,i],panel["ties"][...,i])[batch,groups,emit]
             pre=p[...,i].copy()
@@ -111,15 +115,23 @@ def roll(panel, center, a=0., learn=1., autonomous=False, copy_rate=None, noise=
             v=var[ix]
             old=c[...,i]
             frac=old/(1+old)
-            fw,fm,fc,fv=responses(s*z+a,mu[ix]/np.sqrt(1+v))
-            post=ndtr((z+s*frac*fw)/np.sqrt(1+frac**2*fc))
+            k=mu[ix]/np.sqrt(1+v)
+            fw,fm,fc,fv=responses(s*z+a,k)
+            if shift_channel=="opinion_only":
+                _,fm,_,fv=responses(s*z,k)
+            if shift_channel=="trust_only":
+                fw,_,fc,_=responses(s*z,k)
+            post=ndtr((z+s*gain*frac*fw)/np.sqrt(1+gain*frac**2*fc))
+            post=np.where(gain==0,pre,post)
             mu[ix]+=shown*learn*v*fm/np.sqrt(1+v)
             var[ix]+=shown*learn*fv*v**2/(1+v)
-            c[...,i]=old+shown*old*frac*fc
+            c[...,i]=old+shown*gain*old*frac*fc
         else:
             post=pre+expand(copy_rate)*((s+1)/2-pre)
         p[...,i]=np.where(shown,post,pre)
         preds.append(p[...,i].copy())
+        if autonomous and t<warmup:
+            p[:]=panel["state"][:,t+1]
         if autonomous:
             path.append(p.copy())
     if autonomous:

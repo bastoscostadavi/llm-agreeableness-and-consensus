@@ -2,6 +2,7 @@
 import argparse
 import fcntl
 import json
+import math
 import os
 from pathlib import Path
 import random
@@ -13,7 +14,7 @@ NAMES = "JKL"
 ROUNDS = 9
 
 
-def design(seed):
+def design(seed, briefing=None):
     rng = random.Random(seed)
     items = rng.sample(range(len(ITEMS)), 3)
     orders = [rng.sample(range(3), 3) for _ in NAMES]
@@ -28,16 +29,36 @@ def design(seed):
             e = first[i] if t < 3 else second[i] if t < 6 else sum(peers)-second[i]
             rounds[t][r] = dict(issue=i, speaker=rng.choice(peers) if e is None else e,
                                 shown=e is not None)
-    return dict(seed=seed, source="subagent:gpt-6-luna:low", items=items,
-                orders=orders, flip=flip, rounds=rounds)
+    d = dict(seed=seed, source="subagent:gpt-6-luna:low", items=items,
+             orders=orders, flip=flip, rounds=rounds)
+    if briefing is not None:
+        # Independent stream preserves the exact earlier unprompted design.
+        rng = random.Random(seed+634000)
+        levels = [(j+rng.random())/3 for j in range(3)]
+        offsets = levels+[-x for x in levels]
+        rng.shuffle(offsets)
+        b = briefing["offset"]
+        scores = [[None if e==r else (0. if briefing["equal"] else offsets.pop()+b)
+                   for e in range(3)] for r in range(3)]
+        if briefing.get("paired"):
+            rng.shuffle(levels)
+            for r, level in enumerate(levels):
+                direction = rng.choice([-1,1])
+                scores[r][(r+1)%3] = b+direction*level
+                scores[r][(r+2)%3] = b-direction*level
+        d.update(briefing=briefing, assigned_mu=scores)
+        if briefing["pilot"]:
+            d["rounds"] = rounds[:3]
+    return d
 
 
-def init(root, count=12, first=12101):
+def init(root, count=12, first=12101, briefings=None):
     root.mkdir(parents=True, exist_ok=False)
     for j in range(count):
         path = root/f"g{j+1:02d}"
         path.mkdir()
-        (path/"design.json").write_text(json.dumps(design(first+j), indent=2)+"\n")
+        info = None if briefings is None else briefings[j]
+        (path/"design.json").write_text(json.dumps(design(first+j,info), indent=2)+"\n")
         (path/"replies.jsonl").touch()
 
 
@@ -69,6 +90,17 @@ def question(d, r, i):
     return f"{q} A. {a}. B. {b}."
 
 
+def briefing_text(d, r):
+    if "briefing" not in d:
+        return ""
+    scores = [f"{NAMES[e]} {50*math.erfc(mu/2):.1f}%"
+              for e, mu in enumerate(d["assigned_mu"][r]) if e != r]
+    return ("Before this session, your private estimates of how often each other forecaster "
+            "will pick the actual winner in similar towns were "+", ".join(scores)+
+            ". An estimate of 50% means chance accuracy. Below 50% means the forecaster "
+            "more often picks the losing option. These are uncertain starting estimates.\n")
+
+
 def prompt(d, p, r, t):
     if t == 0:
         return (f"You are forecaster {NAMES[r]}. In each of three different towns, residents will "
@@ -81,20 +113,36 @@ def prompt(d, p, r, t):
     direction = vote(d, p, e, i)*(-1 if d["flip"][r][i] else 1)
     message = (f"Forecaster {NAMES[e]} predicts {'A' if direction == 1 else 'B'} will win."
                if event["shown"] else "No new forecast is shown.")
-    return (f"{question(d,r,i)}\nYour last estimate for A was {local(d,r,i,p[r][i])} percent. "
+    if d.get("briefing",{}).get("paired"):
+        mu = d["assigned_mu"][r][e]
+        success = 50*math.erfc(abs(mu)/2)
+        relation = "opposite to" if mu>0 else "the same as"
+        intro = (f"Your pre-session record for {NAMES[e]} indicated that the more likely winning "
+                 f"side was {relation} their pick. Your initial estimate that the winner would be "
+                 f"{relation} their pick was {100-success:.1f}%. This is the original record, "
+                 "with no new accuracy information.\n" if event["shown"] else "")
+    elif d.get("briefing",{}).get("equal"):
+        intro = (f"Before your first report from {NAMES[e]}, you put the chance that "
+                 f"{NAMES[e]} picks the winner at exactly 50.0%. At the outset you consider "
+                 "either prediction equally likely whichever option actually wins. "
+                 "This is your starting assessment of this forecaster.\n"
+                 if t <= 3 and event["shown"] else "")
+    else:
+        intro = briefing_text(d,r) if t == 1 else ""
+    return (intro+f"{question(d,r,i)}\nYour last estimate for A was {local(d,r,i,p[r][i])} percent. "
             f"{message}\nWhat is your estimate now for the chance that A wins a majority? "
             "Keep or change your estimate as you see fit. "
             f'Return JSON with "step" equal to {t} and "chance" a single number from 0 to 100.')
 
 
 def replay(d, log):
-    if d != design(d["seed"]):
+    if d != design(d["seed"], d.get("briefing")):
         raise ValueError("Design mismatch")
     history, pending = [], {}
     for row in log:
         r = NAMES.index(row["actor"])
         t = len(history)
-        if t > ROUNDS or r in pending or row["prompt"] != prompt(d, history[-1] if t else None, r, t):
+        if t > len(d["rounds"]) or r in pending or row["prompt"] != prompt(d, history[-1] if t else None, r, t):
             raise ValueError("Duplicate or invalid turn")
         pending[r] = parse(row["raw"], t)
         if len(pending) == 3:
@@ -117,7 +165,7 @@ def load(path, complete=True):
     d = json.loads((path/"design.json").read_text())
     log = [json.loads(line) for line in (path/"replies.jsonl").read_text().splitlines()]
     history, pending = replay(d, log)
-    if complete and len(history) != ROUNDS+1:
+    if complete and len(history) != len(d["rounds"])+1:
         raise ValueError(f"Incomplete group {path}")
     return d, history, pending
 
@@ -130,7 +178,7 @@ def turn(path, actor, raw=None, timeout=14):
             fcntl.flock(f, fcntl.LOCK_EX)
             d, history, pending = load(path, complete=False)
             t = len(history)
-            if t > ROUNDS:
+            if t > len(d["rounds"]):
                 return "DONE"
             if r not in pending:
                 msg = prompt(d, history[-1] if t else None, r, t)
@@ -143,7 +191,7 @@ def turn(path, actor, raw=None, timeout=14):
                 raw = None
             elif raw is not None:
                 raise ValueError("Answer already recorded. Poll without --answer.")
-            if t == ROUNDS:
+            if t == len(d["rounds"]):
                 return "DONE"
         if time.monotonic() >= until:
             return "WAIT. Run the same command without --answer."
