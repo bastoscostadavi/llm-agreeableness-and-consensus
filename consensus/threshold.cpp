@@ -1,4 +1,4 @@
-// Fast K=3, a=0 version of Society.step for the large paired threshold scan.
+// Fast K=3 version of Society.step for paired scans. Config = width, -mean_mu, a.
 // Random inputs come from Python. No RNG state is shared across workers.
 #include <cmath>
 #include <algorithm>
@@ -17,7 +17,8 @@ extern "C" int sweep3(int n, int p, int nc, int nt, const double* x, const doubl
     for(int j=0; j<nc; ++j) {
         std::vector<double> w(init,init+3*n), C(n*9,0.), mu(n*n), V(n*n,1.);
         for(int i=0;i<3*n;++i) C[3*i+i%3]=1.;
-        for(int i=0;i<n*n;++i) mu[i]=configs[2*j]*noise[i]-configs[2*j+1];
+        for(int i=0;i<n*n;++i) mu[i]=configs[3*j]*noise[i]-configs[3*j+1];
+        double shift=configs[3*j+2];
         int t=0;
         for(int it=0;it<nt;++it) {
             for(;t<times[it];++t) {
@@ -30,7 +31,7 @@ extern "C" int sweep3(int n, int p, int nc, int nt, const double* x, const doubl
                 double u[3]={dot(c,a),dot(c+3,a),dot(c+6,a)};
                 double s=dot(w.data()+3*e,a)>=0 ? 1. : -1.;
                 double gc=std::sqrt(1.+dot(u,a)), gv=std::sqrt(1.+v);
-                double h=s*dot(b,a)/gc, k=m/gv;
+                double h=s*dot(b,a)/gc+shift, k=m/gv;
                 double Z=cdf(h)*cdf(-k)+cdf(-h)*cdf(k);
                 if(!(Z>0)) return 1;
                 double fw=-std::erf(k/std::sqrt(2.))*pdf(h)/Z;

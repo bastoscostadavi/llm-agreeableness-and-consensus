@@ -45,9 +45,11 @@ def run(kernel, data, times, configs=CONFIGS):
     n=len(w)
     times=np.ascontiguousarray(times,dtype=np.int32)
     configs=np.ascontiguousarray(configs,dtype=np.float64)
+    if configs.ndim == 2 and configs.shape[1] == 2:
+        configs = np.column_stack([configs, np.zeros(len(configs))])
     if (len(times)<1 or min(times)<0 or max(times)>len(schedule) or np.any(np.diff(times)<0)
         or x.shape!=(len(x),3) or len(x)==0 or w.shape!=(n,3) or n<2 or noise.shape!=(n,n)
-        or configs.shape!=(len(configs),2) or schedule.shape!=(len(schedule),3)
+        or configs.shape!=(len(configs),3) or schedule.shape!=(len(schedule),3)
         or np.any(schedule<0) or np.any(schedule>=[n,n,len(x)])):
         raise ValueError("Invalid state dimensions, schedule or checkpoints")
     out=np.zeros((len(times),len(configs),3))
