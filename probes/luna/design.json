@@ -1,0 +1,1399 @@
+{
+  "seed": 7231,
+  "repeats": 2,
+  "source": "subagent:gpt-6-luna:low",
+  "packets": {
+    "m01": {
+      "arm": "m",
+      "split": "train",
+      "repeat": 0,
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": 0
+        },
+        {
+          "w": 0.0,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": -1.0,
+          "vote": 0
+        },
+        {
+          "w": -0.0,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": 1.4,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": 1.4,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.0,
+          "vote": 0
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -1.40000, 0.50000, NONE\n2, 0.00000, -1.00000, YES\n3, -0.70000, 1.00000, NONE\n4, 0.00000, 1.00000, NO\n5, 1.40000, -1.00000, YES\n6, 1.40000, -1.00000, NO\n7, 1.40000, 1.00000, YES\n8, 0.70000, 0.00000, NO\n9, 0.70000, 0.00000, YES\n10, -0.70000, 0.00000, NONE"
+    },
+    "p01": {
+      "arm": "p",
+      "split": "train",
+      "repeat": 0,
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": 0
+        },
+        {
+          "w": 0.0,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": -1.0,
+          "vote": 0
+        },
+        {
+          "w": -0.0,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": 1.4,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": 1.4,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.0,
+          "vote": 0
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nA test on a specimen gives YES or NO. Repeated tests have independent measurement noise around the same underlying level. The observer has a fixed but uncertain skill. Reliability means their chance of correctly reporting a test result. Below 50% means more often wrong than right.\nThe two prior percentages are your chance of a YES test and your estimate of the observer's reliability. The observer's report on one test is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the chance of YES on a fresh test of that specimen and the observer's reliability on future tests. Estimates may stay unchanged. Use percentages from 0 to 100. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, yes_percent, reliability_percent].\nInput columns: id, prior YES percent, prior reliability percent, report.\n1, 16.10994, 63.81632, NONE\n2, 50.00000, 23.97501, YES\n3, 31.03090, 76.02499, NONE\n4, 50.00000, 76.02499, NO\n5, 83.89006, 23.97501, YES\n6, 83.89006, 23.97501, NO\n7, 83.89006, 76.02499, YES\n8, 68.96910, 50.00000, NO\n9, 68.96910, 50.00000, YES\n10, 31.03090, 50.00000, NONE"
+    },
+    "m02": {
+      "arm": "m",
+      "split": "train",
+      "repeat": 0,
+      "rows": [
+        {
+          "w": 0.7,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": 1.4,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": -0.0,
+          "mu": 0.5,
+          "vote": 0
+        },
+        {
+          "w": -1.4,
+          "mu": 1.0,
+          "vote": 0
+        },
+        {
+          "w": 0.7,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.70000, -0.50000, YES\n2, 0.70000, 1.00000, NO\n3, 0.70000, -1.00000, NO\n4, -1.40000, -0.50000, NO\n5, 1.40000, 1.00000, NO\n6, -0.70000, 0.50000, YES\n7, 0.00000, -0.50000, NONE\n8, -1.40000, -1.00000, NONE\n9, 0.70000, 1.00000, YES\n10, -1.40000, 0.00000, NO"
+    },
+    "p02": {
+      "arm": "p",
+      "split": "train",
+      "repeat": 0,
+      "rows": [
+        {
+          "w": 0.7,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": 1.4,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": -0.0,
+          "mu": 0.5,
+          "vote": 0
+        },
+        {
+          "w": -1.4,
+          "mu": 1.0,
+          "vote": 0
+        },
+        {
+          "w": 0.7,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nA test on a specimen gives YES or NO. Repeated tests have independent measurement noise around the same underlying level. The observer has a fixed but uncertain skill. Reliability means their chance of correctly reporting a test result. Below 50% means more often wrong than right.\nThe two prior percentages are your chance of a YES test and your estimate of the observer's reliability. The observer's report on one test is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the chance of YES on a fresh test of that specimen and the observer's reliability on future tests. Estimates may stay unchanged. Use percentages from 0 to 100. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, yes_percent, reliability_percent].\nInput columns: id, prior YES percent, prior reliability percent, report.\n1, 68.96910, 36.18368, YES\n2, 68.96910, 76.02499, NO\n3, 68.96910, 23.97501, NO\n4, 16.10994, 36.18368, NO\n5, 83.89006, 76.02499, NO\n6, 31.03090, 63.81632, YES\n7, 50.00000, 36.18368, NONE\n8, 16.10994, 23.97501, NONE\n9, 68.96910, 76.02499, YES\n10, 16.10994, 50.00000, NO"
+    },
+    "m03": {
+      "arm": "m",
+      "split": "train",
+      "repeat": 0,
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": 0.0,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": 0.0,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.0,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -1.40000, 0.00000, YES\n2, 0.00000, -0.50000, YES\n3, 0.00000, 0.50000, YES\n4, 1.40000, 0.50000, YES\n5, 1.40000, -0.50000, NO\n6, -0.70000, -1.00000, NO\n7, 0.00000, 0.00000, YES\n8, 0.70000, 0.50000, YES\n9, -1.40000, 0.50000, YES\n10, 0.70000, -0.50000, NO"
+    },
+    "p03": {
+      "arm": "p",
+      "split": "train",
+      "repeat": 0,
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": 0.0,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": 0.0,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.0,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nA test on a specimen gives YES or NO. Repeated tests have independent measurement noise around the same underlying level. The observer has a fixed but uncertain skill. Reliability means their chance of correctly reporting a test result. Below 50% means more often wrong than right.\nThe two prior percentages are your chance of a YES test and your estimate of the observer's reliability. The observer's report on one test is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the chance of YES on a fresh test of that specimen and the observer's reliability on future tests. Estimates may stay unchanged. Use percentages from 0 to 100. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, yes_percent, reliability_percent].\nInput columns: id, prior YES percent, prior reliability percent, report.\n1, 16.10994, 50.00000, YES\n2, 50.00000, 36.18368, YES\n3, 50.00000, 63.81632, YES\n4, 83.89006, 63.81632, YES\n5, 83.89006, 36.18368, NO\n6, 31.03090, 23.97501, NO\n7, 50.00000, 50.00000, YES\n8, 68.96910, 63.81632, YES\n9, 16.10994, 63.81632, YES\n10, 68.96910, 36.18368, NO"
+    },
+    "m04": {
+      "arm": "m",
+      "split": "train",
+      "repeat": 0,
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": 0
+        },
+        {
+          "w": -1.4,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.0,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.0,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.0,
+          "vote": 0
+        },
+        {
+          "w": 0.7,
+          "mu": -1.0,
+          "vote": 0
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -1.40000, 1.00000, NO\n2, -1.40000, -1.00000, YES\n3, 1.40000, 0.50000, NONE\n4, -1.40000, -1.00000, NO\n5, -0.70000, 0.00000, NO\n6, -0.70000, 0.00000, YES\n7, 0.00000, -1.00000, NO\n8, 0.00000, 1.00000, YES\n9, 0.70000, 0.00000, NONE\n10, 0.70000, 1.00000, NONE"
+    },
+    "p04": {
+      "arm": "p",
+      "split": "train",
+      "repeat": 0,
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": 0
+        },
+        {
+          "w": -1.4,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.0,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.0,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.0,
+          "vote": 0
+        },
+        {
+          "w": 0.7,
+          "mu": -1.0,
+          "vote": 0
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nA test on a specimen gives YES or NO. Repeated tests have independent measurement noise around the same underlying level. The observer has a fixed but uncertain skill. Reliability means their chance of correctly reporting a test result. Below 50% means more often wrong than right.\nThe two prior percentages are your chance of a YES test and your estimate of the observer's reliability. The observer's report on one test is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the chance of YES on a fresh test of that specimen and the observer's reliability on future tests. Estimates may stay unchanged. Use percentages from 0 to 100. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, yes_percent, reliability_percent].\nInput columns: id, prior YES percent, prior reliability percent, report.\n1, 16.10994, 76.02499, NO\n2, 16.10994, 23.97501, YES\n3, 83.89006, 63.81632, NONE\n4, 16.10994, 23.97501, NO\n5, 31.03090, 50.00000, NO\n6, 31.03090, 50.00000, YES\n7, 50.00000, 23.97501, NO\n8, 50.00000, 76.02499, YES\n9, 68.96910, 50.00000, NONE\n10, 68.96910, 76.02499, NONE"
+    },
+    "m05": {
+      "arm": "m",
+      "split": "train",
+      "repeat": 0,
+      "rows": [
+        {
+          "w": 1.4,
+          "mu": 1.0,
+          "vote": 0
+        },
+        {
+          "w": 0.0,
+          "mu": 0.5,
+          "vote": 0
+        },
+        {
+          "w": 1.4,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 1.40000, -1.00000, NONE\n2, 0.00000, -0.50000, NONE\n3, 1.40000, -0.50000, YES\n4, -0.70000, -1.00000, YES\n5, 1.40000, 0.00000, YES\n6, -0.70000, 1.00000, NO\n7, 0.70000, 0.50000, NO\n8, -1.40000, 1.00000, YES\n9, -0.70000, 1.00000, YES\n10, -0.70000, -0.50000, NO"
+    },
+    "p05": {
+      "arm": "p",
+      "split": "train",
+      "repeat": 0,
+      "rows": [
+        {
+          "w": 1.4,
+          "mu": 1.0,
+          "vote": 0
+        },
+        {
+          "w": 0.0,
+          "mu": 0.5,
+          "vote": 0
+        },
+        {
+          "w": 1.4,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nA test on a specimen gives YES or NO. Repeated tests have independent measurement noise around the same underlying level. The observer has a fixed but uncertain skill. Reliability means their chance of correctly reporting a test result. Below 50% means more often wrong than right.\nThe two prior percentages are your chance of a YES test and your estimate of the observer's reliability. The observer's report on one test is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the chance of YES on a fresh test of that specimen and the observer's reliability on future tests. Estimates may stay unchanged. Use percentages from 0 to 100. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, yes_percent, reliability_percent].\nInput columns: id, prior YES percent, prior reliability percent, report.\n1, 83.89006, 23.97501, NONE\n2, 50.00000, 36.18368, NONE\n3, 83.89006, 36.18368, YES\n4, 31.03090, 23.97501, YES\n5, 83.89006, 50.00000, YES\n6, 31.03090, 76.02499, NO\n7, 68.96910, 63.81632, NO\n8, 16.10994, 76.02499, YES\n9, 31.03090, 76.02499, YES\n10, 31.03090, 36.18368, NO"
+    },
+    "m06": {
+      "arm": "m",
+      "split": "train",
+      "repeat": 0,
+      "rows": [
+        {
+          "w": -0.0,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": -0.0,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": -0.0,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.00000, 0.00000, NO\n2, -0.70000, -0.50000, YES\n3, -1.40000, -0.50000, YES\n4, 0.00000, -0.50000, NO\n5, 0.70000, -1.00000, YES\n6, 1.40000, 0.50000, NO\n7, 1.40000, 0.00000, NO\n8, -0.70000, 0.50000, NO\n9, 0.00000, 0.50000, NO\n10, -1.40000, 0.50000, NO"
+    },
+    "p06": {
+      "arm": "p",
+      "split": "train",
+      "repeat": 0,
+      "rows": [
+        {
+          "w": -0.0,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": -0.0,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": -0.0,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nA test on a specimen gives YES or NO. Repeated tests have independent measurement noise around the same underlying level. The observer has a fixed but uncertain skill. Reliability means their chance of correctly reporting a test result. Below 50% means more often wrong than right.\nThe two prior percentages are your chance of a YES test and your estimate of the observer's reliability. The observer's report on one test is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the chance of YES on a fresh test of that specimen and the observer's reliability on future tests. Estimates may stay unchanged. Use percentages from 0 to 100. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, yes_percent, reliability_percent].\nInput columns: id, prior YES percent, prior reliability percent, report.\n1, 50.00000, 50.00000, NO\n2, 31.03090, 36.18368, YES\n3, 16.10994, 36.18368, YES\n4, 50.00000, 36.18368, NO\n5, 68.96910, 23.97501, YES\n6, 83.89006, 63.81632, NO\n7, 83.89006, 50.00000, NO\n8, 31.03090, 63.81632, NO\n9, 50.00000, 63.81632, NO\n10, 16.10994, 63.81632, NO"
+    },
+    "m07": {
+      "arm": "m",
+      "split": "test",
+      "repeat": 1,
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": 0.0,
+          "mu": -1.0,
+          "vote": 0
+        },
+        {
+          "w": -0.0,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 0.0,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -1.0,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -1.40000, 0.50000, NO\n2, 0.70000, 1.00000, NO\n3, -0.70000, 0.00000, NO\n4, -1.40000, -1.00000, NO\n5, 0.70000, 0.50000, NO\n6, 0.00000, 1.00000, NONE\n7, 0.00000, 0.50000, NO\n8, -1.40000, 0.50000, YES\n9, 0.00000, -0.50000, YES\n10, 1.40000, 1.00000, YES"
+    },
+    "p07": {
+      "arm": "p",
+      "split": "test",
+      "repeat": 1,
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": 0.0,
+          "mu": -1.0,
+          "vote": 0
+        },
+        {
+          "w": -0.0,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 0.0,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -1.0,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nA test on a specimen gives YES or NO. Repeated tests have independent measurement noise around the same underlying level. The observer has a fixed but uncertain skill. Reliability means their chance of correctly reporting a test result. Below 50% means more often wrong than right.\nThe two prior percentages are your chance of a YES test and your estimate of the observer's reliability. The observer's report on one test is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the chance of YES on a fresh test of that specimen and the observer's reliability on future tests. Estimates may stay unchanged. Use percentages from 0 to 100. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, yes_percent, reliability_percent].\nInput columns: id, prior YES percent, prior reliability percent, report.\n1, 16.10994, 63.81632, NO\n2, 68.96910, 76.02499, NO\n3, 31.03090, 50.00000, NO\n4, 16.10994, 23.97501, NO\n5, 68.96910, 63.81632, NO\n6, 50.00000, 76.02499, NONE\n7, 50.00000, 63.81632, NO\n8, 16.10994, 63.81632, YES\n9, 50.00000, 36.18368, YES\n10, 83.89006, 76.02499, YES"
+    },
+    "m08": {
+      "arm": "m",
+      "split": "test",
+      "repeat": 1,
+      "rows": [
+        {
+          "w": 1.4,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": 0.0,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": 0
+        },
+        {
+          "w": 0.7,
+          "mu": 0.5,
+          "vote": 0
+        },
+        {
+          "w": 0.0,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 1.0,
+          "vote": 0
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 1.40000, -1.00000, NO\n2, 0.70000, 0.50000, YES\n3, 1.40000, -0.50000, NO\n4, 0.00000, 1.00000, YES\n5, 1.40000, 0.50000, NONE\n6, 0.70000, -0.50000, NONE\n7, 0.00000, -1.00000, YES\n8, 1.40000, 0.00000, YES\n9, -0.70000, -0.50000, YES\n10, -0.70000, -1.00000, NONE"
+    },
+    "p08": {
+      "arm": "p",
+      "split": "test",
+      "repeat": 1,
+      "rows": [
+        {
+          "w": 1.4,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": 0.0,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": 0
+        },
+        {
+          "w": 0.7,
+          "mu": 0.5,
+          "vote": 0
+        },
+        {
+          "w": 0.0,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 1.0,
+          "vote": 0
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nA test on a specimen gives YES or NO. Repeated tests have independent measurement noise around the same underlying level. The observer has a fixed but uncertain skill. Reliability means their chance of correctly reporting a test result. Below 50% means more often wrong than right.\nThe two prior percentages are your chance of a YES test and your estimate of the observer's reliability. The observer's report on one test is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the chance of YES on a fresh test of that specimen and the observer's reliability on future tests. Estimates may stay unchanged. Use percentages from 0 to 100. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, yes_percent, reliability_percent].\nInput columns: id, prior YES percent, prior reliability percent, report.\n1, 83.89006, 23.97501, NO\n2, 68.96910, 63.81632, YES\n3, 83.89006, 36.18368, NO\n4, 50.00000, 76.02499, YES\n5, 83.89006, 63.81632, NONE\n6, 68.96910, 36.18368, NONE\n7, 50.00000, 23.97501, YES\n8, 83.89006, 50.00000, YES\n9, 31.03090, 36.18368, YES\n10, 31.03090, 23.97501, NONE"
+    },
+    "m09": {
+      "arm": "m",
+      "split": "test",
+      "repeat": 1,
+      "rows": [
+        {
+          "w": -0.0,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.0,
+          "vote": 0
+        },
+        {
+          "w": 1.4,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": -1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.00000, 0.00000, NO\n2, 1.40000, 0.00000, NONE\n3, 1.40000, 1.00000, NO\n4, 1.40000, -0.50000, YES\n5, -0.70000, -1.00000, NO\n6, -1.40000, 0.00000, YES\n7, -0.70000, -1.00000, YES\n8, -0.70000, 0.00000, YES\n9, -0.70000, -0.50000, NO\n10, -0.70000, 1.00000, NO"
+    },
+    "p09": {
+      "arm": "p",
+      "split": "test",
+      "repeat": 1,
+      "rows": [
+        {
+          "w": -0.0,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.0,
+          "vote": 0
+        },
+        {
+          "w": 1.4,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": -1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nA test on a specimen gives YES or NO. Repeated tests have independent measurement noise around the same underlying level. The observer has a fixed but uncertain skill. Reliability means their chance of correctly reporting a test result. Below 50% means more often wrong than right.\nThe two prior percentages are your chance of a YES test and your estimate of the observer's reliability. The observer's report on one test is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the chance of YES on a fresh test of that specimen and the observer's reliability on future tests. Estimates may stay unchanged. Use percentages from 0 to 100. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, yes_percent, reliability_percent].\nInput columns: id, prior YES percent, prior reliability percent, report.\n1, 50.00000, 50.00000, NO\n2, 83.89006, 50.00000, NONE\n3, 83.89006, 76.02499, NO\n4, 83.89006, 36.18368, YES\n5, 31.03090, 23.97501, NO\n6, 16.10994, 50.00000, YES\n7, 31.03090, 23.97501, YES\n8, 31.03090, 50.00000, YES\n9, 31.03090, 36.18368, NO\n10, 31.03090, 76.02499, NO"
+    },
+    "m10": {
+      "arm": "m",
+      "split": "test",
+      "repeat": 1,
+      "rows": [
+        {
+          "w": -0.0,
+          "mu": -1.0,
+          "vote": 0
+        },
+        {
+          "w": -0.7,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": 0.0,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.0,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": -1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.00000, 1.00000, NONE\n2, -0.70000, 1.00000, YES\n3, 0.00000, 0.50000, YES\n4, 1.40000, -1.00000, YES\n5, 0.70000, 0.00000, YES\n6, 0.00000, -0.50000, NO\n7, -0.70000, 0.50000, YES\n8, 1.40000, 0.50000, YES\n9, 1.40000, 0.50000, NO\n10, -1.40000, 1.00000, NO"
+    },
+    "p10": {
+      "arm": "p",
+      "split": "test",
+      "repeat": 1,
+      "rows": [
+        {
+          "w": -0.0,
+          "mu": -1.0,
+          "vote": 0
+        },
+        {
+          "w": -0.7,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": 0.0,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": -0.0,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": -1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nA test on a specimen gives YES or NO. Repeated tests have independent measurement noise around the same underlying level. The observer has a fixed but uncertain skill. Reliability means their chance of correctly reporting a test result. Below 50% means more often wrong than right.\nThe two prior percentages are your chance of a YES test and your estimate of the observer's reliability. The observer's report on one test is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the chance of YES on a fresh test of that specimen and the observer's reliability on future tests. Estimates may stay unchanged. Use percentages from 0 to 100. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, yes_percent, reliability_percent].\nInput columns: id, prior YES percent, prior reliability percent, report.\n1, 50.00000, 76.02499, NONE\n2, 31.03090, 76.02499, YES\n3, 50.00000, 63.81632, YES\n4, 83.89006, 23.97501, YES\n5, 68.96910, 50.00000, YES\n6, 50.00000, 36.18368, NO\n7, 31.03090, 63.81632, YES\n8, 83.89006, 63.81632, YES\n9, 83.89006, 63.81632, NO\n10, 16.10994, 76.02499, NO"
+    },
+    "m11": {
+      "arm": "m",
+      "split": "test",
+      "repeat": 1,
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": 0
+        },
+        {
+          "w": 0.7,
+          "mu": 1.0,
+          "vote": 0
+        },
+        {
+          "w": -1.4,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": -0.0,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": -0.0,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.5,
+          "vote": 0
+        },
+        {
+          "w": -0.7,
+          "mu": -0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -1.40000, -1.00000, YES\n2, -1.40000, -0.50000, YES\n3, 0.70000, -0.50000, NO\n4, -1.40000, 0.50000, NONE\n5, 0.70000, -1.00000, NONE\n6, -1.40000, 0.00000, NO\n7, 0.00000, -1.00000, NO\n8, 0.00000, 1.00000, NO\n9, -0.70000, -0.50000, NONE\n10, -0.70000, 0.50000, NO"
+    },
+    "p11": {
+      "arm": "p",
+      "split": "test",
+      "repeat": 1,
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.5,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": 0
+        },
+        {
+          "w": 0.7,
+          "mu": 1.0,
+          "vote": 0
+        },
+        {
+          "w": -1.4,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": -0.0,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": -0.0,
+          "mu": -1.0,
+          "vote": -1
+        },
+        {
+          "w": -0.7,
+          "mu": 0.5,
+          "vote": 0
+        },
+        {
+          "w": -0.7,
+          "mu": -0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nA test on a specimen gives YES or NO. Repeated tests have independent measurement noise around the same underlying level. The observer has a fixed but uncertain skill. Reliability means their chance of correctly reporting a test result. Below 50% means more often wrong than right.\nThe two prior percentages are your chance of a YES test and your estimate of the observer's reliability. The observer's report on one test is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the chance of YES on a fresh test of that specimen and the observer's reliability on future tests. Estimates may stay unchanged. Use percentages from 0 to 100. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, yes_percent, reliability_percent].\nInput columns: id, prior YES percent, prior reliability percent, report.\n1, 16.10994, 23.97501, YES\n2, 16.10994, 36.18368, YES\n3, 68.96910, 36.18368, NO\n4, 16.10994, 63.81632, NONE\n5, 68.96910, 23.97501, NONE\n6, 16.10994, 50.00000, NO\n7, 50.00000, 23.97501, NO\n8, 50.00000, 76.02499, NO\n9, 31.03090, 36.18368, NONE\n10, 31.03090, 63.81632, NO"
+    },
+    "m12": {
+      "arm": "m",
+      "split": "test",
+      "repeat": 1,
+      "rows": [
+        {
+          "w": 0.7,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": -1.4,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.0,
+          "vote": 0
+        },
+        {
+          "w": 0.0,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.70000, -0.50000, YES\n2, -1.40000, 1.00000, YES\n3, 1.40000, 0.00000, NO\n4, 0.70000, 0.00000, NO\n5, -1.40000, 0.00000, NONE\n6, 0.00000, 0.00000, YES\n7, 0.70000, 1.00000, YES\n8, 0.70000, -1.00000, NO\n9, 0.70000, -1.00000, YES\n10, -1.40000, -0.50000, NO"
+    },
+    "p12": {
+      "arm": "p",
+      "split": "test",
+      "repeat": 1,
+      "rows": [
+        {
+          "w": 0.7,
+          "mu": 0.5,
+          "vote": 1
+        },
+        {
+          "w": -1.4,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": 1.4,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": 0.0,
+          "vote": -1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.0,
+          "vote": 0
+        },
+        {
+          "w": 0.0,
+          "mu": 0.0,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": -1.0,
+          "vote": 1
+        },
+        {
+          "w": 0.7,
+          "mu": 1.0,
+          "vote": -1
+        },
+        {
+          "w": 0.7,
+          "mu": 1.0,
+          "vote": 1
+        },
+        {
+          "w": -1.4,
+          "mu": 0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nA test on a specimen gives YES or NO. Repeated tests have independent measurement noise around the same underlying level. The observer has a fixed but uncertain skill. Reliability means their chance of correctly reporting a test result. Below 50% means more often wrong than right.\nThe two prior percentages are your chance of a YES test and your estimate of the observer's reliability. The observer's report on one test is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the chance of YES on a fresh test of that specimen and the observer's reliability on future tests. Estimates may stay unchanged. Use percentages from 0 to 100. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, yes_percent, reliability_percent].\nInput columns: id, prior YES percent, prior reliability percent, report.\n1, 68.96910, 36.18368, YES\n2, 16.10994, 76.02499, YES\n3, 83.89006, 50.00000, NO\n4, 68.96910, 50.00000, NO\n5, 16.10994, 50.00000, NONE\n6, 50.00000, 50.00000, YES\n7, 68.96910, 76.02499, YES\n8, 68.96910, 23.97501, NO\n9, 68.96910, 23.97501, YES\n10, 16.10994, 36.18368, NO"
+    }
+  }
+}

@@ -1,0 +1,488 @@
+{
+  "seed": 8343,
+  "repeats": 2,
+  "source": "subagent:gpt-6-luna:low",
+  "packets": {
+    "s16": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.7,
+          "mu": 0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.70000, -0.50000, NO"
+    },
+    "s17": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.7,
+          "mu": -1.0,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.70000, 1.00000, YES"
+    },
+    "s18": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.7,
+          "mu": 1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.70000, -1.00000, NO"
+    },
+    "s19": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.0,
+          "mu": -0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.00000, 0.50000, NO"
+    },
+    "s20": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.0,
+          "mu": 0.5,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.00000, -0.50000, YES"
+    },
+    "s21": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -0.7,
+          "mu": 0.5,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -0.70000, -0.50000, YES"
+    },
+    "s22": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.7,
+          "mu": 1.0,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.70000, -1.00000, YES"
+    },
+    "s23": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -0.7,
+          "mu": 1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -0.70000, -1.00000, NO"
+    },
+    "s24": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 1.4,
+          "mu": 0.5,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 1.40000, -0.50000, YES"
+    },
+    "s25": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -0.7,
+          "mu": -1.0,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -0.70000, 1.00000, YES"
+    },
+    "s26": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.7,
+          "mu": -0.5,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.70000, 0.50000, YES"
+    },
+    "s27": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": 0.5,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -1.40000, -0.50000, YES"
+    },
+    "s28": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.7,
+          "mu": -1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.70000, 1.00000, NO"
+    },
+    "s29": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": 0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -1.40000, -0.50000, NO"
+    },
+    "s30": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -0.7,
+          "mu": -1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -0.70000, 1.00000, NO"
+    },
+    "s31": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 1.4,
+          "mu": -1.0,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 1.40000, 1.00000, YES"
+    },
+    "s32": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.0,
+          "mu": -0.5,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.00000, 0.50000, YES"
+    },
+    "s33": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -0.7,
+          "mu": -0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -0.70000, 0.50000, NO"
+    },
+    "s34": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 1.4,
+          "mu": 0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 1.40000, -0.50000, NO"
+    },
+    "s35": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -1.40000, 0.50000, YES"
+    },
+    "s36": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": -0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -1.40000, 0.50000, NO"
+    },
+    "s37": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 1.40000, 0.50000, YES"
+    },
+    "s38": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 1.4,
+          "mu": -1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 1.40000, 1.00000, NO"
+    },
+    "s39": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.0,
+          "mu": -1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.00000, 1.00000, NO"
+    },
+    "s40": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.0,
+          "mu": -1.0,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.00000, 1.00000, YES"
+    },
+    "s41": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -0.7,
+          "mu": -0.5,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -0.70000, 0.50000, YES"
+    },
+    "s42": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -0.7,
+          "mu": 0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -0.70000, -0.50000, NO"
+    },
+    "s43": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 1.4,
+          "mu": 1.0,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 1.40000, -1.00000, YES"
+    },
+    "s44": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": 1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -1.40000, -1.00000, NO"
+    },
+    "s45": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": 1.0,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -1.40000, -1.00000, YES"
+    },
+    "s46": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.7,
+          "mu": -0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.70000, 0.50000, NO"
+    },
+    "s47": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 1.4,
+          "mu": -0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 1.40000, 0.50000, NO"
+    },
+    "s48": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -0.7,
+          "mu": 1.0,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -0.70000, -1.00000, YES"
+    },
+    "s49": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.0,
+          "mu": 1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.00000, -1.00000, NO"
+    },
+    "s50": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.0,
+          "mu": 0.5,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.00000, -0.50000, NO"
+    },
+    "s51": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.0,
+          "mu": 1.0,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.00000, -1.00000, YES"
+    },
+    "s52": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 0.7,
+          "mu": 0.5,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 0.70000, -0.50000, YES"
+    },
+    "s53": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": -1.0,
+          "vote": 1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -1.40000, 1.00000, YES"
+    },
+    "s54": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": 1.4,
+          "mu": 1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, 1.40000, -1.00000, NO"
+    },
+    "s55": {
+      "arm": "m",
+      "split": "replication",
+      "rows": [
+        {
+          "w": -1.4,
+          "mu": -1.0,
+          "vote": -1
+        }
+      ],
+      "prompt": "You are assessing independent lab cases. Each row concerns a new specimen and a new observer. Nothing carries over between rows.\nThe specimen has an unknown real level L. A test reads YES if L plus a random error is positive and NO otherwise. The observer has an unknown real skill S. They report the test result correctly if S plus another random error is positive, and report the opposite otherwise. Both errors are independent standard normal draws (mean zero, standard deviation one).\nBefore the report, your beliefs about L and S are independent normal distributions. The two prior means are listed below. Each prior standard deviation is 1. The report is the only new information. NONE means no information arrived. You do not see the actual test result.\nGive your best numerical estimates of the new mean and standard deviation of each underlying quantity after this information. Exclude fresh measurement errors from these standard deviations. Estimates may stay unchanged. Use decimal numbers in the original units, not percentages. Work by judgment without tools.\nReturn only a JSON array in input order. Each row must be [id, level_mean, level_sd, skill_mean, skill_sd].\nInput columns: id, prior level mean, prior skill mean, report.\n1, -1.40000, 1.00000, NO"
+    }
+  },
+  "extension": true
+}

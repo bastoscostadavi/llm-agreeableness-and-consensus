@@ -6,6 +6,10 @@ Can an agreement shift measured from individual LLM responses predict whether a 
 
 ![Training and held-out errors for Luna and simulated consensus rates across agreement shifts](pilot/results/overview.png)
 
+## Follow-up on the four response functions
+
+[One-report experiment, data and heatmaps](probes/README.md) measure opinion and distrust means and variances separately. In single-case prompts, correlations between the original model and the 25 cell means were 0.84 and 0.77 for the two mean responses, compared with −0.07 and 0.35 for the variance responses. The fitted shift of +0.11 gave nearly identical held-out error to zero. These controlled judgments are separate from the multi-agent pilot.
+
 ## What the pilot shows
 
 Each geometry has two training and two test societies, with 24 reports each. The table gives joint held-out RMSE in percentage points across the receiver's reported probability of YES and its trust in the speaker. Lower is better. All parameters were chosen on training societies.
