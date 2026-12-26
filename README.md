@@ -1,0 +1,82 @@
+# From LLM Agreeableness to Multi-Agent Consensus
+
+Can an agreement shift measured from individual LLM responses predict whether a society converges? This repository implements the [Bayesian model](opinion_model.md), runs a controlled LLM experiment, and tests individual updates and collective trajectories separately.
+
+**Pilot finding.** In 192 exchanges across eight three-agent Luna societies, fitting a signed shift $a$ did not improve held-out prediction within either issue geometry. The mathematical model frequently reached consensus at intermediate positive shifts in longer runs. These results leave the proposed connection between LLM agreeableness and consensus open.
+
+![Training and held-out errors for Luna and simulated consensus rates across agreement shifts](pilot/results/overview.png)
+
+## What the pilot shows
+
+Each geometry has two training and two test societies, with 24 reports each. The table gives joint held-out RMSE in percentage points across the receiver's reported probability of YES and its trust in the speaker. Lower is better. All parameters were chosen on training societies.
+
+| Predictor | Three independent tests | Six random directions in 3D |
+| --- | ---: | ---: |
+| Original, $a=0$ | 5.53 | 5.29 |
+| Fitted $a$ | 5.72 ($-0.10$) | 5.34 ($-0.20$) |
+| Shift perceived trust instead | 5.80 | 4.92 |
+| Keep both estimates unchanged | 3.56 | 3.41 |
+| Copy a fraction of the vote | **2.86** | 3.22 |
+| Separate update gains, $a=0$ | 3.52 | **2.79** |
+| Separate update gains, fitted $a$ | 3.55 ($+1.15$) | 2.87 ($+0.40$) |
+
+The fitted sign changed when opinion and reliability updates could be damped separately. On independent tests, the fitted opinion gain was zero. On random directions, the fitted reliability gain was only 0.04. In both cases the extra shift increased held-out error relative to the model with the same gains refitted at zero. An exploratory transfer of the independent-test shift to the random-direction test societies reduced error slightly, from 5.29 to 5.28 points.
+
+**A specific mismatch.** On random directions, keeping unmentioned estimates fixed yielded an RMSE of 0.09 points, compared with 2.10 for the fitted shared-vector model. Luna changed almost exclusively the test mentioned by the speaker. This motivates testing whether the prompt elicits a common latent representation across issues before attributing the mismatch to agreeableness.
+
+**Collective behavior.** None of the eight LLM societies ended in full consensus. In the held-out random-direction societies, the mean absolute error of the autonomous pair agreement trajectory was 6.48 percentage points at $a=0$ and 6.94 at the fitted shift. On independent tests, the observed pair agreement stayed constant throughout both held-out runs, so persistence and both theoretical forecasts tied.
+
+**Model-only simulations.** At 12 agents, three dimensions, six random directions and 6,000 exchanges, full consensus occurred in 0 of 128 runs at $a=0$, 1 at $a=0.1$, 118 at $a=1$, 124 at $a=1.5$, and 0 at $a=3$. For large positive $h$, the factor $g(h)$ in the opinion update can become very small. A positive shift alone does not guarantee fast convergence. These finite-horizon measurements do not determine the asymptotic phase boundary.
+
+The small sample, assigned priors, explicit reliability questions, short horizon and reuse of the same three subagent contexts within each geometry constrain inference. The 192 exchanges are dependent observations. The results describe a controlled protocol with one model family.
+
+See [methods and interpretation](METHODS.md), [participant instructions and data](pilot/README.md), [axis results](pilot/results/axes_fit/summary.json), [random-direction results](pilot/results/sphere_fit/summary.json), [transfer results](pilot/results/transfer/summary.json) and the [12-agent simulation table](pilot/results/sphere.csv).
+
+## Reproduce offline
+
+Use Python 3.10 or newer on macOS or Linux. The recorded run used Python 3.13.5, NumPy 2.5.2, SciPy 1.18.0 and Matplotlib 3.11.1. Run from the repository root.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 -m pytest -q
+python3 -m consensus.reproduce --out runs/reproduction
+```
+
+This verifies and replays the saved transcripts, refits the models, simulates three population settings and draws the figure. No model account or network is needed after dependencies are installed. To refit using the checked-in Monte Carlo tables, run `python3 -m consensus.reproduce --reuse-phase`. See [synthetic recovery](validation/README.md) for a known-parameter check.
+
+## Run a new experiment
+
+A society transmits one speaker's binary vote at a time. One LLM response updates the receiver's ledger. The ledger persists between turns. The [subagent relay](pilot/README.md) preserves each actor's conversational context and was used for the recorded Luna pilot. For larger experiments, the batch runner below uses a fresh context for each receiver call. Treat those protocols as distinct conditions.
+
+### Fresh contexts via Codex
+
+```sh
+python3 -m consensus.run runs/luna --backend codex --model gpt-6-luna \
+    --first-seed 501 --runs 4 --n 3 --k 3 --p 6 --geometry sphere --steps 24 --dry-run
+```
+
+Remove `--dry-run` to launch up to 96 model calls. This requires an authenticated Codex CLI with access to the requested model ID. Model names available to subagents can differ from CLI access. The runner does not substitute another model. Codex runs in a temporary directory with a read-only sandbox and an instruction to answer without tools.
+
+### Chat completions endpoint
+
+```sh
+python3 -m consensus.run runs/server --backend http \
+    --endpoint http://localhost:8000/v1/chat/completions --model YOUR_MODEL \
+    --first-seed 501 --runs 4 --n 3 --k 3 --p 6 --geometry sphere --steps 24 --workers 2
+```
+
+Set `CONSENSUS_API_KEY` only for a trusted endpoint that needs it. Optional `--temperature` is sent only when supplied. Workers parallelize societies while preserving sequential exchanges inside each one. Resubmit the same command after an interruption to resume from the last valid response. Rejected outputs go to `rejected.jsonl` and stop that run. Use separate roots for different providers, settings and experimental conditions. Live calls may consume credits.
+
+### Fit, test and scan
+
+```sh
+python3 -m consensus.fit --train runs/luna/501 runs/luna/502 \
+    --test runs/luna/503 runs/luna/504 --out runs/luna-fit
+python3 -m consensus.phase --n 12 --k 3 --p 6 --geometry sphere \
+    --steps 6000 --checkpoints 96 600 1200 3000 --replicates 128 \
+    --grid -1 -.5 -.2 0 .1 .25 .5 1 1.5 2 3 --out runs/phase.csv
+```
+
+For the HTTP example, replace `runs/luna` with `runs/server` in the fit paths. Choose disjoint seeds before collection and include the training estimate in the phase scan. Compare settings matched to the LLM horizon as well as longer theoretical runs. The estimator allows negative, zero and positive shifts and rejects overlap between training and test seeds.

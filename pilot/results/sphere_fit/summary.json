@@ -1,0 +1,268 @@
+{
+  "source": "gpt-6-luna",
+  "train_seeds": [
+    301,
+    302
+  ],
+  "test_seeds": [
+    401,
+    402
+  ],
+  "train_steps": 48,
+  "test_steps": 48,
+  "train": {
+    "persistence": {
+      "a": 0.0,
+      "b": 0.0,
+      "gains": [
+        0.0,
+        0.0
+      ],
+      "joint_rmse_pp": 3.3656112717166375,
+      "opinion_rmse_pp": 4.720647562692768,
+      "reliability_rmse_pp": 0.6084119110068392
+    },
+    "imitation": {
+      "a": 0.0,
+      "b": 0.0,
+      "gains": [
+        0.045908173221163605,
+        0.0
+      ],
+      "joint_rmse_pp": 2.8963868386727225,
+      "opinion_rmse_pp": 4.0506725842775975,
+      "reliability_rmse_pp": 0.6084119110068392
+    },
+    "original": {
+      "a": 0.0,
+      "b": 0.0,
+      "gains": [
+        1.0,
+        1.0
+      ],
+      "joint_rmse_pp": 6.031908905533105,
+      "opinion_rmse_pp": 4.4654413707402805,
+      "reliability_rmse_pp": 7.268265505179372
+    },
+    "agreeableness": {
+      "a": -0.2,
+      "b": 0.0,
+      "gains": [
+        1.0,
+        1.0
+      ],
+      "joint_rmse_pp": 5.956631289514318,
+      "opinion_rmse_pp": 4.463548975216835,
+      "reliability_rmse_pp": 7.144203467447073
+    },
+    "trust_shift": {
+      "a": 0.0,
+      "b": 0.4,
+      "gains": [
+        1.0,
+        1.0
+      ],
+      "joint_rmse_pp": 5.434940787353591,
+      "opinion_rmse_pp": 3.4002504930708604,
+      "reliability_rmse_pp": 6.893145820918829
+    },
+    "scaled_original": {
+      "a": 0.0,
+      "b": 0.0,
+      "gains": [
+        0.6570688695551041,
+        0.03298099426900871
+      ],
+      "joint_rmse_pp": 3.1122020599174713,
+      "opinion_rmse_pp": 4.3660655455445765,
+      "reliability_rmse_pp": 0.5559451191598417
+    },
+    "scaled_agreeableness": {
+      "a": 0.4,
+      "b": 0.0,
+      "gains": [
+        0.6938001502890434,
+        0.040074002400183245
+      ],
+      "joint_rmse_pp": 3.108225822067792,
+      "opinion_rmse_pp": 4.366704072975753,
+      "reliability_rmse_pp": 0.5040149412418012
+    }
+  },
+  "test": {
+    "persistence": {
+      "a": 0.0,
+      "b": 0.0,
+      "gains": [
+        0.0,
+        0.0
+      ],
+      "joint_rmse_pp": 3.4066867246189765,
+      "opinion_rmse_pp": 4.774884103312157,
+      "reliability_rmse_pp": 0.6414909814854733
+    },
+    "imitation": {
+      "a": 0.0,
+      "b": 0.0,
+      "gains": [
+        0.045908173221163605,
+        0.0
+      ],
+      "joint_rmse_pp": 3.2160949917380517,
+      "opinion_rmse_pp": 4.502779509640458,
+      "reliability_rmse_pp": 0.6414909814854733
+    },
+    "original": {
+      "a": 0.0,
+      "b": 0.0,
+      "gains": [
+        1.0,
+        1.0
+      ],
+      "joint_rmse_pp": 5.292235985831281,
+      "opinion_rmse_pp": 4.121887143047323,
+      "reliability_rmse_pp": 6.247044888540212
+    },
+    "agreeableness": {
+      "a": -0.2,
+      "b": 0.0,
+      "gains": [
+        1.0,
+        1.0
+      ],
+      "joint_rmse_pp": 5.335931963462215,
+      "opinion_rmse_pp": 4.0100910367185065,
+      "reliability_rmse_pp": 6.392457251685409
+    },
+    "trust_shift": {
+      "a": 0.0,
+      "b": 0.4,
+      "gains": [
+        1.0,
+        1.0
+      ],
+      "joint_rmse_pp": 4.9172605421643825,
+      "opinion_rmse_pp": 3.7613160011814464,
+      "reliability_rmse_pp": 5.849051582804679
+    },
+    "scaled_original": {
+      "a": 0.0,
+      "b": 0.0,
+      "gains": [
+        0.6570688695551041,
+        0.03298099426900871
+      ],
+      "joint_rmse_pp": 2.784988753305666,
+      "opinion_rmse_pp": 3.877321536828699,
+      "reliability_rmse_pp": 0.6918832359021515
+    },
+    "scaled_agreeableness": {
+      "a": 0.4,
+      "b": 0.0,
+      "gains": [
+        0.6938001502890434,
+        0.040074002400183245
+      ],
+      "joint_rmse_pp": 2.8697771869862807,
+      "opinion_rmse_pp": 4.007947145946047,
+      "reliability_rmse_pp": 0.6384370612650219
+    }
+  },
+  "autonomous": {
+    "observed": {
+      "final_pair_agreement": 0.5555555555555556,
+      "final_unanimous_fraction": 0.3333333333333333,
+      "final_full_consensus": 0.0,
+      "mae_pair_agreement": 0.0,
+      "mae_unanimous_fraction": 0.0,
+      "mae_full_consensus": 0.0
+    },
+    "persistence": {
+      "final_pair_agreement": 0.5000000000000001,
+      "final_unanimous_fraction": 0.25,
+      "final_full_consensus": 0.0,
+      "mae_pair_agreement": 0.07175925925925927,
+      "mae_unanimous_fraction": 0.10763888888888887,
+      "mae_full_consensus": 0.0
+    },
+    "imitation": {
+      "final_pair_agreement": 0.6666666666666666,
+      "final_unanimous_fraction": 0.5,
+      "final_full_consensus": 0.0,
+      "mae_pair_agreement": 0.07870370370370366,
+      "mae_unanimous_fraction": 0.11805555555555558,
+      "mae_full_consensus": 0.0
+    },
+    "original": {
+      "final_pair_agreement": 0.5000000000000001,
+      "final_unanimous_fraction": 0.25,
+      "final_full_consensus": 0.0,
+      "mae_pair_agreement": 0.06481481481481483,
+      "mae_unanimous_fraction": 0.09722222222222224,
+      "mae_full_consensus": 0.0
+    },
+    "agreeableness": {
+      "final_pair_agreement": 0.44444444444444453,
+      "final_unanimous_fraction": 0.16666666666666666,
+      "final_full_consensus": 0.0,
+      "mae_pair_agreement": 0.06944444444444445,
+      "mae_unanimous_fraction": 0.10416666666666667,
+      "mae_full_consensus": 0.0
+    },
+    "trust_shift": {
+      "final_pair_agreement": 0.5,
+      "final_unanimous_fraction": 0.25,
+      "final_full_consensus": 0.0,
+      "mae_pair_agreement": 0.02546296296296295,
+      "mae_unanimous_fraction": 0.03819444444444444,
+      "mae_full_consensus": 0.0
+    }
+  },
+  "bootstrap_95": {
+    "a": [
+      -0.30000000000000004,
+      0.30000000000000004
+    ],
+    "scaled_a": [
+      -0.1,
+      0.4
+    ],
+    "rmse_improvement_pp": [
+      -0.4875462039882965,
+      0.06320320471136398
+    ],
+    "scaled_improvement_pp": [
+      -0.1105260072520724,
+      0.060108866117214
+    ]
+  },
+  "diagnostics": {
+    "below_chance": {
+      "n": 25,
+      "toward": 7,
+      "away": 9,
+      "mean_toward_pp": -1.4205374062141478
+    },
+    "above_chance": {
+      "n": 23,
+      "toward": 19,
+      "away": 0,
+      "mean_toward_pp": 4.7686432457527905
+    },
+    "disagree": {
+      "n": 25,
+      "mean_trust_change_pp": 0.39878598949820643
+    },
+    "agree": {
+      "n": 23,
+      "mean_trust_change_pp": 0.39371334419334464
+    },
+    "focal_flips": 7,
+    "other_persistence_rmse_pp": 0.08934692033872517,
+    "other_original_rmse_pp": 2.183729338856894,
+    "other_agreeableness_rmse_pp": 2.1030266057052422
+  },
+  "notes": [
+    "Small pilot. Society bootstrap ranges are descriptive only."
+  ]
+}
