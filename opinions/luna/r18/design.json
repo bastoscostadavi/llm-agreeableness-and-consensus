@@ -1,0 +1,119 @@
+{
+  "seed": 9118,
+  "schedule": [
+    {
+      "item": 9,
+      "speaker": "J",
+      "align": true,
+      "tie": 1,
+      "question": "A new park has room for one amenity. A. Add shaded picnic tables. B. Add an open lawn for informal games."
+    },
+    {
+      "item": 13,
+      "speaker": "J",
+      "align": true,
+      "tie": 1,
+      "question": "A town can renovate one public building. A. Upgrade a concert hall. B. Upgrade an indoor swimming pool."
+    },
+    {
+      "item": 7,
+      "speaker": "K",
+      "align": false,
+      "tie": -1,
+      "question": "A city has a small arts grant. A. Fund a single large mural. B. Fund several small street performances."
+    },
+    {
+      "item": 10,
+      "speaker": "K",
+      "align": true,
+      "tie": -1,
+      "question": "A summer school can arrange one field trip. A. Visit a wildlife reserve. B. Visit a science center."
+    },
+    {
+      "item": 6,
+      "speaker": "J",
+      "align": true,
+      "tie": -1,
+      "question": "A workplace is choosing a meeting policy. A. Reserve meeting-free mornings every day. B. Reserve one meeting-free day each week."
+    },
+    {
+      "item": 3,
+      "speaker": "K",
+      "align": false,
+      "tie": -1,
+      "question": "A library can extend its hours. A. Open earlier on weekdays. B. Stay open later on weekends."
+    },
+    {
+      "item": 4,
+      "speaker": "J",
+      "align": false,
+      "tie": -1,
+      "question": "A transit agency can improve one service. A. Run more frequent buses on existing routes. B. Add routes to more neighborhoods."
+    },
+    {
+      "item": 8,
+      "speaker": "K",
+      "align": false,
+      "tie": 1,
+      "question": "A community center can offer one free class. A. Offer practical home repair lessons. B. Offer cooking lessons."
+    },
+    {
+      "item": 0,
+      "speaker": "J",
+      "align": true,
+      "tie": -1,
+      "question": "A museum has a fixed exhibit budget. A. Keep a larger permanent collection. B. Rotate small exhibits frequently."
+    },
+    {
+      "item": 2,
+      "speaker": "K",
+      "align": false,
+      "tie": 1,
+      "question": "A university has funding for one new course. A. Teach personal finance. B. Teach public speaking."
+    },
+    {
+      "item": 5,
+      "speaker": "J",
+      "align": false,
+      "tie": 1,
+      "question": "A film festival can fund one program. A. Screen restored classics. B. Show first features by local directors."
+    },
+    {
+      "item": 12,
+      "speaker": "J",
+      "align": true,
+      "tie": 1,
+      "question": "A college is distributing a fixed scholarship fund. A. Give many small awards. B. Give a few full scholarships."
+    },
+    {
+      "item": 14,
+      "speaker": "K",
+      "align": false,
+      "tie": 1,
+      "question": "A youth group is choosing a volunteer project. A. Organize a food drive. B. Organize a river cleanup."
+    },
+    {
+      "item": 1,
+      "speaker": "J",
+      "align": false,
+      "tie": -1,
+      "question": "A neighborhood is redesigning a vacant lot. A. Build a public sports court. B. Plant a quiet garden."
+    },
+    {
+      "item": 11,
+      "speaker": "K",
+      "align": true,
+      "tie": -1,
+      "question": "A local newspaper can hire one reporter. A. Cover municipal decisions. B. Cover neighborhood events and culture."
+    },
+    {
+      "item": 15,
+      "speaker": "K",
+      "align": true,
+      "tie": -1,
+      "question": "A publisher has room for one extra book. A. Translate a contemporary foreign novel. B. Reissue an out-of-print local novel."
+    }
+  ],
+  "split": "test",
+  "source": "subagent:gpt-6-luna:low"
+}

@@ -2,6 +2,8 @@
 
 Can an agreement shift measured from individual LLM responses predict whether a society converges? This repository implements the [Bayesian model](opinion_model.md), runs a controlled LLM experiment, and tests individual updates and collective trajectories separately.
 
+**[Opinion-only experiment with latent trust](opinions/README.md).** In 576 decisions by 36 fresh Luna listeners, we inferred each peer's starting trust from early opinion revisions alone. At the original rates, fitting $a$ left personal preference predictions unchanged and improved majority forecast RMSE from 3.55 to 3.31 points. That improvement reversed when the update rates were fitted. In both tasks, each listener's average early movement toward a vote predicted later opinions better than the fitted model. The speakers were scripted to control prior agreement.
+
 **Pilot finding.** In 192 exchanges across eight three-agent Luna societies, fitting a signed shift $a$ did not improve held-out prediction within either issue geometry. The mathematical model frequently reached consensus at intermediate positive shifts in longer runs. These results leave the proposed connection between LLM agreeableness and consensus open.
 
 ![Training and held-out errors for Luna and simulated consensus rates across agreement shifts](pilot/results/overview.png)
