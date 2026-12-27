@@ -35,13 +35,13 @@ This distinction matters for multi-agent safety. Debate can improve reasoning on
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{\figdir/phase.pdf}
-\caption{\textbf{Two routes to consensus.} (A) Each grid point summarizes 256 theoretical societies with 12 agents, six issues and 2,000 updates per agent on average. The orange line marks 50\% consensus. The gold point and white outline show the posterior mean and approximate 95\% joint credible region fitted to all nine rounds of Luna opinion data. Negative $\mzero$ denotes initial trust. (B,C) Two simulations at the marked coordinates share the initial opinion vectors, centered distrust draws, issues and schedule. Each arrow is an agent's normalized opinion vector projected onto a common plane. In the same order, each matrix row gives a listener's trust in the speakers across columns. White diagonal entries are unused. One population aligns, while the other forms mutually distrustful camps. The arrows and matrices illustrate theoretical simulations. Luna supplied only opinion reports.}
+\caption{\textbf{From polarization to consensus.} Left, the fraction of 256 simulated twelve-agent societies that reach consensus ranges from zero (dark purple) to one (coral). Increasing initial trust (moving left) or agreeableness (moving up) favors consensus. Right, two matched simulations with 48 agents illustrate the regimes. Each ray projects one agent's opinion vector (top) or its signed trust in the other agents (bottom). In \textbf{I}, two camps hold opposing views and distrust each other. In \textbf{II}, opinions align and trust extends across the population. All simulations use six issues and 2,000 updates per agent on average.}
 \label{fig:map}
 \end{figure*}
 
 Our starting point is a Bayesian society in which listeners jointly learn about issues and the reliability of peers \citep{caticha2026}. Under symmetric initial conditions, simulated societies typically polarize. In a matched short interaction experiment, groups of language models reach consensus more often than the symmetric model predicts. We ask which changes to the microscopic description could explain this difference.
 
-Figure~\ref{fig:map} summarizes the main result. \emph{Initial trust} determines how much influence a stranger has at first contact. \emph{Agreeableness} shifts how much agreement a listener perceives each time a peer speaks. Either can move a theoretical society across the consensus boundary. When we infer both coordinates from individual opinion changes, the estimated Luna population falls inside the consensus region of the twelve-agent model.
+Figure~\ref{fig:map} summarizes the main result. \emph{Initial trust} determines how much influence a stranger has at first contact. \emph{Agreeableness} shifts how much agreement a listener perceives each time a peer speaks. Either can move a theoretical society across the consensus boundary. When we infer both coordinates from individual opinion changes, the estimated Luna population falls inside region II of the twelve-agent model.
 
 This raises a separate empirical question. Can early interactions predict which groups will later agree? We fit only the first cycle of interactions across all groups and let the fitted model generate later votes and opinions. The forecast recovers the final count closely and ranks the two newly unanimous groups highest among the groups still divided at the cutoff. We examine why this promising result depends on the forecast origin and the definition of agreement.
 
@@ -126,7 +126,7 @@ Listeners moved toward the speaker 59 times, held their rating 13 times and neve
 
 \begin{table}[t]
 \centering
-\caption{Population coordinates estimated from progressively longer prefixes of the same twelve groups. Brackets give central 95\% credible intervals. The last row locates the point in Figure~\ref{fig:map}.}
+\caption{Population coordinates estimated from progressively longer prefixes of the same twelve groups. Brackets give central 95\% credible intervals. The last row places Luna in region II of Figure~\ref{fig:map}.}
 \label{tab:params}
 \small
 \begin{tabular}{@{}lcc@{}}
@@ -263,7 +263,10 @@ Set $\mathbf u=C\mathbf x$. Compute all increments from the same state, includin
 \end{equation}
 Only the current listener updates, and only the relationship with the current speaker changes. In synchronous rounds each listener sees a vote computed before any of the three updates. For the fixed-trust control we set both $\Delta\mu$ and $\Delta V$ to zero while continuing to update $\mathbf w$ and $C$. A nonzero $a$ affects both the opinion and trust channels of the evolving model.
 
-Figure~\ref{fig:map} interpolates simulation frequencies on a grid with spacing 0.1 in mean distrust and a finer spacing near zero in $a$. The random input generator uses seeds 50000--50255 paired across grid points. The two examples use seed 50000 and sort the agents by the polarized camps. Arrows in row-major order show the normalized weight vectors projected onto the first two right singular vectors of the stacked population directions. Arrow colors distinguish the signs of the first projected component. The matrix entry in row $i$, column $j$ is $\Phi(-\mu_{j\mid i}/\sqrt{1+V_{j\mid i}})$. The independent long simulations use seeds 85000--85511. All consensus frequencies refer to the endpoint.
+Figure~\ref{fig:map} interpolates endpoint consensus frequencies (seeds 50000--50255 paired across grid points). Remaining runs are mixed or polarized. The independent simulations use seeds 85000--85511.
+
+\paragraph{Vector projections.}
+The 48-agent examples use the symmetric setting (I) and the posterior means in Table~\ref{tab:params} (II). Both use seed 50012, chosen for clarity, with identical initial opinion vectors, centered distrust draws, issues and schedules. Rows are opinion weights $\mathbf w_i$ or signed trust $T_{ij}=2\Phi(-\mu_{j\mid i}/\sqrt{1+V_{j\mid i}})-1$ with $T_{ii}=0$. We normalize each row to unit length and project onto each matrix's leading two right singular vectors without centering. The unit disks show over 99\% of total squared length for opinion and about 98\% for trust. Directions are comparable within each panel.
 
 \section{Population Inference and Validation}
 \label{app:fit}

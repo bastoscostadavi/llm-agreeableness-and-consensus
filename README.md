@@ -4,9 +4,9 @@ Can early opinion changes predict which groups will eventually agree? We use a [
 
 **[Read the ICML working draft](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Analysis, results and replication instructions](phase_fit/README.md) · [Forecast figure](phase_fit/results/forecast.pdf)
 
-![Consensus phase diagram with the Luna fit and two simulations illustrating opinion vectors and directed trust.](phase_fit/results/phase.png)
+![Consensus probability and simulated opinion and trust vectors in I. Polarization and II. Consensus.](phase_fit/results/phase.png)
 
-**Where Luna falls.** With the uniform half-width fixed at one, the nine-round fit yields mean initial distrust −0.85 and agreeableness +0.89. This point lies in the consensus region for twelve simulated agents. The experimental groups are smaller and observed for much less time. Four of twelve triads were unanimous on all three questions at round nine.
+**[Where Luna falls](phase_fit/results/placement.pdf).** With the uniform half-width fixed at one, the nine-round fit yields mean initial distrust −0.85 and agreeableness +0.89. This point lies in the consensus region for twelve simulated agents. The experimental groups are smaller and observed for much less time. Four of twelve triads were unanimous on all three questions at round nine.
 
 **Predicting later votes.** Fitting rounds 1–3 of every group and generating all subsequent interactions predicts 4.17 groups in consensus. Fitting rounds 1–6 predicts 2.44. Under a stricter definition that excludes 50% answers, only three groups agree. A model with unchanging trust remains competitive. These retrospective results motivate testing new model populations with forecasts recorded in advance.
 

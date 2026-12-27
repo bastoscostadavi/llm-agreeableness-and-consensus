@@ -2,7 +2,7 @@
 
 [Working draft](main.pdf) · [Source](main.tex) · [Analysis and reproduction](../phase_fit/README.md)
 
-The introduction points to Figure 1, which uses the full nine-round fit and paired theoretical simulations. Figure 2 tests predictions made using only the first three or six rounds. Appendix C documents the sensitivity to 50% answers.
+The introduction points to Figure 1, which pairs the 12-agent phase map with simulated opinion and trust vectors from two 48-agent societies. A separate [placement plot](../phase_fit/results/placement.pdf) shows the nine-round Luna fit and its 95% credible region. Figure 2 tests predictions made using only the first three or six rounds. Appendix C documents the sensitivity to 50% answers.
 
 To build from the repository root with LaTeX, BibTeX and latexmk, run
 

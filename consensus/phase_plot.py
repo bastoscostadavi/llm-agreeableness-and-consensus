@@ -1,4 +1,4 @@
-"""Locate the fitted population and show matched agent profiles in both regimes."""
+"""Draw two phases and their simulated profiles, with a separate population overlay."""
 import argparse
 import json
 from pathlib import Path
@@ -6,9 +6,9 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt, patheffects as pe
+from matplotlib.collections import LineCollection
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Circle
-from matplotlib.ticker import PercentFormatter
 import numpy as np
 from scipy.interpolate import RegularGridInterpolator
 
@@ -17,10 +17,11 @@ from .phase_fit import PhaseGrid
 
 INK = "#162f46"
 GRAY = "#455d70"
-GOLD = "#ffbf3f"
-LINE = "#f57d38"
+BLUE = "#175fa0"
 COLORS = LinearSegmentedColormap.from_list(
-    "fraction", ["#f5f2e9", "#c3e4d5", "#64bfb2", "#267d8a", "#123456"])
+    "consensus", ["#230b29", "#610d64", "#92208b", "#cd295c", "#f87c73"])
+# Display only the part of the simulation grid encompassing the transition.
+EXTENT = (-1.5, .8, -.25, 1.5)
 
 
 def read_table(file):
@@ -47,84 +48,104 @@ def background(ax, rows):
     grid[np.searchsorted(y,rows["a"]), np.searchsorted(x,rows["mean_mu"])] = rows["consensus"]
     if not np.isfinite(grid).all():
         raise ValueError("Incomplete surface")
-    xx, yy = np.meshgrid(np.linspace(-1.5,.8,461),np.linspace(-.25,1.5,351))
+    left, right, low, high = EXTENT
+    xx, yy = np.meshgrid(np.linspace(left, right, 921), np.linspace(low, high, 701))
     z = RegularGridInterpolator((y,x), grid)((yy,xx))
-    im = ax.imshow(z, origin="lower", extent=(-1.5,.8,-.25,1.5), aspect="auto",
-                   cmap=COLORS, vmin=0, vmax=1, interpolation_stage="data", interpolation="bilinear")
-    ax.contour(xx,yy,z,levels=[.5],colors=[LINE],linewidths=2.2)
-    return im
+    return ax.imshow(z, origin="lower", extent=EXTENT, aspect="auto", cmap=COLORS,
+                     vmin=0, vmax=1, interpolation="bilinear")
+
+
+def project(vectors):
+    """Uncentered rank-two projection, with no stretching of the projected rays."""
+    matrix = np.asarray(vectors, dtype=float)
+    lengths = np.linalg.norm(matrix, axis=1, keepdims=True)
+    if not np.all(np.isfinite(lengths) & (lengths > 0)):
+        raise ValueError("Each agent must have a finite, nonzero vector")
+    unit = matrix / lengths
+    _, _, axes = np.linalg.svd(unit, full_matrices=False)
+    xy = unit @ axes[:2].T
+    # SVD signs are arbitrary. Point the majority right and fix the vertical reflection.
+    if xy[:,0].sum() < 0:
+        xy[:,0] *= -1
+    if xy[np.argmax(abs(xy[:,1])),1] < 0:
+        xy[:,1] *= -1
+    return xy
+
+
+def rays(ax, xy, color):
+    ax.set(xlim=(-1.055,1.055), ylim=(-1.055,1.055), aspect="equal")
+    ax.axis("off")
+    ax.add_patch(Circle((0,0),1,facecolor="#f8fafc",edgecolor="#aabdc7",
+                        linewidth=1.05,linestyle=(0,(2,2))))
+    lines = np.stack([np.zeros_like(xy), xy], axis=1)
+    ax.add_collection(LineCollection(lines, colors=color, alpha=.48, linewidths=.85))
+    ax.scatter(*xy.T, s=8, color=color, linewidths=0, zorder=3)
+    ax.scatter(0,0, s=15, color=INK, linewidths=0, zorder=4)
 
 
 def profiles(fig, data):
-    w=np.array(data["directions"])
-    unit=w/np.linalg.norm(w,axis=-1,keepdims=True)
-    # Use one shared, uncentered projection and orient it deterministically.
-    _,_,v=np.linalg.svd(unit.reshape(-1,3),full_matrices=False)
-    xy=unit@v[:2].T
-    xy*=np.where(xy[0].mean(0)<0,-1.,1.)
-    trust=np.array(data["trust"])
-    palette=LinearSegmentedColormap.from_list("trust",["#b34634","#fcf5ea","#146772"])
-    fig.text(.660,.96,"Opinion vectors",ha="center",weight="bold")
-    fig.text(.875,.96,"Directed trust",ha="center",weight="bold")
-    for k,(title,bottom) in enumerate([("B   Consensus",.562),("C   Polarization",.145)]):
-        fig.text(.572,bottom+.312,title,fontsize=11.6,weight="bold")
-        panel=fig.add_axes([.573,bottom,.176,.285])
-        panel.set(xlim=(-.5,3.5),ylim=(-.53,2.53),aspect="equal")
-        panel.axis("off")
-        for j,(u,v) in enumerate(xy[k]):
-            x,y=j%4,2-j//4
-            panel.add_patch(Circle((x,y),.448,color="#eaf1f4"))
-            panel.arrow(x-.33*u,y-.33*v,.66*u,.66*v,head_width=.29,
-                        head_length=.265,width=.085,length_includes_head=True,
-                        color=INK if u>0 else "#ac482d",lw=0)
-        matrix=fig.add_axes([.79,bottom,.17,.285])
-        matrix.axis("off")
-        np.fill_diagonal(trust[k],np.nan)
-        im=matrix.imshow(trust[k],vmin=0,vmax=1,cmap=palette,interpolation="nearest")
-    cbar=fig.colorbar(im,cax=fig.add_axes([.716,.075,.23,.021]),
-                      orientation="horizontal", ticks=[0,.5,1])
-    cbar.ax.set_xticklabels(["Distrust","Neutral","Trust"])
-    cbar.ax.tick_params(length=0,pad=3,labelsize=10)
-    cbar.outline.set_visible(False)
+    # Paired runs are stored in order [fitted, symmetric].
+    for x, k, title, color in ((.633, 1, "I. Polarization", INK),
+                               (.869, 0, "II. Consensus", BLUE)):
+        fig.text(x,.927,title,weight="bold",ha="center",va="center",color=color,fontsize=14)
+        for y, key, label in ((.667,"directions","Opinion"), (.229,"signed_trust","Trust")):
+            if k == 1:
+                fig.text(.499,y,label,rotation=90,va="center",ha="center",fontsize=14)
+            panel = fig.add_axes([x-.101,y-.212,.202,.424])
+            rays(panel, project(data[key][k]), color)
 
 
-def plot(out=OUT,label="Luna"):
-    data=json.loads((out/"profiles.json").read_text())
-    b,a=data["center"],data["a"]
-    x,y,mass=posterior(out)
-    np.testing.assert_allclose([mass.sum(),mass.sum(0)@x,mass.sum(1)@y],[1,b,a],atol=1e-8)
-    if not (-1.5<b<.8 and -.25<a<1.5):
-        raise ValueError("Extend the displayed simulation grid to include this fit")
-    plt.rcParams.update({"font.size":11.3,"font.family":"DejaVu Sans","text.color":INK,
-        "axes.labelcolor":INK,"xtick.color":GRAY,"ytick.color":GRAY,"pdf.fonttype":42})
-    fig=plt.figure(figsize=(10.7,5.0),facecolor="white")
-    fig.text(.074,.96,"A   Probability of consensus",weight="bold",fontsize=12)
-    ax=fig.add_axes([.075,.266,.45,.649])
-    im=background(ax,read_table(OUT/"surface.csv"))
-    for ref in (ax.axhline,ax.axvline):
-        ref(0,color="#627d88",lw=.9,ls=(0,(4,3)))
-    region=ax.contour(x,y,mass,levels=[cutoff(mass)],colors=["white"],linewidths=1.45)
-    region.set_path_effects([pe.withStroke(linewidth=3.6,foreground=INK)])
-    ax.scatter(b,a,s=99,color=GOLD,edgecolor=INK,lw=1.2,zorder=5)
-    ax.scatter(0,0,s=64,color=INK,edgecolor="white",lw=1.2,marker="s",zorder=5)
-    ax.annotate("B   "+label+" fit",(b,a),xytext=(-1.40,1.27),fontsize=11.5,
-                color="white",weight="bold",arrowprops=dict(arrowstyle="-",color="white",lw=1.1))
-    ax.annotate("C   Symmetric",(0,0),xytext=(-.13,.28),fontsize=11.3,
-                color=INK,weight="bold",arrowprops=dict(arrowstyle="-",color=INK,lw=1.1))
-    ax.set(xlim=(-1.5,.8),ylim=(-.25,1.5),xticks=[-1.5,-1,-.5,0,.5],
-           yticks=np.arange(0,1.51,.5),xlabel=r"Mean initial distrust  $\bar{\mu}_0$",
-           ylabel=r"Agreeableness  $a$")
+def phase_map(ax, rows, *, regions=True):
+    background(ax,rows)
+    ax.set(xticks=[-1.5,-1,-.5,0,.5], yticks=[0,.5,1,1.5])
+    ax.set_xlabel(r"$\bar{\mu}_0$", fontsize=19, labelpad=2)
+    ax.set_ylabel(r"$a$", rotation=0, fontsize=19, labelpad=13)
+    ax.tick_params(length=5, width=1.15, pad=6, labelsize=13.5)
     for spine in ax.spines.values():
-        spine.set_color("#c5cfd5")
-    ax.tick_params(length=3,color="#9aadb7")
-    cb=fig.colorbar(im,cax=fig.add_axes([.075,.075,.45,.021]),orientation="horizontal",
-                    ticks=[0,.25,.5,.75,1],format=PercentFormatter(1))
-    cb.outline.set_visible(False)
-    cb.ax.tick_params(length=0,pad=3,labelsize=10)
-    profiles(fig,data)
-    for ext in ("png","pdf"):
-        fig.savefig(out/("phase."+ext),dpi=155,metadata={"Creator":"consensus.phase_plot"})
-    plt.close(fig)
+        spine.set_linewidth(1.15)
+    if not regions:
+        return
+    for text, x, y in (("I",.35,.23), ("II",-.92,.96)):
+        t = ax.text(x,y,text,ha="center",va="center",color="white",
+                    fontfamily="DejaVu Serif",fontsize=20)
+        t.set_path_effects([pe.withStroke(linewidth=1.5,foreground="#231629")])
+
+
+def overlay(ax, out, data, label):
+    """Keep the fitted coordinates and joint uncertainty available outside Figure 1."""
+    b, a = data["center"], data["a"]
+    x, y, mass = posterior(out)
+    np.testing.assert_allclose([mass.sum(),mass.sum(0)@x,mass.sum(1)@y],[1,b,a],atol=1e-8)
+    if not (EXTENT[0]<b<EXTENT[1] and EXTENT[2]<a<EXTENT[3]):
+        raise ValueError("Extend the displayed simulation grid to include this fit")
+    region = ax.contour(x,y,mass,levels=[cutoff(mass)],colors=["white"],linewidths=1.65)
+    region.set_path_effects([pe.withStroke(linewidth=3.1,foreground=INK)])
+    ax.scatter(b,a,s=65,color=INK,edgecolor="white",lw=1.2,zorder=5)
+    ax.annotate(label,(b,a),xytext=(0,33),textcoords="offset points",ha="center",
+                weight="bold",fontsize=13,color=INK)
+    ax.set(xlim=EXTENT[:2],ylim=EXTENT[2:])
+
+
+def plot(out=OUT, label="Luna"):
+    data = json.loads((out/"profiles.json").read_text())
+    rows = read_table(out/"surface.csv")
+    with plt.rc_context({"font.family":"DejaVu Serif","mathtext.fontset":"dejavuserif",
+                         "text.color":INK,"axes.labelcolor":"black","pdf.fonttype":42}):
+        fig = plt.figure(figsize=(10.5,5),facecolor="white")
+        ax = fig.add_axes([.084,.162,.376,.7896])
+        phase_map(ax, rows)
+        with plt.rc_context({"font.family":"DejaVu Sans"}):
+            profiles(fig,data)
+        meta = {"Creator":"consensus.phase_plot","CreationDate":None}
+        for ext in ("png","pdf"):
+            fig.savefig(out/("phase."+ext),dpi=160,metadata=meta)
+        plt.close(fig)
+        fig = plt.figure(figsize=(5.4,5),facecolor="white")
+        ax = fig.add_axes([.177,.162,.731,.7896])
+        phase_map(ax,rows,regions=False)
+        overlay(ax,out,data,label)
+        fig.savefig(out/"placement.pdf",metadata=meta)
+        plt.close(fig)
 
 
 if __name__=="__main__":

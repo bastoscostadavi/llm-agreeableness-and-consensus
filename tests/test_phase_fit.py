@@ -131,6 +131,28 @@ def test_surface_and_profiles():
     assert len(camps)==2 and (camps[0]!=camps[1]).all()
 
 
+def test_projected_rays_use_simulated_vectors():
+    from consensus.phase_plot import project
+    from consensus.threshold import inputs
+    data=json.loads((OUT/"profiles.json").read_text())
+    n=data["agents"]
+    x,*_=inputs(n,data["seed"],n*data["updates_per_agent"])
+    w=np.array(data["directions"])
+    t=np.array(data["signed_trust"])
+    np.testing.assert_array_equal(w@x.T>=0, data["votes"])
+    assert t.shape==(2,n,n) and n==48
+    assert np.all(abs(t)<=1) and not np.diagonal(t,axis1=1,axis2=2).any()
+    for vectors,minimum in ((w,.99),(t,.97)):
+        for k,matrix in enumerate(vectors):
+            xy=project(matrix)
+            assert xy.shape==(n,2) and np.all(np.linalg.norm(xy,axis=1)<=1+1e-12)
+            unit=matrix/np.linalg.norm(matrix,axis=1)[:,None]
+            s=np.linalg.svd(unit,compute_uv=False)
+            np.testing.assert_allclose(xy.T@xy,np.diag(s[:2]**2),atol=1e-11)
+            assert np.sum(xy**2)/n>minimum
+            assert len(np.unique(np.sign(xy[:,0])))==k+1
+
+
 def test_temporal_targets_and_scores():
     data=cohort("unprompted")
     groups=table(OUT/"time_groups.csv")

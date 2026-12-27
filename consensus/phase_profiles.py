@@ -1,4 +1,4 @@
-"""Matched theoretical populations for the insets of the phase diagram."""
+"""Paired model realizations for the opinion and signed trust projections."""
 import json
 import numpy as np
 from scipy.special import ndtr
@@ -8,8 +8,8 @@ from .model import Society
 from .threshold import inputs
 
 
-def snapshot(center,a,seed=50000):
-    x,w,u,schedule=inputs(12,seed,24000)
+def snapshot(center, a, seed=50012, n=48, updates=2000):
+    x,w,u,schedule=inputs(n,seed,n*updates)
     base = dict(x=x, opinions=ndtr(w@x.T/np.sqrt(2)), reliability=ndtr(-u/np.sqrt(2)))
     sim = Society([base,base],a=[a,0.])
     sim.w[:]=w
@@ -24,9 +24,12 @@ def snapshot(center,a,seed=50000):
     if same.all() or not (votes[1,~same]!=votes[1,0]).all():
         raise ValueError("Second simulation did not polarize")
     order=np.argsort(~same,kind="stable")
-    trust=ndtr(-sim.mu/np.sqrt(1+sim.V))
-    return dict(seed=seed,order=order.tolist(),directions=sim.w[:,order].tolist(),
-                trust=trust[:,order][:,:,order].tolist(),votes=votes[:,order].astype(int).tolist(),
+    # Rows describe how a listener evaluates every speaker. No self-reports occur.
+    trust=2*ndtr(-sim.mu/np.sqrt(1+sim.V))-1
+    trust[:,np.arange(n),np.arange(n)]=0
+    return dict(seed=seed,agents=n,updates_per_agent=updates,
+                order=order.tolist(),directions=sim.w[:,order].tolist(),
+                signed_trust=trust[:,order][:,:,order].tolist(),votes=votes[:,order].astype(int).tolist(),
                 center=center,a=a)
 
 
