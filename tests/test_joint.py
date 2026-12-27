@@ -30,8 +30,8 @@ def test_disallow_self_or_duplicate(data):
         records(data)
 
 
-@pytest.mark.parametrize("learn", [1., 0., .5])
-def test_grid_matches_reference_roll(data, kernel, learn):
+@pytest.mark.parametrize("learn,opinion", [(1.,1.), (0.,1.), (.5,1.), (.5,.5), (.0625,.75)])
+def test_grid_matches_reference_roll(data, kernel, learn, opinion):
     design, peers = records(data)
     grid = Grid(.5, .5, 4, 1.)
     m = len(grid.axis)
@@ -40,8 +40,8 @@ def test_grid_matches_reference_roll(data, kernel, learn):
     ordered = np.broadcast_to(raw[:,None,None], (m*m,2,3,2))
     mu = matrices(ordered, peers)
     for a in (-.6, 0., .95):
-        error = kernel.residuals(design, grid.axis, a, learn)
-        pred = roll(data, 0., a=np.full(m*m, a), noise=mu, learn=learn)
+        error = kernel.residuals(design, grid.axis, a, learn, opinion)
+        pred = roll(data, 0., a=np.full(m*m, a), noise=mu, learn=learn, opinion_gain=opinion)
         loss = 100*(pred-data["post"])
         for g in range(2):
             for r in range(3):

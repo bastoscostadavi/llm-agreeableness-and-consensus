@@ -99,7 +99,7 @@ class Kernel:
                             str(Path(__file__).with_suffix(".cpp")), "-o", str(target)], check=True)
             self.lib = ct.CDLL(str(target))
         array = np.ctypeslib.ndpointer(np.float64, flags="C_CONTIGUOUS")
-        self.lib.residuals.argtypes = [ct.c_int]*2+[ct.c_double]*2+[array]*3
+        self.lib.residuals.argtypes = [ct.c_int]*2+[ct.c_double]*3+[array]*3
         self.lib.residuals.restype = ct.c_int
         self.lib.evidence.argtypes = [ct.c_int]*6+[array]*3
         self.lib.evidence.restype = None
@@ -107,13 +107,13 @@ class Kernel:
         self.lib.sample_pairs.argtypes = [ct.c_int]*4+[array, ints, array, array, ints]
         self.lib.sample_pairs.restype = ct.c_int
 
-    def residuals(self, design, axis, a, learn=1.):
+    def residuals(self, design, axis, a, learn=1., opinion_gain=1.):
         if (design.shape[1:] != (3, 9, 4) or axis.ndim != 1
                 or not np.isin(design[..., 3], (-1,0,1)).all()):
             raise ValueError("Design or axis mismatch")
         m = len(axis)
         out = np.empty((len(design), 3, m, m, 8))
-        rc = self.lib.residuals(3*len(design), m, a, learn, design, axis, out)
+        rc = self.lib.residuals(3*len(design), m, a, learn, opinion_gain, design, axis, out)
         if rc:
             raise ArithmeticError(f"Invalid path, code {rc}")
         return out
@@ -136,15 +136,16 @@ class Kernel:
 class Fit:
     """Full evidence and differences for the 12 exact leave-group-out refits."""
     def __init__(self, kernel, data, grid=Grid(), robust=False, learn=1., workers=3,
-                 folds=True):
+                 folds=True, opinion_gain=1.):
         self.design, self.peers = records(data)
         self.data, self.grid, self.kernel = data, grid, kernel
         self.robust, self.learn = robust, learn
+        self.opinion_gain = opinion_gain
         self.full = np.empty(grid.shape)
         self.diff = np.empty((len(self.design), *grid.shape), np.float32) if folds else None
 
         def run(j):
-            r = kernel.residuals(self.design, grid.axis, grid.axes[0][j], learn)
+            r = kernel.residuals(self.design, grid.axis, grid.axes[0][j], learn, opinion_gain)
             e = kernel.evaluate(r, grid, robust)
             self.full[j] = e[0]
             if folds:
@@ -225,7 +226,7 @@ def draw_pairs(fit, nodes, rng):
     idx = np.empty((*u.shape, 2), dtype=np.int32)
     for j in np.unique(nodes[:, 0]):
         sub = slice(*np.searchsorted(nodes[:, 0], [j, j+1]))
-        err = fit.kernel.residuals(fit.design, axis, a[j], fit.learn)
+        err = fit.kernel.residuals(fit.design, axis, a[j], fit.learn, fit.opinion_gain)
         rc = fit.kernel.lib.sample_pairs(3*len(fit.design), len(axis), len(params[sub]),
                                          fit.robust, err, params[sub], sigma, u[sub], idx[sub])
         if rc:
@@ -256,7 +257,8 @@ def forecast_draws(fit, group, nodes, rng):
     x = axis[support]
     fw, _, fc, _ = responses(h, x[None, None]/np.sqrt(2))
     from scipy.special import ndtr
-    pred = 100*ndtr((z[None, :, None]+vote[None, :, None]*fw/2)/np.sqrt(1+fc/4))
+    gain = fit.opinion_gain
+    pred = 100*ndtr((z[None, :, None]+gain*vote[None, :, None]*fw/2)/np.sqrt(1+gain*fc/4))
     scaled = (pred-y[None, :, None])/sigma[:, None, None]
     ll = -2.5*np.log1p(.25*scaled**2) if fit.robust else -.5*scaled**2
     ix = ix[:, support]
@@ -267,4 +269,4 @@ def forecast_draws(fit, group, nodes, rng):
     selected = np.sum(cum<=thresholds, axis=-1).clip(max=len(x)-1)
     initial = matrices(x[selected].reshape(-1, 1, 3, 2), fit.peers[group:group+1])
     data = {key: v[group:group+1] for key, v in fit.data.items()}
-    return roll(data, 0., a=a, learn=fit.learn, noise=initial)[:, 0, 3:]
+    return roll(data, 0., a=a, learn=fit.learn, noise=initial, opinion_gain=gain)[:, 0, 3:]

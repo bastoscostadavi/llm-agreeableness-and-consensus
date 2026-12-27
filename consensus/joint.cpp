@@ -9,7 +9,7 @@ static double cdf(double x) { return .5*std::erfc(-x/std::sqrt(2.)); }
 
 // At a fixed observed pre-opinion, the trust path for each source depends on
 // just its own initial value. The opinion variance depends on BOTH sources.
-extern "C" int residuals(int listeners, int m, double a, double learn,
+extern "C" int residuals(int listeners, int m, double a, double learn, double gain,
                           const double* data, const double* axis, double* out) {
     std::vector<double> fw(8*m), fc(8*m);
     for (int l=0;l<listeners;l++) {
@@ -45,9 +45,9 @@ extern "C" int residuals(int listeners, int m, double a, double learn,
                 int z=k*m+(x[3]==0?i:j);
                 double& v=c[t%3];
                 double frac=v/(1+v);
-                double p=cdf((x[0]+x[1]*frac*fw[z])/std::sqrt(1+frac*frac*fc[z]));
+                double p=cdf((x[0]+gain*x[1]*frac*fw[z])/std::sqrt(1+gain*frac*frac*fc[z]));
                 *out++=100*p-x[2];
-                v+=v*frac*fc[z];
+                v+=gain*v*frac*fc[z];
                 if (!(v>0 && std::isfinite(p))) return 4;
             }
         }

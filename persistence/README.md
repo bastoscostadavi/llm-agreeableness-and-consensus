@@ -1,5 +1,7 @@
 # Do Luna groups reach consensus near zero mean initial distrust?
 
+**[Follow-up on update rates and longer horizons](rates/README.md).** All projections below use unit rates. Reducing the trust rate while maintaining full opinion updates gives a closer match. Slow and fixed trust predict different outcomes beyond round 57, where we have no LLM observations yet.
+
 **After 57 rounds, 9 of the 12 groups were mixed, 2 had reached lasting consensus within the experiment and 1 was polarized.** No group stayed polarized throughout the final 18 rounds. Many agents grew more confident in different answers without forming the same two camps across all questions.
 
 We resumed all 36 Luna participants in the [adjusted-record experiment](../neutral/METHODS.md) for 48 additional rounds. Each heard 28 binary forecasts from each peer over the full run. The [plan](PLAN.md) fixed the horizon and stability check before the extension. The 1,728 additional probability judgments are [actual participant responses](groups). We continued every group even after it reached consensus or polarization.
