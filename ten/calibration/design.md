@@ -8,3 +8,9 @@ The question is whether self-generated openings yield more movement and whether 
 - After scoring, use all 40 exchanges for sensitivity and identification checks. Additional counterfactual trials must use separate contexts. No intervention feeds back into a society.
 
 The implementation in this commit fixes the forecast generation. Both files record a digest of their exact input prefix. The original poll analysis is retrospective. These 20-exchange fits are an instrument check, separate from the proposed 64-sweep confirmatory design.
+
+## Transfer test after observing the entire first no-poll run
+
+We saw a surprising split between five listeners revising on every occasion and five revising on none. Test it on a fresh ten-person panel with the project list reversed. A seeded directed cycle gives every listener four reports from the same source. Alternate complementary pairs x, y, x, y. These directions are orthogonal, so the first opinion update cannot directly change the projection on y in the model. Trust can carry over. The ten opening forecasts are now available. No subsequent answers have been collected at this checkpoint.
+
+Predict the number of mixed listeners (at least one revision and at least one repeat), vote overlap, strict agreement, and the RMSE of the final shares. Compare a persistent Bernoulli willingness to revise with an independent decision per message. Transfer the first no-poll posterior means and initial trust distribution, sample new relationships, and compare fixed, estimated and unit trust learning. Include a persistence benchmark. The different schedule and ordering make this a diagnostic of transfer. Do not pool it with uniform random interactions to estimate population phase frequencies.

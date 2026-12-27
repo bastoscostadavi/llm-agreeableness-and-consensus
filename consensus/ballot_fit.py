@@ -14,8 +14,8 @@ from scipy.special import logsumexp, ndtr, ndtri
 from scipy.stats import qmc
 
 from .model import responses
-from .ten import N, NAMES, ROOT, schedule
-from .ten_ballot import H, PAIRS, PLANES, SCALE, coords
+from .ten import N, NAMES, ROOT
+from .ten_ballot import H, PLANES, PAIRS, SCALE, VARIANTS, agenda, coords
 from .ten_run import read, replay
 
 BASE = ROOT/"calibration"
@@ -185,7 +185,7 @@ def predict(spec, rows, horizon, sample, draws=2048, seed=81267):
     prob = rng.beta(1+moves,1+len(events)-moves,draws)
     n = np.zeros(draws,int)
     out = {}
-    for t,(e,r,i) in enumerate(schedule(spec["seed"],horizon)[len(events):],len(events)+1):
+    for t,(e,r,i) in enumerate(agenda(spec,horizon)[len(events):],len(events)+1):
         x = PLANES[i]
         # Signed margins are proportional to differences of shares. Round-off is
         # immaterial except for true ties, which follow the stored list order.
@@ -209,7 +209,7 @@ def prefix(path, cut):
     spec = json.loads((path/"design.json").read_text())
     with (path/"events.jsonl").open() as f:
         data = [json.loads(next(f)) for _ in range(N+cut)]
-    if spec["variant"] not in ("free","ballot"):
+    if spec["variant"] not in VARIANTS:
         raise ValueError("Expected a ballot")
     replay(spec,data)
     return spec, data
