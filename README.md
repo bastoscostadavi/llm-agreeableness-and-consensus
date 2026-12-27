@@ -1,8 +1,18 @@
 # From LLM Agreeableness to Multi-Agent Consensus
 
-Can an agreement shift measured from individual LLM responses predict whether a society converges? This repository implements the [Bayesian model](opinion_model.md), runs a controlled LLM experiment, and tests individual updates and collective trajectories separately.
+Can early opinion changes predict which groups will eventually agree? We use a [Bayesian model of opinions and trust](opinion_model.md) to study [twelve groups of three GPT-6 Luna agents](initial_trust/groups) making binary forecasts. Each agent sees peer votes and reports probabilities. We infer trust from those revisions.
 
-**[Unprompted Luna on the phase diagram](phase_fit/README.md).** The same 12 Luna triads give mean initial distrust −0.85 and agreeableness +0.89 with the original uniform half-width of one. Estimating the half-width gives 0.52, mean distrust −0.45 and agreeableness +0.08. Neither fit shows a clear advantage for a free shift over zero on later opinions. [Compare the two phase diagrams](phase_fit/results/phase.png).
+**[Read the ICML working draft](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Analysis, results and replication instructions](phase_fit/README.md) · [Forecast figure](phase_fit/results/forecast.pdf)
+
+![Consensus phase diagram with the Luna fit and two simulations illustrating opinion vectors and directed trust.](phase_fit/results/phase.png)
+
+**Where Luna falls.** With the uniform half-width fixed at one, the nine-round fit yields mean initial distrust −0.85 and agreeableness +0.89. This point lies in the consensus region for twelve simulated agents. The experimental groups are smaller and observed for much less time. Four of twelve triads were unanimous on all three questions at round nine.
+
+**Predicting later votes.** Fitting rounds 1–3 of every group and generating all subsequent interactions predicts 4.17 groups in consensus. Fitting rounds 1–6 predicts 2.44. Under a stricter definition that excludes 50% answers, only three groups agree. A model with unchanging trust remains competitive. These retrospective results motivate testing new model populations with forecasts recorded in advance.
+
+## Earlier experiments
+
+The studies below use different prompts, datasets, fitting assumptions or forecast targets. They document the development of the current analysis.
 
 **[Continuous trust-rate fit to all 57 rounds](persistence/trust_rate/README.md).** The estimated trust update rate is 0.0020 relative to the original unit increment under the theoretical uniform population. Allowing the population center and width to vary gives 0.0017. The prompts targeted zero mean initial distrust, but the fitted average over 72 directed relationships remains slightly trusting.
 

@@ -1,0 +1,325 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,microtype}
+\usepackage{hyperref}
+\usepackage{icml2027}
+\newcommand{\mzero}{\bar{\mu}_0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\figdir}{../phase_fit/results}
+\icmltitlerunning{From LLM Agreeableness to Multi-Agent Consensus}
+
+\begin{document}
+\twocolumn[
+\icmltitle{From LLM Agreeableness to Multi-Agent Consensus}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anonymous@example.org}
+\icmlkeywords{Multi-agent systems, opinion dynamics, Bayesian learning, AI safety}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+When language models exchange predictions, agreement can arise because agents trust unfamiliar peers or because they interpret even mild disagreement as evidence of shared views. We distinguish these mechanisms in a Bayesian model of opinions and directed trust and map the probability of consensus as a function of both. In twelve groups of three GPT-6 Luna agents, four groups agreed on all three questions after nine rounds, compared with 0.64 expected under the symmetric model with the same openings and schedules. Fitting the first three rounds alone places the population on the trusting, agreeable side of the model and predicts 4.17 groups in consensus after six further rounds. A later split predicts only 2.44, and a model with fixed trust remains competitive. The phase diagram connects individual responses to collective outcomes while exposing how little final agreement alone tells us about the mechanism.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose three language models independently evaluate a proposed decision. Two disagree. After exchanging their votes, all three give the same answer. How much independent evidence does the final vote contain? The answer depends on what each agent learned from the others. Even a one-bit message can change both a judgment and the weight given to its sender next time.
+
+This distinction matters for multi-agent safety. Debate can improve reasoning on some tasks \citep{du2024}, while interaction can also produce conventions or amplify collective bias \citep{ashery2025,okawa2026}. A system that treats agreement among deliberating agents as independent corroboration may overstate its confidence. We study the process by which dissent disappears in a setting where agents receive no external feedback about who was correct.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{\figdir/phase.pdf}
+\caption{\textbf{Two routes to consensus.} (A) Each grid point summarizes 256 theoretical societies with 12 agents, six issues and 2,000 updates per agent on average. The orange line marks 50\% consensus. The gold point and white outline show the posterior mean and approximate 95\% joint credible region fitted to all nine rounds of Luna opinion data. Negative $\mzero$ denotes initial trust. (B,C) Two simulations at the marked coordinates share the initial opinion vectors, centered distrust draws, issues and schedule. Each arrow is an agent's normalized opinion vector projected onto a common plane. In the same order, each matrix row gives a listener's trust in the speakers across columns. White diagonal entries are unused. One population aligns, while the other forms mutually distrustful camps. The arrows and matrices illustrate theoretical simulations. Luna supplied only opinion reports.}
+\label{fig:map}
+\end{figure*}
+
+Our starting point is a Bayesian society in which listeners jointly learn about issues and the reliability of peers \citep{caticha2026}. Under symmetric initial conditions, simulated societies typically polarize. In a matched short interaction experiment, groups of language models reach consensus more often than the symmetric model predicts. We ask which changes to the microscopic description could explain this difference.
+
+Figure~\ref{fig:map} summarizes the main result. \emph{Initial trust} determines how much influence a stranger has at first contact. \emph{Agreeableness} shifts how much agreement a listener perceives each time a peer speaks. Either can move a theoretical society across the consensus boundary. When we infer both coordinates from individual opinion changes, the estimated Luna population falls inside the consensus region of the twelve-agent model.
+
+This raises a separate empirical question. Can early interactions predict which groups will later agree? We fit only the first cycle of interactions across all groups and let the fitted model generate later votes and opinions. The forecast recovers the final count closely and ranks the two newly unanimous groups highest among the groups still divided at the cutoff. We examine why this promising result depends on the forecast origin and the definition of agreement.
+
+\paragraph{Related work.}
+\citet{chuang2024} showed that prompting can alter consensus and fragmentation in language-model networks. \citet{ashery2025} studied how local exchanges establish conventions. \citet{okawa2026} related conformity, noise and initial bias to collective outcomes in debate. Our question concerns a different pair of quantities. The starting bias here concerns the \emph{source}, independently of which answer that source favors. We adapt the opinion and trust dynamics of \citet{caticha2026}, using a common agreement shift without group labels. We estimate the two coordinates directly from repeated probability revisions and compare the resulting collective forecasts with observed trajectories.
+
+\section{Learning About Issues and Speakers}
+
+Agent $i$ represents its opinion weights by a Gaussian with mean $\mathbf w_i\in\R^K$ and covariance $C_i$. Its assessment of speaker $j$ is another Gaussian, with mean distrust $\mu_{j\mid i}$ and variance $V_{j\mid i}$. These assessments are directed. The listener can trust a speaker who distrusts the listener.
+
+Every issue has a shared unit vector $\mathbf x$. The speaker sends $\sigma=\operatorname{sign}(\mathbf w_j^\top\mathbf x)$. The listener models the latent correct side as the sign of a noisy projection of its weights, with independent unit Gaussian noise. Conditional on latent distrust $M$, the speaker reverses the correct side with probability $\Phi(M)$, where $\Phi$ is the standard normal CDF. This is the listener's account of the signal. In the simulation the speaker simply sends its current side.
+
+Suppressing listener and speaker indices, write
+\begin{align}
+ \gamma_C^2 &= 1+\mathbf x^\top C\mathbf x,\quad \gamma_V^2=1+V,\\
+ h_w &= \sigma\mathbf w^\top\mathbf x/\gamma_C,\quad
+ k=\mu/\gamma_V .
+\end{align}
+Averaging over the two Gaussian beliefs gives message probability $Z(h_w,k)$, where
+\begin{equation}
+ Z(h,k)=\Phi(h)\Phi(-k)+\Phi(-h)\Phi(k).
+\end{equation}
+The original learner matches the marginal moments of the posterior after each report. With $F_w=\partial_h\log Z$ and $F_\mu=\partial_k\log Z$, the mean updates are
+\begin{align}
+ \Delta \mathbf w &= \sigma C\mathbf x F_w/\gamma_C, &
+ \Delta\mu &= V F_\mu/\gamma_V .
+ \label{eq:updates}
+\end{align}
+Appendix~\ref{app:model} gives the corresponding variance updates. The sign of $F_w$ is opposite to the sign of $k$. A trusted source pulls the listener toward its vote, while a distrusted source pushes it away. In turn, the sign of $F_\mu$ is opposite to the sign of $h_w$. Agreement builds trust and disagreement erodes it. This feedback can stabilize opposing camps across multiple issues.
+
+\subsection{Two Ways to Change the Dynamics}
+
+\paragraph{Initial trust.}
+We initialize $C_i=I$, $V_{j\mid i}=1$ and draw initial distrust independently for every ordered pair as
+\begin{equation}
+ \mu_{j\mid i}(0)=\mzero+u_{j\mid i},\quad
+ u_{j\mid i}\sim\mathrm{Uniform}[-1,1].
+\end{equation}
+We keep the half-width fixed at one throughout. The population center $\mzero=0$ permits individual relationships of either sign. Moving the center left increases the fraction of trusted speakers before any interaction.
+
+\paragraph{Agreeableness.}
+We replace $h_w$ in all four response functions by
+\begin{equation}
+ h=h_w+a.
+\end{equation}
+This behavioral extension recovers the Bayesian rule at $a=0$. Consider a listener who assigns the speaker's side probability $0.40$. Then $h_w=\Phi^{-1}(0.40)\simeq-0.25$. At $a=0$ the listener increases distrust. At $a=0.5$ the same vote instead builds trust. The direction of the immediate change in the opinion mean still depends on $k$. Consequently an agent can learn to trust a speaker even as the two disagree. This distinction motivates observing the same speaker on several issues.
+
+\subsection{Finite-Time Phase Diagram}
+
+We draw initial opinion vectors independently from $\mathcal N(0,I_3)$ and six issues uniformly from the unit sphere in three dimensions. Each update samples a random ordered pair of distinct agents and a random issue. Only the listener updates. We record consensus when every issue has a unanimous sign and polarization when two nonempty camps give exactly opposite sign patterns across all issues. Other outcomes are mixed. These criteria allow different confidence levels within a camp.
+
+With 12 agents, the symmetric setting yields polarization in 509 of 512 fresh runs and consensus in none at an average of 2,000 updates per agent. On the grid of Figure~\ref{fig:map}, the rising 50\% consensus contour crosses $a\simeq0.56$ at $\mzero=0$ and $\mzero\simeq-0.62$ at $a=0$. This is a finite-time crossover. Small positive $a$ need not yield consensus. At large $a$, the normal density in the opinion response can become so small that opinions change slowly. Population size, observation time and issue geometry all affect the contour.
+
+\section{Measuring a Language Model Population}
+
+\subsection{A Matched Forecasting Task}
+
+Each of twelve groups contains three persistent GPT-6 Luna contexts with low reasoning effort. Each agent estimates the probability that option A wins a majority in each of three hypothetical towns. We randomize question order and the local A/B orientation, then transform all responses to common coordinates. No participant receives a poll, a credibility score or a correct answer in the main experiment.
+
+In each round every participant reports a revised probability after seeing a peer's binary prediction or a notice that the vote was withheld. All votes use the state before the round. During rounds 1--3 each listener sees each peer once and receives no vote on the remaining question. During rounds 4--9 each listener sees both peers on each question. There are 72 first contacts, 36 withheld votes and 216 subsequent visible reports. A probability of exactly 50\% maps to the locally displayed A, whose orientation was randomized before interaction.
+
+We represent the three questions by orthogonal axes and initialize the model from the agents' opening probabilities. We replay the synchronous schedule with fresh initial relationships and model-generated votes. This comparison preserves population size, duration, geometry and openings. It avoids equating a nine-round triad with a large, long-lived society.
+
+\paragraph{The empirical contrast.}
+One group started in consensus and four finished there. Of 26 initially divided group--question pairs, 16 became unanimous. At the same horizon the symmetric model predicted 0.64 groups in consensus and 9.21 unanimous group--question pairs in total, compared with 26 observed. It predicted 1.99 polarized groups, compared with zero observed. The short-run discrepancy is primarily about how readily groups align. Most groups in both systems still had mixed outcomes.
+
+\subsection{Inferring the Coordinates from Opinions}
+
+A listener's reported probability $p$ of the positive side determines the normalized projection $z=\Phi^{-1}(p)$. Let $c$ denote the current variance along the issue axis and $f=c/(1+c)$. With $h=\sigma z+a$ and $F_C=\partial_h^2\log Z$, the model's next probability is
+\begin{equation}
+ m=\Phi\left(\frac{z+\sigma f F_w}{\sqrt{1+f^2F_C}}\right).
+ \label{eq:rating}
+\end{equation}
+We use the measured pre-vote opinion when fitting a transition and propagate all latent trust and uncertainty states forward. Each observed revision contributes a Student $t$ density with four degrees of freedom centered at $100m$, with a common estimated scale in percentage points. For withheld votes we skip learning and resume from the next observed opinion.
+
+We integrate over each listener's two latent initial relationships and infer the shared $(\mzero,a)$ and residual scale jointly. Both signs of $a$ are allowed. No reported trust or collective outcome enters the objective. The inferred trust path obeys the assumed dynamics by construction. Later opinions and votes therefore provide the behavioral test of those dynamics. Appendix~\ref{app:fit} details the likelihood and the temporal split.
+
+\section{Locating Luna in the Phase Diagram}
+
+\paragraph{First encounters.}
+Listeners moved toward the speaker 59 times, held their rating 13 times and never moved away. On 31 occasions the first vote opposed the listener's initial side. The listener moved toward it 30 times. With no vote shown, 32 of 36 ratings stayed fixed. These raw directions establish influence before we fit a trust model. Imitation could also produce this pattern.
+
+\begin{table}[t]
+\centering
+\caption{Population coordinates estimated from progressively longer prefixes of the same twelve groups. Brackets give central 95\% credible intervals. The last row locates the point in Figure~\ref{fig:map}.}
+\label{tab:params}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Rounds & Initial distrust $\mzero$ & Agreeableness $a$\\
+\midrule
+1--3 & $-1.18\ [-2.08,-0.79]$ & $1.00\ [0.71,1.30]$\\
+1--6 & $-0.90\ [-1.19,-0.68]$ & $0.89\ [0.72,1.06]$\\
+1--9 & $-0.85\ [-1.10,-0.63]$ & $0.89\ [0.75,1.03]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Joint estimation.}
+The full fit gives $\mzero=-0.849$ and $a=0.889$ (Table~\ref{tab:params}). Both 95\% credible intervals exclude zero under the unit update rates and specified population distribution. The posterior correlation is $-0.62$. Fixing $a=0$ and refitting shifts $\mzero$ to $-0.565$. Fixing $\mzero=0$ and refitting gives $a=0.146$. Assumptions about starting relationships can therefore change the inferred dynamics substantially.
+
+\paragraph{What does each coordinate contribute?}
+We draw parameters from the joint posterior and simulate 512 new twelve-agent populations using the geometry of Figure~\ref{fig:map}. All reach consensus. Keeping starting relationships unchanged and setting $a=0$ yields 78.5\% consensus. Restoring the fitted $a$ and centering distrust at zero yields 87.1\%. Setting both coordinates to zero yields no consensus. Neither factor is individually necessary for consensus in every run.
+
+Simulating the much shorter triad schedules with the fitted parameters and fresh relationships yields 5.52 groups in consensus. Setting only $a$ to zero yields 5.44, whereas centering distrust at zero yields 1.76. Initial trust accounts for much of the alignment at this horizon. A shift that matters over thousands of exchanges can have little effect on a nine-round endpoint.
+
+\section{Predicting Consensus from Early Votes}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{\figdir/forecast.pdf}
+\caption{\textbf{Forecasting the remaining interactions.} (A) Each forecast uses only the indicated initial rounds of all twelve groups. At the cutoff we stop supplying observed votes and ratings. The round-three fit anticipates one transition too early and closely predicts the final count. The round-six fit underpredicts that count. (B) Group probabilities from the first split, ordered by predicted probability. Groups 1 and 2 already agreed at round three. Of the remaining ten, groups 5 and 3 reached consensus under the experimental tie convention.}
+\label{fig:time}
+\end{figure*}
+
+To evaluate prediction, we mask every group's later votes, ratings and opinion states before fitting. The first split uses the 72 visible revisions through round three. Only the future interaction schedule, issue identities and preassigned tie conventions are known. We sample 4,096 joint posterior draws, replay the observed prefix to update latent states, then generate both sides of every subsequent interaction within the model. This predicts 216 later ratings and the evolution of all twelve groups. Each draw shares population parameters across groups and has distinct directed relationships.
+
+\paragraph{Why the first cycle is informative.}
+Each listener has heard each peer exactly once. A new speaker's influence depends directly on its initial relationship and the agreement shift in Eq.~\eqref{eq:rating}. Since no speaker has been heard twice by any listener, the likelihood is identical whether trust updates or stays fixed. Differences in their subsequent predictions isolate how the proposed dynamics use the same starting information.
+
+\begin{table}[t]
+\centering
+\caption{Forecasts from round three. The first numeric column counts expected groups in consensus at round nine (observed 4). Brier scores evaluate 12 group outcomes and 36 group--question outcomes. RMSE covers 216 subsequent ratings in percentage points. Lower errors are better.}
+\label{tab:time}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Brier score} & \\
+\cmidrule(lr){3-4}
+Model & Groups & Group & Issue & RMSE\\
+\midrule
+No change & 2.00 & .167 & .222 & 6.81\\
+Copy fraction & 3.00 & .083 & .139 & 4.63\\
+Symmetric & 3.56 & .050 & .112 & 4.73\\
+Initial trust only & 3.73 & .045 & .102 & 4.79\\
+Agreeableness only & 2.31 & .102 & .181 & 5.37\\
+Both & 4.17 & .041 & .103 & 4.40\\
+Both, fixed trust & 3.69 & .024 & .112 & 4.39\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Collective forecasts.}
+At round three, two groups already agreed on every issue. The joint fit predicts 4.17 groups in consensus at round nine, with a central 95\% simulation interval of 3--6. We observed four. Of the 18 divided group--question pairs, the model predicts 8.07 will become unanimous. Eight did. The two groups that newly reached consensus receive the highest predicted probabilities among the ten divided groups (Figure~\ref{fig:time}). One is borderline at 50.5\%, followed by a nonconverging group at 44.1\%.
+
+The outcome also depends on ties. In group 5 one participant ended at exactly 50\% on all three issues. Its votes under the assigned convention aligned with the other participants. Requiring every rating to fall strictly on one side of 50\% reduces the observed final count to three and reverses the ranking of the two forecast origins (Appendix~\ref{app:time}).
+
+\paragraph{What do the baselines explain?}
+Table~\ref{tab:time} compares identical cutoffs and schedules. In the symmetric model, individual directed relationships can still be inferred from first contacts. This explains why it predicts more agreement than the symmetric population simulated from the opening. Including both parameters lowers rating RMSE relative to either restricted model. The group Brier improvement over initial trust alone is only 0.005, with a descriptive 95\% paired bootstrap interval of $[-0.063,0.087]$. Holding trust fixed gives a lower group Brier score.
+
+\paragraph{Changing the forecast origin.}
+Repeating the analysis after six rounds leaves 108 future ratings. The joint fit predicts 2.44 groups in consensus (central interval 2--3) and 2.59 newly unanimous issues out of 15, compared with four groups and five issues observed. Feedback from simulated rating noise raises the predicted group count to 3.03. In the first split the analogous forecast was 4.03. A good aggregate forecast from one cutoff does not establish calibration across time.
+
+\section{Can Prompts Change the Starting Point?}
+
+We analyzed four additional cohorts of twelve fresh triads each. The same schedules and questions recur across conditions. No agent reported trust. We supplied hypothetical information about peer accuracy and asked whether the inferred population moved toward $\mzero=0$. Earlier observations informed some of the later prompts.
+
+\begin{table}[t]
+\centering
+\caption{Separate nine-round fits to each condition. Toward counts first contacts that moved toward the peer out of 72. The last column counts groups in consensus out of twelve.}
+\label{tab:prompts}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Condition & Toward & $\mzero$ & $a$ & Groups\\
+\midrule
+Unprompted & 59 & $-.85$ & $.89$ & 4\\
+One-time estimates & 62 & $-.50$ & $.69$ & 5\\
+Even odds & 63 & $-.53$ & $.06$ & 7\\
+Paired records & 52 & $-.08$ & $.16$ & 3\\
+Adjusted records & 42 & $+.08$ & $.08$ & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An explicit 50\% accuracy cue still led to movement toward the peer on 63 of 72 first contacts. More forceful cues moved the population center close to zero (Table~\ref{tab:prompts}). Even among 37 first contacts with assigned accuracy at or below 30\% in the adjusted condition, listeners moved toward the peer 22 times. The paired and adjusted conditions each place about 56\% posterior mass inside the target band $|\mzero|\leq0.10$. Neither places its central 90\% interval inside that band.
+
+In the last two arms, reminders repeated the original peer record alongside later votes. They could affect each response directly. The fitted shift also changes across arms. Even odds produces more unanimous groups despite a smaller fitted shift than the unprompted condition. This design cannot identify a causal effect of changing only the initial trust matrix.
+
+\section{Discussion}
+
+The phase diagram separates two reasons a population might converge. Trust gives an unfamiliar speaker influence immediately. Agreeableness determines which disagreements can build future trust. In the model, the two routes can reinforce each other. In Luna, the evidence for early peer influence is direct, while the interpretation of later influence as changing trust remains uncertain.
+
+\paragraph{Scope and limitations.}
+Our estimates describe one model, one context protocol and three binary forecasts per group. A positive agreement shift is a parameter of an effective behavioral description. It need not be a stable property of a model across tasks. The estimates depend on the initial population law, unit gains and residual model. Prior exploratory analyses informed these choices, and the outcomes were known before the chronological analysis. The split tests information flow within a fitted procedure. Prospective evaluation on new populations is still needed.
+
+\paragraph{A test across model populations.}
+A replication can reuse the same questions, schedules and two forecast origins for each new model. We would estimate each population separately, save its early forecasts before collecting later responses, and score both the number and identities of converging groups. A further test would vary group size and duration while keeping the estimated microscopic parameters fixed. This would test whether the collective regimes in Figure~\ref{fig:map} transfer beyond the small groups used for inference.
+
+\paragraph{Implications for safety.}
+No correct outcomes are supplied in our experiment. We measure agreement, leaving accuracy and downstream harm open. The immediate implication for evaluation is to retain independent opening judgments and track when dissent disappears. A unanimous panel that relied on a single influential vote can otherwise be difficult to distinguish from one whose members reached the same conclusion independently.
+
+\section*{Impact Statement}
+The proposed measurements could help auditors test whether multi-agent decision systems preserve independent judgments. The same measurements could guide attempts to elicit conformity. A consensus score alone should never certify a system's reliability. Applications to consequential decisions require separate tests of correctness, calibration and susceptibility to misleading peers.
+
+\section*{AI Disclosure Statement}
+GPT-6 Luna subagents generated the experimental responses. An AI coding assistant helped design the analysis, implement and run simulations, generate figures, and draft this manuscript.
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+\clearpage
+\appendix
+\onecolumn
+\section{Update Equations and Simulation Details}
+\label{app:model}
+
+With $g$ the standard normal density and $Z$ the message probability, the four response functions are
+\begin{align}
+ F_w&=\frac{[1-2\Phi(k)]g(h)}{Z(h,k)}, &
+ F_\mu&=\frac{[1-2\Phi(h)]g(k)}{Z(h,k)},\\
+ F_C&=-F_w(F_w+h), &
+ F_V&=-F_\mu(F_\mu+k).
+\end{align}
+Set $\mathbf u=C\mathbf x$. Compute all increments from the same state, including the two variance increments
+\begin{equation}
+ \Delta C=\frac{F_C}{\gamma_C^2}\mathbf u\mathbf u^\top,\qquad
+ \Delta V=\frac{V^2F_V}{\gamma_V^2}.
+\end{equation}
+Only the current listener updates, and only the relationship with the current speaker changes. In synchronous rounds each listener sees a vote computed before any of the three updates. For the fixed-trust control we set both $\Delta\mu$ and $\Delta V$ to zero while continuing to update $\mathbf w$ and $C$. A nonzero $a$ affects both the opinion and trust channels of the evolving model.
+
+Figure~\ref{fig:map} interpolates simulation frequencies on a grid with spacing 0.1 in mean distrust and a finer spacing near zero in $a$. The random input generator uses seeds 50000--50255 paired across grid points. The two examples use seed 50000 and sort the agents by the polarized camps. Arrows in row-major order show the normalized weight vectors projected onto the first two right singular vectors of the stacked population directions. Arrow colors distinguish the signs of the first projected component. The matrix entry in row $i$, column $j$ is $\Phi(-\mu_{j\mid i}/\sqrt{1+V_{j\mid i}})$. The independent long simulations use seeds 85000--85511. All consensus frequencies refer to the endpoint.
+
+\section{Population Inference and Validation}
+\label{app:fit}
+
+For listener $i$ let $L_i(u,v)$ be the product of Student $t_4$ densities for the visible revisions given the two starting distrust values. Both sources share the evolving variance of an issue. We integrate the two relationships jointly. The contribution of one listener is
+\begin{equation}
+ I_i(\mzero,a,\tau)=\frac14\int_{\mzero-1}^{\mzero+1}\int_{\mzero-1}^{\mzero+1}
+ L_i(u,v\mid a,\tau)\,du\,dv.
+\end{equation}
+The likelihood conditions on the observed pre-vote probabilities and incoming votes at each fitted step. We do not add a second likelihood for the votes. We approximate discrete reports by continuous densities and clip probabilities to $[10^{-6},1-10^{-6}]$ before applying the inverse probit. Independent standard normal priors for $\mzero$ and $a$ are truncated to $[-2.4,2.4]$ and $[-2.5,2.5]$, respectively. The scale prior is log-uniform from 1 to 14 percentage points. We use product trapezoid quadrature with 0.05 spacing in the two coordinates and each initial relationship, and 61 log-scale nodes. Restricted models fix the excluded coordinate to zero and refit all remaining parameters.
+
+For each temporal split the training likelihood stops at the cutoff for every group. Within each posterior draw we sample the two initial relationships jointly for each listener and propagate the state using the observed prefix. The main forecasts simulate the deterministic model from those states. A sensitivity analysis adds independent $t_4$ innovations at the sampled scale to each future revision and clips the resulting probabilities to the unit interval before the next vote. The copying baseline fits a common fraction of the distance to the incoming binary vote by least squares on the same prefix. The Brier score is the mean squared difference between event probabilities and indicators. The reported interval resamples twelve groups in pairs across methods 50,000 times, holding fitted predictions fixed. It omits uncertainty from refitting the shared parameters.
+
+\paragraph{Separate conditional prediction check.}
+We also fit eleven complete groups plus the first contacts in a twelfth, rotating the held-out group. Conditioning each later prediction on its actual pre-vote rating and incoming vote gives 3.29 points RMSE with both coordinates, 3.55 with $a=0$, and 3.27 with fixed trust. The joint model's summed log predictive score for the later sequences falls 11.98 nats below that of the refitted $a=0$ model (approximate paired standard error 16.30). This analysis uses later observations from other groups and answers a different question from the chronological forecasts.
+
+\clearpage
+\section{How the Definition of Consensus Affects Prediction}
+\label{app:time}
+
+A voting protocol must break ties if each speaker sends one bit. An evaluation can still distinguish a unanimous vote from unanimous conviction. We keep every interaction the same and apply two endpoint definitions. Under the experimental rule, a tied agent votes for the option it saw as A. Under the strict rule, all three probabilities must exceed 50\% or all must fall below 50\% on each issue. We apply the same criterion to each simulated trajectory and to each observed group.
+
+\begin{table}[h]
+\centering
+\caption{Round-nine consensus forecasts at two cutoffs. The first two columns give expected counts under the experimental voting rule. The last four columns give Brier scores over twelve group outcomes. Lower scores are better. The experimental rule counts four groups as unanimous and the strict rule counts three.}
+\label{tab:strict}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Expected groups} & \multicolumn{2}{c}{Vote Brier} & \multicolumn{2}{c}{Strict Brier}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Fit through round & 3 & 6 & 3 & 6 & 3 & 6\\
+\midrule
+No change & 2.00 & 2.00 & .167 & .167 & .083 & .083\\
+Copy fraction & 3.00 & 2.00 & .083 & .167 & .167 & .083\\
+Symmetric & 3.56 & 2.99 & .050 & .211 & .024 & .139\\
+Initial trust only & 3.73 & 2.98 & .045 & .214 & .025 & .139\\
+Agreeableness only & 2.31 & 2.82 & .102 & .103 & .072 & .021\\
+Both & 4.17 & 2.44 & .041 & .113 & .123 & .030\\
+Both, fixed trust & 3.69 & 2.93 & .024 & .216 & .088 & .125\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The influential tie.}
+In group 5, listener J reported 50\% on every question throughout the session. In common coordinates, the three reports for the first issue were $(50,52,45)$ at round three and $(50,50,45)$ at round six. The two tied participants then voted for opposite sides because each had seen a different A. At round seven the reports became $(50,48,45)$. The three votes now agreed, with one participant still indifferent. This resolved the group's last disputed issue under the experimental rule.
+
+The joint model assigned group 5 a 99.5\% probability of consensus from round three. From round six none of its 4,096 deterministic continuations reached consensus. The continuous model rarely generates exact ties, so its forecast count is unchanged under the strict criterion at both cutoffs. Changing how we score this single observed group increases the early forecast's Brier score from .041 to .123 and decreases the later forecast's score from .113 to .030 (Table~\ref{tab:strict}). The other newly unanimous group, group 3, ended with strict agreement on every issue.
+
+\paragraph{What the early data identify.}
+The posterior correlation of $\mzero$ and $a$ is $-0.84$ after the first cycle. The likelihood of a first response depends on $a$ even before trust can affect a repeated encounter, because $a$ changes the size of an opinion revision in Eq.~\eqref{eq:rating}. The early estimate of $a$ therefore cannot by itself establish that listeners update their trust. Fixed and evolving trust yield the same first-cycle fit and different forecasts when speakers return.
+
+\paragraph{Forecast integrity.}
+We repeated both analyses with copies of the transcripts ending exactly at each cutoff. The posterior summaries and all predictions matched the results obtained by masking later observations. A separate test changes the hidden votes and opinions and checks that simulated paths remain identical. These checks address data leakage. The choice of analysis remains retrospective.
+
+\section{Additional Prompt Conditions}
+\paragraph{Credibility conditions.}
+The one-time estimates supplied an initial accuracy assessment for each peer. Even odds supplied 50\% before each first contact. Paired records assigned each listener one above-chance and one below-chance peer. Adjusted records shifted the assigned distrust center to $+0.8$. The latter two cohorts repeated their original records throughout. Each arm was fit separately using only opinions and votes. The adjusted population center has a central 95\% interval $[-0.113,0.250]$, and its agreement shift has interval $[-0.043,0.214]$.
+
+\end{document}

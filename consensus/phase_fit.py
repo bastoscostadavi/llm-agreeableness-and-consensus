@@ -1,136 +1,174 @@
-"""Locate unprompted Luna in the original (mean initial distrust, a) plane."""
+"""Estimate the two coordinates of a population with unit uniform half-width."""
 import argparse
-from copy import copy
 import json
+from functools import cached_property
 from pathlib import Path
 
 import numpy as np
+from scipy.special import logsumexp
 
 from .fit import write_csv
-from .joint import Fit, Grid, Kernel, cohort, forecast_draws, select_nodes, summarize
-from .joint_fit import discrete_masses, evidence_table
+from .initial_trust import panels, signs
+from .joint import Fit, Grid, Kernel, ROOT, forecast_draws, select_nodes, summarize
 from .map_surface import OUT
+from .triads import NAMES
+
+DEFAULT = ROOT/"initial_trust/groups"
+MODELS = dict(symmetric=dict(center=0., shift="zero"), trust=dict(shift="zero"),
+              agreement=dict(center=0.), both={})
 
 
-def condition(p,grid,width_one,zero=False):
-    """Select one nested model and renormalize without allocating another full grid."""
-    a,_,_,w=grid.axes
-    mid,one=len(a)//2,np.flatnonzero(np.isclose(w,1.))[0]
-    v=p[mid:mid+1] if zero else p
-    v=v[...,one:one+1] if width_one else v
-    return v/v.sum(),mid if zero else 0,one if width_one else 0
+class PhaseGrid(Grid):
+    """The integration kernel requires all smaller squares to evaluate the unit square."""
+    @cached_property
+    def axes(self):
+        a, scale, b, w = super().axes
+        j = np.flatnonzero(np.isclose(w, 1.))
+        if len(j) != 1:
+            raise ValueError("The quadrature must contain d=1")
+        return a, scale, b, w[:j[0]+1]
 
 
-def nodes(p,grid,width_one,zero,n,rng):
-    v,i,j=condition(p,grid,width_one,zero)
-    return select_nodes(v,n,rng)+np.array([i,0,0,j],np.int32)
+def priors(grid):
+    # Retain only the d=1 likelihood and nuisance scale in every comparison.
+    return {key: grid.prior(width=1., **constraints)[..., -1].copy()
+            for key, constraints in MODELS.items()}
 
 
-def estimate(fit,out,store_mass=True):
-    grid=fit.grid
-    model="updating" if fit.learn else "fixed"
-    priors=discrete_masses(grid,np.exp(grid.prior()))
-    p,z=fit.posterior()
-    full=evidence_table(grid,p,z,priors)
-    results,mass={},[]
-    for name,idx in (("diagram",2),("free_width",0)):
-        for zero in (False,True):
-            key=name+("_zero" if zero else "")
-            q,i,j=condition(p,grid,idx==2,zero)
-            padded=np.zeros_like(p)
-            padded[i:i+q.shape[0],:,:,j:j+q.shape[3]]=q
-            s=summarize(grid,padded)
-            del padded
-            if zero:
-                s["p_positive"]=0.
-            s["log_evidence"]=float(full[idx,int(zero)])
-            results[key]=s
-            if store_mass and idx==2:
-                joint=q.sum((1,3))
-                for ia,ib in zip(*np.where(joint>1e-12)):
-                    mass.append(dict(model=key,a=grid.axes[0][ia+i],
-                                     mean_mu=grid.axes[2][ib],mass=joint[ia,ib]))
-            del q
-    if mass:
-        write_csv(out/"joint.csv",mass)
-    del p
-    rows,details=[],[]
+def posterior(fit, prior, group=None):
+    score = fit.full[..., -1]+prior
+    if group is not None:
+        score += fit.diff[group, ..., -1]
+    z = float(logsumexp(score))
+    return np.exp(score-z), z
+
+
+def nodes(p, grid, n, rng):
+    indices = select_nodes(p, n, rng)
+    return np.column_stack([indices, np.full(n, grid.shape[-1]-1, np.int32)])
+
+
+def estimates(fit, prior, out=None):
+    grid = fit.grid
+    results, mass = {}, []
+    for name, weight in prior.items():
+        p, z = posterior(fit, weight)
+        padded = np.zeros(grid.shape)
+        padded[..., -1] = p
+        s = summarize(grid, padded)
+        del padded
+        stats = {k:s[k] for k in ("a","center","sigma","correlation","p_center_near_zero")}
+        stats["p_positive"] = s["p_positive"] if "shift" not in MODELS[name] else 0.
+        stats["log_evidence"] = z
+        results[name] = stats
+        if out is not None:
+            joint = p.sum(1)
+            for ia, ib in zip(*np.where(joint > 1e-12)):
+                mass.append(dict(model=name, a=grid.axes[0][ia],
+                                 mean_mu=grid.axes[2][ib], mass=joint[ia,ib]))
+    if out is not None:
+        write_csv(out/"joint.csv", mass)
+    return results
+
+
+def predict(fit, g, nd, autonomous):
+    rng = np.random.default_rng([54231,g,2])
+    parts = [forecast_draws(fit, g, block, rng, autonomous=autonomous)
+             for block in np.array_split(nd, 4)]
+    return np.concatenate(parts)
+
+
+def score(fit, prior, results, mode):
+    rows, details, collective = [], [], []
     for g in range(len(fit.design)):
-        # Remove the group's 18 later ratings, retaining only its six first contacts.
-        p,z=fit.posterior(g)
-        log_score=full-evidence_table(grid,p,z,priors)
-        actual=fit.data["post"][g,3:]
-        for name,idx in (("diagram",2),("free_width",0)):
-            rng=np.random.default_rng([11783,g,idx])
-            nd=nodes(p,grid,idx==2,False,4096,rng)
-            predictions={}
-            for gain in ([1.,0.] if fit.learn else [0.]):
-                # Same calibrated directed values in the paired frozen ablation.
-                other=copy(fit)
-                other.learn=gain
-                gen=np.random.default_rng([54231,g,idx])
-                pred=sum(forecast_draws(other,g,block,gen).sum(0)
-                         for block in np.array_split(nd,4))/len(nd)
-                label=model if gain==fit.learn else "freeze_same_fit"
-                predictions[label]=pred
-            for label,pred in predictions.items():
-                rows.append(dict(group=g+1,family=name,trust=label,
-                    log_score=log_score[idx,0] if label==model else None,
-                    zero_a_log_score=log_score[idx,1] if label==model else None,
-                    mse_pp2=np.mean((100*(pred-actual))**2)))
+        actual = fit.data["post"][g,3:]
+        group = fit.data["state"][g]
+        ties = fit.data["ties"][g]
+        def unanimous(prob):
+            side = signs(prob, ties)
+            return (side == side[..., :1, :]).all(-2)
+        initial, final = unanimous(group[3]), unanimous(group[-1])
+        for name, weight in prior.items():
+            if mode == "fixed" and name != "both":
+                continue
+            p, z = posterior(fit, weight, g)
+            nd = nodes(p, fit.grid, 4096, np.random.default_rng([11783,g,2]))
+            pred = predict(fit, g, nd, False).mean(0)
+            future = unanimous(predict(fit, g, nd, True))
+            prob = future.mean(0)
+            key = name if mode == "updating" else "fixed_trust"
+            rows.append(dict(group=g+1, model=key,
+                log_score=results[name]["log_evidence"]-z,
+                mse_pp2=np.mean((100*(pred-actual))**2),
+                issue_brier=np.mean((prob-final)**2),
+                full_probability=future.all(1).mean(), observed_full=int(final.all())))
+            for i in range(3):
+                collective.append(dict(group=g+1,model=key,issue=i+1,
+                    unanimous_r3=int(initial[i]),unanimous_r9=int(final[i]),predicted=prob[i]))
             for t,r in np.ndindex(actual.shape):
-                details.append(dict(group=g+1,family=name,round=t+4,listener="JKL"[r],
-                    observed_pp=100*actual[t,r],**{k:100*v[t,r] for k,v in predictions.items()}))
-        del p
-    return results,rows,details
+                details.append(dict(group=g+1,model=key,round=t+4,listener=NAMES[r],
+                    observed_pp=100*actual[t,r],prediction_pp=100*pred[t,r]))
+    return rows, details, collective
 
 
 def compare(rows):
-    report={}
-    for name in ("diagram","free_width"):
-        def vals(label,key):
-            return np.array([r[key] for r in rows if r["family"]==name and r["trust"]==label])
-        def gain(delta):
-            return dict(total=delta.sum(),se=delta.std(ddof=1)*np.sqrt(len(delta)),
-                        wins=int((delta>0).sum()))
-        metrics={}
-        for label in ("updating","fixed","freeze_same_fit"):
-            metrics[label+"_rmse_pp"]=np.sqrt(vals(label,"mse_pp2").mean())
-        scores=vals("updating","log_score")
-        metrics["updating_vs_refitted_fixed"]=gain(scores-vals("fixed","log_score"))
-        metrics["signed_a_vs_zero"]=gain(scores-vals("updating","zero_a_log_score"))
-        metrics["updating_vs_fixed_at_zero_a"]=gain(
-            vals("updating","zero_a_log_score")-vals("fixed","zero_a_log_score"))
-        metrics["wins_vs_same_fit"]=int(np.sum(vals("updating","mse_pp2")<
-                                               vals("freeze_same_fit","mse_pp2")))
-        report[name]=metrics
+    def vals(name,key):
+        return np.array([r[key] for r in rows if r["model"] == name])
+    report = {}
+    for key in (*MODELS, "fixed_trust"):
+        delta = vals("both","log_score")-vals(key,"log_score")
+        report[key] = dict(log_score=vals(key,"log_score").sum(),
+            rmse_pp=np.sqrt(vals(key,"mse_pp2").mean()),
+            expected_consensus=vals(key,"full_probability").sum(),
+            issue_brier=vals(key,"issue_brier").mean(),
+            both_minus_model=delta.sum(), se=delta.std(ddof=1)*np.sqrt(len(delta)),
+            wins_for_both=int((delta > 0).sum()))
     return report
 
 
-def run(out=OUT):
-    out.mkdir(parents=True,exist_ok=True)
-    data=cohort("unprompted")
-    kernel=Kernel()
-    report,rows,details={},[],{}
-    for mode,learn in (("updating",1.),("fixed",0.)):
-        print("Fitting",mode,flush=True)
-        fit=Fit(kernel,data,Grid(),robust=True,learn=learn)
-        result,folds,values=estimate(fit,out,bool(learn))
+def population(root, *, through=None):
+    paths = sorted(root.glob("g[0-9]*"))
+    designs = [json.loads((path/"design.json").read_text()) for path in paths]
+    if len(designs)<2 or len({d["seed"] for d in designs}) != len(paths):
+        raise ValueError("Use at least two distinct group seeds")
+    sources = {d["source"] for d in designs}
+    if len(sources)!=1 or any("briefing" in d for d in designs):
+        raise ValueError("Use a single unprompted population")
+    return panels(root,through=through), dict(source=sources.pop(), groups=len(paths),
+                                             half_width=1, seeds=[d["seed"] for d in designs])
+
+
+def run(out=OUT, root=DEFAULT):
+    data, meta = population(root)
+    out.mkdir(parents=True, exist_ok=True)
+    grid = PhaseGrid()
+    prior = priors(grid)
+    kernel = Kernel()
+    rows, details, collective = [], [], []
+    for mode, learn in (("updating",1.), ("fixed",0.)):
+        print("Fitting", mode, meta["source"], flush=True)
+        fit = Fit(kernel, data, grid, robust=True, learn=learn)
+        stats = estimates(fit, prior, out if learn else None)
+        (out/(mode+".json")).write_text(json.dumps(stats,indent=2,allow_nan=False)+"\n")
+        folds, preds, outcomes = score(fit,prior,stats,mode)
         del fit
-        report[mode]=result
         rows.extend(folds)
-        for rec in values:
-            key=tuple(rec[k] for k in ("family","group","round","listener"))
-            details.setdefault(key,{}).update(rec)
-        (out/(mode+".json")).write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
-        print(mode,result["diagram"]["a"],result["diagram"]["center"],flush=True)
-    report["comparison"]=compare(rows)
+        details.extend(preds)
+        collective.extend(outcomes)
     write_csv(out/"folds.csv",rows)
-    write_csv(out/"predictions.csv",details.values())
-    (out/"comparison.json").write_text(json.dumps(report["comparison"],indent=2)+"\n")
+    write_csv(out/"predictions.csv",details)
+    write_csv(out/"collective.csv",collective)
+    summary = compare(rows)
+    for name, value in (("comparison",summary),("population",meta)):
+        (out/(name+".json")).write_text(json.dumps(value,indent=2,allow_nan=False)+"\n")
+    print(summary,flush=True)
 
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out",type=Path,default=OUT)
-    run(ap.parse_args().out)
+    ap.add_argument("--groups",type=Path,default=DEFAULT)
+    ap.add_argument("--out",type=Path)
+    args=ap.parse_args()
+    if args.groups.resolve()!=DEFAULT.resolve() and (not args.out or args.out.resolve()==OUT.resolve()):
+        ap.error("Use a separate --out directory for a new population")
+    run(args.out or OUT,args.groups)

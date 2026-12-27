@@ -12,6 +12,7 @@ from .opinions import ITEMS
 
 NAMES = "JKL"
 ROUNDS = 9
+LUNA = "subagent:gpt-6-luna:low"
 
 
 def balanced_rounds(seed, extra):
@@ -29,7 +30,9 @@ def balanced_rounds(seed, extra):
     return rounds
 
 
-def design(seed, briefing=None, *, archived=False):
+def design(seed, briefing=None, *, archived=False, source=LUNA):
+    if not isinstance(source,str) or not source.strip():
+        raise ValueError("Supply a model and collection protocol")
     rng = random.Random(seed)
     items = rng.sample(range(len(ITEMS)), 3)
     orders = [rng.sample(range(3), 3) for _ in NAMES]
@@ -44,7 +47,7 @@ def design(seed, briefing=None, *, archived=False):
             e = first[i] if t < 3 else second[i] if t < 6 else sum(peers)-second[i]
             rounds[t][r] = dict(issue=i, speaker=rng.choice(peers) if e is None else e,
                                 shown=e is not None)
-    d = dict(seed=seed, source="subagent:gpt-6-luna:low", items=items,
+    d = dict(seed=seed, source=source, items=items,
              orders=orders, flip=flip, rounds=rounds)
     if briefing is not None:
         # Independent stream preserves the exact earlier unprompted design.
@@ -73,13 +76,13 @@ def design(seed, briefing=None, *, archived=False):
     return d
 
 
-def init(root, count=12, first=12101, briefings=None):
+def init(root, count=12, first=12101, briefings=None, *, source=LUNA):
     root.mkdir(parents=True, exist_ok=False)
     for j in range(count):
         path = root/f"g{j+1:02d}"
         path.mkdir()
         info = None if briefings is None else briefings[j]
-        (path/"design.json").write_text(json.dumps(design(first+j,info), indent=2)+"\n")
+        (path/"design.json").write_text(json.dumps(design(first+j,info,source=source), indent=2)+"\n")
         (path/"replies.jsonl").touch()
 
 
@@ -166,7 +169,7 @@ def prompt(d, p, r, t):
 
 
 def replay(d, log):
-    if d != design(d["seed"], d.get("briefing"), archived=True):
+    if d != design(d["seed"], d.get("briefing"), archived=True, source=d["source"]):
         raise ValueError("Design mismatch")
     history, pending = [], {}
     for row in log:
@@ -235,13 +238,14 @@ def main():
     build.add_argument("path", type=Path)
     build.add_argument("--count", type=int, default=12)
     build.add_argument("--first", type=int, default=12101)
+    build.add_argument("--source",default=LUNA,help="Protocol, model identifier and settings for the actual participants")
     step = sub.add_parser("turn")
     step.add_argument("path", type=Path)
     step.add_argument("actor", choices=NAMES)
     step.add_argument("--answer")
     args = ap.parse_args()
     if args.action == "init":
-        init(args.path, args.count, args.first)
+        init(args.path, args.count, args.first, source=args.source)
     else:
         print(turn(args.path, args.actor, args.answer))
 

@@ -241,7 +241,7 @@ def matrices(ordered, peers):
     return matrix
 
 
-def forecast_draws(fit, group, nodes, rng):
+def forecast_draws(fit, group, nodes, rng, *, autonomous=False):
     """Integrate over held-out initial edges conditional only on their first responses."""
     from .model import responses
     a, sigma, b, w = [axis[ix] for axis, ix in zip(fit.grid.axes, nodes.T)]
@@ -269,4 +269,8 @@ def forecast_draws(fit, group, nodes, rng):
     selected = np.sum(cum<=thresholds, axis=-1).clip(max=len(x)-1)
     initial = matrices(x[selected].reshape(-1, 1, 3, 2), fit.peers[group:group+1])
     data = {key: v[group:group+1] for key, v in fit.data.items()}
+    if autonomous:
+        # Condition on three calibration rounds, then generate all votes internally.
+        return roll(data, 0., a=a, learn=fit.learn, noise=initial, opinion_gain=gain,
+                    autonomous=True, warmup=3)[:, 0, -1]
     return roll(data, 0., a=a, learn=fit.learn, noise=initial, opinion_gain=gain)[:, 0, 3:]

@@ -1,44 +1,47 @@
 {
-  "diagram": {
-    "updating_rmse_pp": 3.2912927893312953,
-    "fixed_rmse_pp": 3.266470375024887,
-    "freeze_same_fit_rmse_pp": 3.3960382737982715,
-    "updating_vs_refitted_fixed": {
-      "total": -14.172172994893003,
-      "se": 13.174585465136161,
-      "wins": 5
-    },
-    "signed_a_vs_zero": {
-      "total": -11.978191615795481,
-      "se": 16.300400568226173,
-      "wins": 4
-    },
-    "updating_vs_fixed_at_zero_a": {
-      "total": 8.588308276482849,
-      "se": 3.3574834356755487,
-      "wins": 9
-    },
-    "wins_vs_same_fit": 8
+  "symmetric": {
+    "log_score": -545.9626664137111,
+    "rmse_pp": 3.513148473112464,
+    "expected_consensus": 3.462158203125,
+    "issue_brier": 0.1212043580081728,
+    "both_minus_model": -11.058656149340663,
+    "se": 16.14874754914629,
+    "wins_for_both": 4
   },
-  "free_width": {
-    "updating_rmse_pp": 3.4089601050239278,
-    "fixed_rmse_pp": 3.2865088653551235,
-    "freeze_same_fit_rmse_pp": 3.4304355957537873,
-    "updating_vs_refitted_fixed": {
-      "total": -0.8848217667938343,
-      "se": 6.158678858618933,
-      "wins": 5
-    },
-    "signed_a_vs_zero": {
-      "total": -0.6603171207068499,
-      "se": 3.7379760884256727,
-      "wins": 7
-    },
-    "updating_vs_fixed_at_zero_a": {
-      "total": 5.588941073399155,
-      "se": 2.849725828862548,
-      "wins": 9
-    },
-    "wins_vs_same_fit": 8
+  "trust": {
+    "log_score": -545.0431309472564,
+    "rmse_pp": 3.548274197586249,
+    "expected_consensus": 3.7734375,
+    "issue_brier": 0.1036884287993113,
+    "both_minus_model": -11.978191615795367,
+    "se": 16.30040056822618,
+    "wins_for_both": 4
+  },
+  "agreement": {
+    "log_score": -543.6008112862872,
+    "rmse_pp": 3.3680392739690577,
+    "expected_consensus": 4.00732421875,
+    "issue_brier": 0.08986044923464458,
+    "both_minus_model": -13.4205112767645,
+    "se": 13.280175255989864,
+    "wins_for_both": 5
+  },
+  "both": {
+    "log_score": -557.0213225630517,
+    "rmse_pp": 3.2912927893312873,
+    "expected_consensus": 4.45654296875,
+    "issue_brier": 0.11007043719291686,
+    "both_minus_model": 0.0,
+    "se": 0.0,
+    "wins_for_both": 0
+  },
+  "fixed_trust": {
+    "log_score": -542.8491495681587,
+    "rmse_pp": 3.266470375024849,
+    "expected_consensus": 4.107421875,
+    "issue_brier": 0.09750240875615014,
+    "both_minus_model": -14.172172994893003,
+    "se": 13.174585465136161,
+    "wins_for_both": 5
   }
 }

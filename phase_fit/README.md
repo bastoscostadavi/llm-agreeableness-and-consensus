@@ -1,80 +1,91 @@
-# Where does unprompted Luna fall on the phase diagram?
+# Can early opinion changes predict later consensus?
 
-**Luna starts on the trusting side in both fits. The size of the inferred agreeableness shift depends strongly on the starting distribution.** Keeping the original uniform spread puts the fitted point well inside the theoretical consensus region. Estimating the spread puts it close to the 50% contour at 12 agents. Allowing a shift does not reliably improve predictions of later opinion revisions in either fit.
+[ICML working draft](../paper/main.pdf) · [Forecast figure](results/forecast.pdf) · [All forecast scores](results/time_summary.csv) · [Group probabilities](results/time_groups.csv)
 
-![Two phase diagrams comparing the original and fitted uniform half-widths. The smaller half-width moves Luna's fitted position close to the 50% consensus line.](results/phase.png)
+The [unprompted experiment](../initial_trust/groups) used 12 groups of three persistent GPT-6 Luna agents. Each agent estimated majority outcomes for three hypothetical towns. A peer could share only a binary vote. No participant supplied trust ratings or received a credibility cue in this cohort. We inferred the six directed relationships in each triad from opinion revisions.
 
-## What varies when we estimate the spread?
+## Predicting the rest of each session
 
-Each directed relationship has an initial mean distrust. Negative values indicate trust. The population model is
+Stop every group at the same round. Fit the population and its 72 initial relationships using only visible revisions so far. Carry the resulting latent states forward and simulate the remaining rounds using the known schedule. The model generates **both votes and opinions** after the cutoff. Each of 4,096 draws shares population parameters across groups. Only the schedule, issue identities, visibility and tie rules are known in advance.
 
-$$
-\mu_{j\mid i}(0) \sim \mathrm{Uniform}[\bar\mu_0-d,\bar\mu_0+d].
-$$
+| Rounds used | Later ratings | Mean initial distrust | Agreeableness | Predicted unanimous groups at round 9 (95% simulation interval) | Observed | Predicted / observed newly unanimous issues |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1–3 | 216 | −1.183 | 0.996 | 4.17 (3–6) | 4 | 8.07 / 8 of 18 |
+| 1–6 | 108 | −0.905 | 0.894 | 2.44 (2–3) | 4 | 2.59 / 5 of 15 |
 
-The horizontal axis $\bar\mu_0$ moves the center. The **half-width** $d$ controls how different the relationships can be at the start. For example, hold the center fixed at −0.45. With $d=1$, starting values range from −1.45 to +0.55. With $d=0.52$, they range from −0.97 to +0.07. The population standard deviation is $d/\sqrt{3}$. Each listener's uncertainty about a given peer starts at $V_0=1$ in both fits. The half-width is constant through time.
+Consensus means all three agents vote for the same side of each of the three issues. The last column considers only group–issue pairs divided at the cutoff. The intervals describe simulations under the fitted model. We designed this analysis after seeing the outcomes. Repeating the fits with transcripts physically truncated at each cutoff produced identical parameter summaries and predictions.
 
-The original two-parameter diagram fixes $d=1$ and estimates both $\bar\mu_0$ and $a$. The second panel adds a third parameter. Its background uses $d=0.516$, the fitted mean, and its outline averages over the posterior uncertainty in $d$. It is a different slice of the theoretical model. The observed opinions are identical in the two fits.
+**Which groups?** Groups 1 and 2 already agreed at round three. The model ranked groups 5 (99.5%) and 3 (50.5%) highest among the ten remaining groups. Both ended in voting consensus. The next group, 8 (44.1%), stayed divided.
 
-| Fit | Half-width $d$ | Mean distrust $\bar\mu_0$ | Agreeableness $a$ | Uniform support at fitted means |
+**Why the cutoff matters.** A 50% forecast votes for the speaker's locally displayed A, independently randomized in advance for each question. In group 5, one agent stayed at 50% on all three issues. At round six another agent tied on the group's remaining disputed issue and voted the opposite way. None of the 4,096 continuations from that point predicted consensus for group 5. Requiring strict agreement excludes that group from the observed endpoint. The two model forecasts remain 4.17 and 2.44, compared with **three** observed. This changes which forecast is closer. We keep the original votes in the history for both definitions.
+
+| Model fitted through round 3 | Expected groups | Group Brier | Strict group Brier | Rating RMSE (points) |
 | --- | ---: | ---: | ---: | ---: |
-| Original spread | 1 fixed | −0.849 [−1.104, −0.628] | +0.889 [0.748, 1.031] | [−1.849, +0.151] |
-| Estimated spread | 0.516 [0.405, 0.636] | −0.446 [−0.543, −0.354] | +0.079 [−0.017, 0.183] | [−0.962, +0.070] |
+| Keep opinions fixed | 2.00 | .167 | .083 | 6.81 |
+| Copy a fitted fraction of the vote | 3.00 | .083 | .167 | 4.63 |
+| Symmetric population | 3.56 | .050 | .024 | 4.73 |
+| Initial trust only | 3.73 | .045 | .025 | 4.79 |
+| Agreeableness only | 2.31 | .102 | .072 | 5.37 |
+| Both | 4.17 | .041 | .123 | 4.40 |
+| Both, freeze trust | 3.69 | .024 | .088 | 4.39 |
 
-Estimates are posterior means with central 95% credible intervals. The last column gives endpoints for a hypothetical population. Actual relationships may occupy only part of that range. Under the second fit, the posterior probability of a positive shift is 96.2%. Its magnitude is small, and the 95% interval includes zero. Wider starting distributions allow more extreme responses to peers. The model can partly compensate by shifting both average distrust and perceived agreement. This sensitivity limits what a large fitted $a$ alone can establish.
+Lower error scores are better. A symmetric population still permits individual relationships inferred from first responses. The joint fit improves group Brier over initial trust alone by 0.005, with a descriptive 95% paired bootstrap interval of [−0.063, 0.087]. We resample groups, holding predictions fixed. These data give limited evidence for a predictive advantage of adding agreeableness. The same limitation applies to evolving trust. Until round three, each listener encounters each peer exactly once, so fixed and evolving trust give identical likelihoods. Their subsequent predictions differ.
 
-## Is the trust equation independently supported?
+The main simulation treats rating errors as measurement noise. Rows ending in `_noise` feed Student t innovations back into subsequent votes. For the joint fit this gives expected final counts of 4.03 and 3.03. See [parameter intervals](results/time_fit.json), [round-by-round paths](results/time_trajectory.csv), [group–issue probabilities](results/time_issues.csv) and [rating predictions](results/time_ratings.csv).
 
-The [12 unprompted groups](../initial_trust/groups) contain 36 persistent Luna agents, three orthogonal binary issues, and nine synchronous rounds. No peer credibility records or ratings enter the fit. Each listener saw each peer's vote four times, giving 72 directed relationships and 288 visible revisions. We excluded every prompted arm, including the [stopped pilot](../initial_only/PLAN.md).
+## Where does Luna fall on the phase diagram?
 
-We infer the starting values from opinions. Given those values, the observed history and the parameters, the [model equations](../opinion_model.md) generate every subsequent trust value and variance. A reconstructed trajectory follows these equations by construction. The independent observations available to test them are later opinions.
+![Phase diagram with the full Luna fit and paired simulations showing opinion vectors and directed trust.](results/phase.png)
 
-For each group we fit on the other eleven groups and six first contacts in the target group. We then predict the 18 remaining ratings in rounds 4–9, giving 216 predictions. Each prediction uses the actual prior opinion and the speaker's vote. We keep the opinion gain at one and compare a unit trust gain with zero trust gain. The zero-gain model holds both distrust and its variance fixed. It can refit its starting population, shift and residual scale. Both models still update opinion uncertainty.
+We use the [model equations](../opinion_model.md) with unit opinion and trust gains, initial opinion covariance $C_0=I$ and initial distrust variance $V_0=1$. Each directed initial mean is drawn independently from $\mathrm{Uniform}[\bar\mu_0-1,\bar\mu_0+1]$. The half-width is fixed at $d=1$. Negative $\bar\mu_0$ means more initial trust. The shift $a$ acts on perceived agreement in each exchange. Both signs are allowed.
 
-| Initial spread | Trust updates | Same fit, freeze trust | Refit with fixed trust | Log score gain from updating vs refit | Groups favoring updates |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Original | 3.29 | 3.40 | 3.27 | −14.17 ± 13.17 | 5/12 |
-| Estimated | 3.41 | 3.43 | 3.29 | −0.88 ± 6.16 | 5/12 |
+We fit Student $t_4$ errors in rating points, with the [joint likelihood](../joint/METHODS.md) restricted to this fixed distribution. Integrating over the two relationships per listener and the residual scale, the [nine-round fit](results/updating.json) gives $\bar\mu_0=-0.849$ [−1.104, −0.628] and $a=0.889$ [0.748, 1.031]. Brackets give central 95% credible intervals conditional on these assumptions. The posterior correlation is −0.62. Trust trajectories follow the equations by construction. The time tests above evaluate the consequences for later opinions.
 
-The first three numbers are held-out RMSE in percentage points, lower is better. Freezing the same fitted draws shows that the equation contributes within that fit. Allowing the fixed-trust alternative to fit its own parameters removes that advantage. These data give no clear predictive evidence for the specified trust update with $a$ free. This comparison cannot rule out slower or different trust dynamics.
+- **Figure 1** uses the nine-round fit. The [surface](results/surface.csv) uses 256 seeds per grid point, 12 agents, six random directions and 2,000 interactions per agent on average. The white outline approximates a 95% joint credible region. The [opinion and trust profiles](results/profiles.json) show paired simulations with the same seed, 50000.
+- **Long theoretical simulations** use 512 additional seeds at each size. At 12 agents the [consensus fraction](results/transfer.csv) is 100% with both fitted parameters, 78.5% when setting only $a=0$, 87.1% when setting only $\bar\mu_0=0$, and 0% when setting both to zero. The symmetric setting polarizes 509 times. This is an extrapolation to another geometry and duration.
+- **Nine-round simulations from the opening** match the actual triads' initial opinions and schedules and draw fresh relationships. The [symmetric model](results/short.csv) predicts 0.64 groups in consensus and 1.99 polarized. Luna produced four and zero. Under the full fit, setting only $a=0$ changes the expected consensus count from 5.52 to 5.44. Setting only $\bar\mu_0=0$ reduces it to 1.76. These are descriptive checks on the data used to fit the parameters.
+- **Refitting a restriction** allows the remaining coordinate to adjust. For example, fitting with $a=0$ gives $\bar\mu_0=-0.565$. The resulting theoretical consensus rates differ from setting one coordinate to zero after fitting. The [prompt conditions](results/prompts.csv) are separate populations. None were pooled into the main analysis.
 
-The joint log scores use the integrated predictive density for each group's later sequence. Higher is better. The ± values are descriptive standard errors of summed paired differences over 12 groups. Overlap of training sets limits this approximation.
+A separate [group cross-validation](results/comparison.json) uses eleven complete groups and the target group's first cycle. Its [conditional ratings](results/predictions.csv) use the actual later incoming votes and prior opinions. Its [collective predictions](results/collective.csv) generate future votes autonomously. This check has access to later rounds in the other groups and answers a different question. The [earlier exploratory analyses](https://github.com/bastoscostadavi/llm-agreeableness-and-consensus/tree/e65f7bbef2422b8667991e05c0c7ae5bf8efc94d/phase_fit) document how assumptions about starting relationships affect inference.
 
-- Allowing signed $a$ versus refitting with $a=0$ under evolving trust gives −11.98 ± 16.30 nats at the original spread and −0.66 ± 3.74 at estimated spread.
-- Estimating the spread versus fixing it at one gives +12.20 ± 13.49 nats with evolving trust and signed $a$ (7/12 groups). Neither spread has a decisive predictive advantage.
-- If we impose $a=0$ on both models, updating trust improves the score by +8.59 ± 3.36 and +5.59 ± 2.85 nats respectively (9/12 groups each). The conclusion about trust dynamics depends on which other parameters can adjust.
+## Reproduce from recorded responses
 
-See [posterior summaries](results/updating.json), [fixed-trust fits](results/fixed.json), [fold scores](results/folds.csv), [predictions](results/predictions.csv) and [comparisons](results/comparison.json).
-
-## Observed behavior and theoretical projections
-
-**Observed at round nine.** Four of the twelve Luna triads agreed on all three signs, eight were mixed, and none split into two exactly opposing camps. Across all groups, 26 of the 36 group–issue combinations were unanimous. Sign consensus allows different probability ratings.
-
-**Matched simulations.** Starting from the recorded opening opinions and schedules, we simulated autonomous votes and opinions for nine rounds with fresh draws of directed distrust. Averaging 4,096 replicates of the twelve groups, the original spread predicts 5.52 groups in consensus, the estimated spread predicts 4.47, and the original spread refitted at zero shift predicts 3.94. This [descriptive check](results/short.csv) uses the same data for fitting and comparison and omits reporting noise.
-
-**Longer simulations.** The following are [theoretical consensus frequencies](results/transfer.csv) at 2,000 interactions per agent on average. Each cell uses 512 new societies with six random issue directions in three dimensions, independent Gaussian opinion vectors, uniform directed starting distrust and asynchronous random pairings. Each replicate draws the population parameters jointly from the indicated fit. We reuse random schedules and initial random offsets across the four rows at each size.
-
-| Parameter choice | 12 agents | 48 agents | 96 agents |
-| --- | ---: | ---: | ---: |
-| Original spread, fitted shift and center | 100% | 100% | 100% |
-| Same draws, set only $a$ to zero | 78.5% | 99.8% | 100% |
-| Original spread, refit at $a=0$ | 38.7% | 71.7% | 86.7% |
-| Estimated spread, fitted shift and center | 38.9% | 71.5% | 96.9% |
-
-The second row isolates the effect of removing agreeableness in the fitted theoretical societies. The third asks what the data imply if we start with a zero-shift model. In that fit, mean distrust changes from −0.849 to −0.565. Positive starting trust alone can drive consensus. The projected fractions depend on population size, issue geometry and observation time. A value of 100% means 512 successes in this run. We have no corresponding long-run unprompted Luna observations.
-
-## Reproduce
-
-We use the [existing likelihood and priors](../joint/METHODS.md) with Student $t_4$ errors, signed $a$, $C_0=I$ and unit opinion and trust gains for the phase fit. We integrate over the latent relationships and reporting scale. The training folds use 4,096 draws for prediction means and quadrature for joint log scores. The original-width [joint posterior](results/joint.csv) omits cells with mass at most $10^{-12}$. The estimated-width posterior uses the [archived joint fit](../joint/results/student/unprompted) to preserve the correlation among all three parameters.
-
-The [original surface](results/surface.csv) extends the [existing scan](../neutral/results/surface_12.npz) toward greater trust with the same 256 seeds. The overlap is checked seed by seed. The [second surface](results/narrow.csv) uses the first 128 of those seeds. Colors and the 50% contour interpolate the simulated grid. White outlines approximate 95% highest posterior density regions on the joint grid. The transfer table uses independent seeds 85000–85511 and direct simulations, including uncertainty in the width when estimated.
-
-Run from the repository root with Python 3.10+, a C++17 compiler, [dependencies](../requirements.txt) and the checked-in results. These commands need no LLM calls.
+Use Python 3.10 or later, a C++17 compiler and [these dependencies](../requirements.txt). Run from the repository root. These commands make no model calls.
 
 ```sh
+python3 -m consensus.phase_time
+python3 -m consensus.phase_report
 python3 -m consensus.phase_fit
+python3 -m consensus.phase_prompts
 python3 -m consensus.map_surface
 python3 -m consensus.phase_transfer
+python3 -m consensus.phase_profiles
 python3 -m consensus.phase_plot
 python3 -m pytest -q
+```
+
+## Replicate with another language model
+
+Give each population a fresh directory. Record the actual model and settings in the source tag. The tag labels the data. The [relay](../consensus/triads.py) supplies the same questions, schedules and seeds as the Luna experiment. Supply three independent persistent model contexts per group following the [participant protocol](../initial_trust/METHODS.md#luna-groups). The relay does not call an inference provider.
+
+```sh
+run=runs/model-id
+python3 -m consensus.triads init "$run/groups" --source 'protocol:model-id:settings'
+```
+
+Pause every group immediately after the three round-3 responses, before entering any round-4 response. Save the first forecast. Resume the same participants through round 6 and repeat with a fresh output folder. Each command requires transcripts ending exactly at its cutoff and refuses to overwrite an existing directory.
+
+```sh
+python3 -m consensus.phase_time --groups "$run/groups" --forecast-only 3 --out "$run/forecast3"
+# Resume through round 6 before running the next command.
+python3 -m consensus.phase_time --groups "$run/groups" --forecast-only 6 --out "$run/forecast6"
+```
+
+After round 9, score the two splits and fit that population separately. Compare the saved forecast columns with their counterparts in the scored files. Keep the original forecasts for the prospective analysis.
+
+```sh
+python3 -m consensus.phase_time --groups "$run/groups" --out "$run/results"
+python3 -m consensus.phase_report --groups "$run/groups" --out "$run/results"
+python3 -m consensus.phase_fit --groups "$run/groups" --out "$run/results"
+python3 -m consensus.phase_transfer --groups "$run/groups" --out "$run/results"
 ```

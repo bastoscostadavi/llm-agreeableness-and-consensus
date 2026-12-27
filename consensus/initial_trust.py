@@ -53,10 +53,16 @@ def first_contacts(p, s, y, source, ids, out):
     return result
 
 
-def panels(root):
+def panels(root, *, through=None):
+    """Replay complete logs or require a cohort paused exactly at a forecast origin."""
     events, states, ties = [], [], []
     for path in sorted(root.glob("g[0-9]*")):
-        d,h,_=load(path)
+        d,h,pending=load(path,complete=through is None)
+        if through is not None:
+            if len(h)!=through+1 or pending or through>=len(d["rounds"]):
+                raise ValueError(f"{path} must end exactly at round {through}")
+            # Preserve the scheduled array shape. The forecast kernel masks this tail.
+            h.extend([[[50]*3 for _ in NAMES] for _ in range(len(d["rounds"])-through)])
         states.append(h)
         ties.append(np.where(d["flip"],-1,1))
         group=[]

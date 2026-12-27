@@ -12,24 +12,7 @@ from .threshold import compile_kernel, inputs, run
 from .uniform_scan import SHIFTS, TIMES
 
 OUT=ROOT/"phase_fit/results"
-PREVIOUS=ROOT/"joint/results/student/unprompted"
 
-
-def narrower(out=OUT):
-    """Second slice, using the estimated population half-width for the background."""
-    out.mkdir(parents=True,exist_ok=True)
-    with np.load(PREVIOUS/"marginals.npz") as data:
-        width=float(data["a_width"].sum(0)@data["width"])
-    configs=np.array([(width,d/10,a) for a in SHIFTS if a<=1.5 for d in range(15,-9,-1)])
-    with TemporaryDirectory() as tmp:
-        kernel=compile_kernel(tmp)
-        def one(seed):
-            return run(kernel,inputs(12,seed,24000),[24000],configs)[0,:,:2]
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            y=np.stack(list(pool.map(one,range(50000,50128))))
-    write_csv(out/"narrow.csv",[
-        dict(mean_mu=-d,a=a,consensus=c,polarization=p,replicates=len(y),width=w)
-        for (w,d,a),(c,p) in zip(configs,y.mean(0),strict=True)])
 
 
 def extend(out=OUT):
@@ -63,4 +46,3 @@ if __name__=="__main__":
     cli.add_argument("--out",type=Path,default=OUT)
     args=cli.parse_args()
     extend(args.out)
-    narrower(args.out)

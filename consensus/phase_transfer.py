@@ -1,6 +1,7 @@
 """Propagate unprompted parameter uncertainty to new theoretical societies."""
 import argparse
 import csv
+import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,8 +10,8 @@ import numpy as np
 
 from .fit import write_csv
 from .initial_trust import roll, signs
-from .joint import cohort
-from .map_surface import OUT, PREVIOUS
+from .phase_fit import DEFAULT, population
+from .map_surface import OUT
 from .persistence import LABELS, classify
 from .threshold import compile_kernel, inputs, run
 
@@ -27,23 +28,20 @@ def configs(out, count=4096):
         assert abs(density.sum()-1)<1e-8
         picks=rng.choice(len(density),size=count,p=density/density.sum())
         return np.column_stack([np.ones(count),-triples[picks,0],triples[picks,1]])
-    fitted=sample("diagram")
-    remove=fitted.copy()
-    remove[:,2]=0.
-    with np.load(PREVIOUS/"draws.npz") as d:
-        if not 1 <= count <= len(d["a"]):
-            raise ValueError("Requested draw count outside the saved sample")
-        i=rng.permutation(len(d["a"]))[:count]
-        free=np.column_stack([d["width"][i],-d["center"][i],d["a"][i]])
-    return dict(diagram=fitted,same_center_zero=remove,diagram_zero=sample("diagram_zero"),
-                free_width=free)
+    fitted=sample("both")
+    trust=fitted.copy()
+    trust[:,2]=0.
+    agreement=fitted.copy()
+    agreement[:,1]=0.
+    return dict(both=fitted, remove_a=trust, remove_trust=agreement,
+                trust=sample("trust"), agreement=sample("agreement"), symmetric=sample("symmetric"))
 
 
-def short_simulations(models):
+def short_simulations(models,root=DEFAULT):
     """Replicate the task geometry at fresh uniform starting draws."""
-    data=cohort("unprompted")
+    data,_=population(root)
     rng=np.random.default_rng(76105)
-    perturb=rng.uniform(-1,1,(len(models["diagram"]),12,3,3))
+    perturb=rng.uniform(-1,1,(len(models["both"]),len(data["state"]),3,3))
     def metrics(name,p):
         s=signs(p,data["ties"])
         phase=classify(s)
@@ -58,9 +56,11 @@ def short_simulations(models):
     return rows
 
 
-def transfer(out=OUT):
+def transfer(out=OUT,root=DEFAULT):
+    if json.loads((out/"population.json").read_text()) != population(root)[1]:
+        raise ValueError("Use the same population as the fit")
     models=configs(out)
-    write_csv(out/"short.csv",short_simulations(models))
+    write_csv(out/"short.csv",short_simulations(models,root))
     rows=[]
     paired=np.stack(list(models.values()),axis=1)
     with TemporaryDirectory() as tmp:
@@ -83,4 +83,6 @@ def transfer(out=OUT):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out",type=Path,default=OUT)
-    transfer(cli.parse_args().out)
+    cli.add_argument("--groups",type=Path,default=DEFAULT)
+    args=cli.parse_args()
+    transfer(args.out,args.groups)
