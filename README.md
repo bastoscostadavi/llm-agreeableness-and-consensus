@@ -2,6 +2,8 @@
 
 Can an agreement shift measured from individual LLM responses predict whether a society converges? This repository implements the [Bayesian model](opinion_model.md), runs a controlled LLM experiment, and tests individual updates and collective trajectories separately.
 
+**[Unprompted Luna on the phase diagram](phase_fit/README.md).** The same 12 Luna triads give mean initial distrust −0.85 and agreeableness +0.89 with the original uniform half-width of one. Estimating the half-width gives 0.52, mean distrust −0.45 and agreeableness +0.08. Neither fit shows a clear advantage for a free shift over zero on later opinions. [Compare the two phase diagrams](phase_fit/results/phase.png).
+
 **[Continuous trust-rate fit to all 57 rounds](persistence/trust_rate/README.md).** The estimated trust update rate is 0.0020 relative to the original unit increment under the theoretical uniform population. Allowing the population center and width to vary gives 0.0017. The prompts targeted zero mean initial distrust, but the fitted average over 72 directed relationships remains slightly trusting.
 
 **[Longer interactions near zero mean distrust](persistence/README.md).** We continued the same 12 Luna groups for 48 additional rounds. At round 57, nine groups were mixed, two had sustained consensus and one was polarized. No group remained polarized throughout the final 18 rounds. The mean gap between agents' forecasts rose from 13.6 to 25.2 percentage points. The model fitted to the first nine rounds predicted far fewer mixed groups. [Compare the observed and predicted trajectories](persistence/results/comparison.png).

@@ -1,0 +1,44 @@
+{
+  "diagram": {
+    "updating_rmse_pp": 3.2912927893312953,
+    "fixed_rmse_pp": 3.266470375024887,
+    "freeze_same_fit_rmse_pp": 3.3960382737982715,
+    "updating_vs_refitted_fixed": {
+      "total": -14.172172994893003,
+      "se": 13.174585465136161,
+      "wins": 5
+    },
+    "signed_a_vs_zero": {
+      "total": -11.978191615795481,
+      "se": 16.300400568226173,
+      "wins": 4
+    },
+    "updating_vs_fixed_at_zero_a": {
+      "total": 8.588308276482849,
+      "se": 3.3574834356755487,
+      "wins": 9
+    },
+    "wins_vs_same_fit": 8
+  },
+  "free_width": {
+    "updating_rmse_pp": 3.4089601050239278,
+    "fixed_rmse_pp": 3.2865088653551235,
+    "freeze_same_fit_rmse_pp": 3.4304355957537873,
+    "updating_vs_refitted_fixed": {
+      "total": -0.8848217667938343,
+      "se": 6.158678858618933,
+      "wins": 5
+    },
+    "signed_a_vs_zero": {
+      "total": -0.6603171207068499,
+      "se": 3.7379760884256727,
+      "wins": 7
+    },
+    "updating_vs_fixed_at_zero_a": {
+      "total": 5.588941073399155,
+      "se": 2.849725828862548,
+      "wins": 9
+    },
+    "wins_vs_same_fit": 8
+  }
+}
