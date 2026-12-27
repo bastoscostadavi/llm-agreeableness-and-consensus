@@ -1,0 +1,125 @@
+{
+  "groups": 12,
+  "final": {
+    "round": 57,
+    "visible_per_listener": 56,
+    "mixed": 9,
+    "consensus": 2,
+    "polarized": 1,
+    "stable_groups": 4,
+    "unanimous_issues": 11,
+    "issues_separated": 4,
+    "groups_with_opposite_pair": 5,
+    "groups_all_issues_split": 5,
+    "mean_gap_pp": 25.222222222222218,
+    "mean_margin_pp": 23.972222222222225,
+    "ties": 2,
+    "groups_with_sign_change": 1
+  },
+  "window": 18,
+  "counts": {
+    "mixed": {
+      "final": 9,
+      "ever": 12,
+      "final_rate_interval": [
+        0.4281415381218109,
+        0.9451393554720072
+      ],
+      "continuous_class": 6,
+      "stable_configuration": 2
+    },
+    "consensus": {
+      "final": 2,
+      "ever": 3,
+      "final_rate_interval": [
+        0.020862525460092384,
+        0.484137748685967
+      ],
+      "continuous_class": 2,
+      "stable_configuration": 2
+    },
+    "polarized": {
+      "final": 1,
+      "ever": 5,
+      "final_rate_interval": [
+        0.002107593231860228,
+        0.38479616515094406
+      ],
+      "continuous_class": 0,
+      "stable_configuration": 0
+    }
+  },
+  "issues": {
+    "unanimous_at_9": 8,
+    "unanimous_final": 11,
+    "split_to_unanimous": 7,
+    "unanimous_to_split": 4,
+    "stable_unanimous": 9,
+    "stable_split": 13,
+    "separated_at_9": 0,
+    "separated_final": 4,
+    "never_unanimous": 10,
+    "always_split_last_window": 18,
+    "always_unanimous_last_window": 9
+  },
+  "late": {
+    "reports": 648,
+    "unchanged": 181,
+    "absolute_revision_pp": 4.175925925925926,
+    "sign_reversals": 66
+  },
+  "gap_change_pp": {
+    "mean": 11.648148148148145,
+    "median": 9.444444444444441,
+    "groups_increased": 10,
+    "groups_decreased": 2,
+    "paired_bootstrap_95": [
+      4.5,
+      19.111574074074067
+    ]
+  },
+  "sensitivity": {
+    "0": {
+      "mixed": {
+        "certain": 9,
+        "possible": 9
+      },
+      "consensus": {
+        "certain": 2,
+        "possible": 2
+      },
+      "polarized": {
+        "certain": 1,
+        "possible": 1
+      }
+    },
+    "2": {
+      "mixed": {
+        "certain": 5,
+        "possible": 9
+      },
+      "consensus": {
+        "certain": 2,
+        "possible": 3
+      },
+      "polarized": {
+        "certain": 1,
+        "possible": 4
+      }
+    },
+    "5": {
+      "mixed": {
+        "certain": 4,
+        "possible": 9
+      },
+      "consensus": {
+        "certain": 2,
+        "possible": 4
+      },
+      "polarized": {
+        "certain": 1,
+        "possible": 5
+      }
+    }
+  }
+}

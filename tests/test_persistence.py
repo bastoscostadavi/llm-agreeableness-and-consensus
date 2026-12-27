@@ -130,3 +130,34 @@ def test_group_means_match_original_directed_edges():
         group_means=[np.mean([float(e["mean"]) for e in edges if int(e["group"])==g])
                      for g in range(1,13)]
         np.testing.assert_allclose(initial_means(family).mean(0),group_means)
+
+
+def test_archived_sessions_and_projection_join(tmp_path):
+    import csv
+    from consensus.continuation import END
+    from consensus.persistence import analyze, RESULTS, LABELS
+    from consensus.persistence_model import panel
+    result=analyze(tmp_path)
+    with (tmp_path/"trajectory.csv").open() as source:
+        history=list(csv.DictReader(source))
+    assert len(history)==END+1
+    assert result["groups"]==12
+    assert result["final"]["visible_per_listener"]==56
+    assert sum(c["final"] for c in result["counts"].values())==12
+    data=panel()
+    for g in range(12):
+        for actor in range(3):
+            shown=data["shown"][g,:,actor]
+            received=data["speaker"][g,shown,actor]
+            np.testing.assert_array_equal(np.bincount(received,minlength=3),
+                                          [0 if j==actor else 28 for j in range(3)])
+    with (RESULTS/"model_counts.csv").open() as source:
+        records=list(csv.DictReader(source))
+    assert len(records)==4*len(LABELS)*(EXTRA+1)
+    for row in records:
+        counts=np.array([int(row[f"n_{k}"]) for k in range(13)])
+        assert counts.sum()==int(row["draws"])
+        assert counts@np.arange(13)==pytest.approx(float(row["mean_count"])*counts.sum())
+        if int(row["round"])==FIRST:
+            observed=int(history[FIRST][row["phase"]])
+            assert counts[observed]==counts.sum()
