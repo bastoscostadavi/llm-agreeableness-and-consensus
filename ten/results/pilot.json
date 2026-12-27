@@ -1,0 +1,80 @@
+{
+  "plain": {
+    "events": 40,
+    "edges": 35,
+    "revisers": 4,
+    "moves": 8,
+    "first_moves": 2,
+    "repeat_moves": 1,
+    "disagreements": 20,
+    "toward": 7,
+    "near_plane": 4,
+    "doubled": 2,
+    "initial": {
+      "step": 0,
+      "C_w": 0.15454087075338035,
+      "vote_overlap": 0.044444444444444446,
+      "unanimous_issues": 0,
+      "status": "mixed"
+    },
+    "final": {
+      "step": 40,
+      "C_w": 0.20950747449617554,
+      "vote_overlap": 0.01481481481481482,
+      "unanimous_issues": 0,
+      "status": "mixed"
+    }
+  },
+  "dot": {
+    "events": 40,
+    "edges": 35,
+    "revisers": 6,
+    "moves": 12,
+    "first_moves": 4,
+    "repeat_moves": 2,
+    "disagreements": 23,
+    "toward": 6,
+    "near_plane": 4,
+    "doubled": 6,
+    "initial": {
+      "step": 0,
+      "C_w": 0.15454087075338035,
+      "vote_overlap": 0.044444444444444446,
+      "unanimous_issues": 0,
+      "status": "mixed"
+    },
+    "final": {
+      "step": 40,
+      "C_w": 0.24645830044088987,
+      "vote_overlap": 0.05185185185185184,
+      "unanimous_issues": 0,
+      "status": "mixed"
+    }
+  },
+  "reflection": {
+    "pairs": 10,
+    "different": 3,
+    "moves": 3
+  },
+  "ballot": {
+    "events": 40,
+    "edges": 35,
+    "moves": 1,
+    "disagreements": 23,
+    "ties": 0,
+    "initial": {
+      "step": 0,
+      "C_w": -0.09602082824955233,
+      "vote_overlap": -0.08888888888888889,
+      "unanimous_issues": 0,
+      "status": "mixed"
+    },
+    "final": {
+      "step": 40,
+      "C_w": -0.10477523311821065,
+      "vote_overlap": -0.0962962962962963,
+      "unanimous_issues": 0,
+      "status": "mixed"
+    }
+  }
+}

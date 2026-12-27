@@ -1,0 +1,20 @@
+{
+  "n": 10,
+  "first_seed": 273000,
+  "replicates": 512,
+  "target": 0.95,
+  "sustained_from": {
+    "symmetric": null,
+    "Luna": 256,
+    "Haiku": 4096,
+    "Haiku_wide_mean": 6144,
+    "a3_mu0": null,
+    "Luna_half_gains": 384,
+    "Haiku_half_gains": 8192,
+    "Luna_slow_trust": 384,
+    "Luna_fixed_trust": 384
+  },
+  "unit_sweeps": 6144,
+  "sweeps": 8192,
+  "events": 81920
+}

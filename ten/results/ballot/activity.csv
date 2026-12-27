@@ -1,0 +1,9 @@
+model,threshold_pp,observed,draws,low,median,high,at_most_observed,outside_simplex,updates
+Luna_triads,0.5,1,512,20.0,26.0,31.0,0,0,20480
+Luna_triads,1.0,1,512,12.0,17.0,22.0,0,0,20480
+Luna_triads,2.0,1,512,4.0,8.0,13.0,0,0,20480
+Luna_triads,5.0,1,512,0.0,0.0,0.0,512,0,20480
+symmetric,0.5,1,512,24.0,29.5,35.0,0,0,20480
+symmetric,1.0,1,512,12.0,18.0,25.0,0,0,20480
+symmetric,2.0,1,512,0.7750000000000004,4.0,8.0,59,0,20480
+symmetric,5.0,1,512,0.0,0.0,0.0,512,0,20480

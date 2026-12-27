@@ -1,4 +1,4 @@
-// Fast K=3 version of Society.step for paired scans. Config = width, -mean_mu, a.
+// Fast K=3 version of Society.step for paired scans. Config = width, -mean_mu, a[, opinion gain, trust gain].
 // Random inputs come from Python. No RNG state is shared across workers.
 #include <cmath>
 #include <algorithm>
@@ -13,13 +13,16 @@ static double pdf(double x) { return 0.39894228040143268*std::exp(-0.5*x*x); }
 
 extern "C" int sweep3(int n, int p, int nc, int nt, const double* x, const double* init,
                      const double* noise, const int* schedule, const double* configs,
-                     const int* times, double* results, int fields) {
+                     const int* times, double* results, int fields, int stride) {
+    if (stride!=3 && stride!=5) return 1;
     if (fields!=3 && fields!=9) return 1;
     for(int j=0; j<nc; ++j) {
         std::vector<double> w(init,init+3*n), C(n*9,0.), mu(n*n), V(n*n,1.);
         for(int i=0;i<3*n;++i) C[3*i+i%3]=1.;
-        for(int i=0;i<n*n;++i) mu[i]=configs[3*j]*noise[i]-configs[3*j+1];
-        double shift=configs[3*j+2];
+        for(int i=0;i<n*n;++i) mu[i]=configs[stride*j]*noise[i]-configs[stride*j+1];
+        double shift=configs[stride*j+2];
+        const double opinion = stride==5 ? configs[stride*j+3] : 1.;
+        const double trust_rate = stride==5 ? configs[stride*j+4] : 1.;
         int t=0;
         for(int it=0;it<nt;++it) {
             for(;t<times[it];++t) {
@@ -39,11 +42,11 @@ extern "C" int sweep3(int n, int p, int nc, int nt, const double* x, const doubl
                 double fm=-std::erf(h/std::sqrt(2.))*pdf(k)/Z;
                 double dw=s*fw/gc, dc=-fw*(fw+h)/(gc*gc);
                 for(int l=0;l<3;++l) {
-                    b[l]+=dw*u[l];
-                    for(int z=0;z<3;++z) c[3*l+z]+=dc*u[l]*u[z];
+                    b[l]+=opinion*dw*u[l];
+                    for(int z=0;z<3;++z) c[3*l+z]+=opinion*dc*u[l]*u[z];
                 }
-                m+=v*fm/gv;
-                v-=v*v*fm*(fm+k)/(gv*gv);
+                m+=trust_rate*(v*fm/gv);
+                v-=trust_rate*(v*v*fm*(fm+k)/(gv*gv));
             }
             // Each row of votes must equal the first row or its global reverse.
             bool unanimous=true, two=true;

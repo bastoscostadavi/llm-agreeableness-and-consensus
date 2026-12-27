@@ -1,0 +1,11 @@
+listener,step,local_move,mirror_move,gap
+F,1,False,False,0.0
+D,2,True,False,1.3458029999999999
+G,3,False,False,0.0
+H,4,False,False,0.0
+C,5,False,False,0.0
+B,6,True,False,0.84087
+A,10,False,False,0.0
+J,14,False,False,0.0
+I,22,False,False,0.0
+E,31,False,True,0.374288

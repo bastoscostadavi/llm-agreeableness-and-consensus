@@ -2,6 +2,8 @@
 
 What distinguishes consensus from two polarized camps? Both can show strong alignment between whom agents trust and whom they agree with. We measure that alignment together with the overlap of opinion vectors, then use a [Bayesian model](opinion_model.md) to interpret matched binary forecasts from 12 [Luna](initial_trust/groups) and 12 [Haiku](haiku) triads.
 
+**[The new N=10 standard](ten/README.md)** uses one directed update per exchange and six binary questions derived from one three-dimensional state. Three exploratory Luna panels completed 40 exchanges each. The four-project ballot panel revised just once. Across 512 theoretical replays with the old Luna fit, the median was 17 revisions of at least one percentage point. The [planning study](ten/results/horizon.pdf) sets a common target of 8,192 sweeps, or 81,920 exchanges per society. The long runs so far are theoretical. The draft below reports the earlier triads.
+
 **[Read the ICML working draft](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Analysis, results and replication instructions](phase_fit/README.md) · [Forecast figure](phase_fit/results/forecast.pdf)
 
 ![Opinion overlap and opinion–trust alignment with Luna and Haiku fits, plus simulated opinion and trust profiles.](phase_fit/results/phase.png)
@@ -77,6 +79,10 @@ python3 -m consensus.reproduce --out runs/reproduction
 This verifies and replays the saved transcripts, refits the models, simulates three population settings and draws the figure. No model account or network is needed after dependencies are installed. To refit using the checked-in Monte Carlo tables, run `python3 -m consensus.reproduce --reuse-phase`. See [synthetic recovery](validation/README.md) for a known-parameter check.
 
 ## Run a new experiment
+
+Use the [N=10 runner and analysis](ten/README.md#replication) for new societies. The following commands reproduce earlier protocols.
+
+### Legacy experiments
 
 A society transmits one speaker's binary vote at a time. One LLM response updates the receiver's ledger. The ledger persists between turns. The [subagent relay](pilot/README.md) preserves each actor's conversational context and was used for the recorded Luna pilot. For larger experiments, the batch runner below uses a fresh context for each receiver call. Treat those protocols as distinct conditions.
 

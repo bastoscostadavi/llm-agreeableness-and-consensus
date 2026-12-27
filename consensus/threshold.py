@@ -23,7 +23,7 @@ def compile_kernel(tmp):
     func=ctypes.CDLL(str(target)).sweep3
     dbl=np.ctypeslib.ndpointer(np.float64, flags="C_CONTIGUOUS")
     integer=np.ctypeslib.ndpointer(np.int32, flags="C_CONTIGUOUS")
-    func.argtypes=[ctypes.c_int]*4+[dbl,dbl,dbl,integer,dbl,integer,dbl,ctypes.c_int]
+    func.argtypes=[ctypes.c_int]*4+[dbl,dbl,dbl,integer,dbl,integer,dbl,ctypes.c_int,ctypes.c_int]
     func.restype=ctypes.c_int
     return func
 
@@ -49,12 +49,14 @@ def run(kernel, data, times, configs=CONFIGS, *, order=False):
         configs = np.column_stack([configs, np.zeros(len(configs))])
     if (len(times)<1 or min(times)<0 or max(times)>len(schedule) or np.any(np.diff(times)<0)
         or x.shape!=(len(x),3) or len(x)==0 or w.shape!=(n,3) or n<2 or noise.shape!=(n,n)
-        or configs.shape!=(len(configs),3) or schedule.shape!=(len(schedule),3)
+        or configs.ndim != 2 or configs.shape[1] not in (3, 5) or not np.isfinite(configs).all()
+        or np.any(configs[:,3:] < 0) or np.any(configs[:,3:] > 1)
+        or schedule.shape!=(len(schedule),3)
         or np.any(schedule<0) or np.any(schedule>=[n,n,len(x)])):
         raise ValueError("Invalid state dimensions, schedule or checkpoints")
     fields=9 if order else 3
     out=np.zeros((len(times),len(configs),fields))
-    if kernel(n,len(x),len(configs),len(times),x,w,noise,schedule,configs,times,out,fields):
+    if kernel(n,len(x),len(configs),len(times),x,w,noise,schedule,configs,times,out,fields,configs.shape[1]):
         raise FloatingPointError("Non-finite update or zero evidence")
     return out
 
