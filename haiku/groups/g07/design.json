@@ -1,0 +1,198 @@
+{
+  "seed": 12107,
+  "source": "subagent:claude-haiku-5-5:default",
+  "items": [
+    7,
+    15,
+    10
+  ],
+  "orders": [
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      2,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "flip": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "rounds": [
+    [
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": false
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": false
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": false
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      }
+    ]
+  ]
+}
