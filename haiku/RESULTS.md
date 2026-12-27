@@ -23,9 +23,9 @@ The [phase map](../phase_fit/results/placement.pdf) uses full model vectors befo
 
 - **Mean opinion overlap** C_w = ⟨ρ⟩ measures the extent to which opinions point in a common direction. The lower bound is −1/(N−1).
 - **Mean trust** T = ⟨η̄⟩ distinguishes general trust from a mix of trust and distrust.
-- **Opinion–trust overlap** R_w,μ = ⟨ρ η̄⟩ measures whether trust aligns with similarity. It can be high for both polarized camps and consensus. The dashed line at 0.7 is a visual reference. No threshold on R defines a phase.
+- **Opinion–trust overlap** R_w,μ = ⟨ρ η̄⟩ measures whether trust aligns with similarity. It can be high for both polarized camps and consensus. The appendix displays this measure alongside mean opinion overlap and mean trust.
 
-The [three maps](../phase_fit/results/orders.pdf) use 256 common seeds (50000–50255) at each of 924 cells. Each twelve-agent society receives 24,000 random ordered pair updates across six directions in three dimensions. The [grid](results/surface.csv) includes means and Monte Carlo standard errors, exact vote outcomes, squared cosines, the length of the mean unit opinion vector and the within-society covariance R_w,μ − C_w T. The [portraits](../phase_fit/results/profiles.json) project two separate matched 48-agent simulations.
+The [three maps](../phase_fit/results/orders.pdf) show 728 cells over initial distrust from −1.5 to 1. The saved grid retains all 980 cells from −2.4 through 1, with 256 common seeds (50000–50255) per cell. Each twelve-agent society receives 24,000 random ordered pair updates across six directions in three dimensions. The [grid](results/surface.csv) includes means and Monte Carlo standard errors, exact vote outcomes, squared cosines, the length of the mean unit opinion vector and the within-society covariance R_w,μ − C_w T. The [portraits](../phase_fit/results/profiles.json) project two separate matched 48-agent simulations.
 
 ## Conditional estimates
 

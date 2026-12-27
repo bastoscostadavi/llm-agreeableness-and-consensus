@@ -100,3 +100,18 @@ def test_wider_prior_and_saved_marginals():
         sub = marginal[marginal["floor"] == lower]
         assert sub["mass"].sum() == pytest.approx(1.)
         assert sub["a"]@sub["mass"] == pytest.approx(estimates[str(lower)]["a"]["mean"])
+
+
+def test_displayed_order_map_uses_simulated_range():
+    from consensus.phase_plot import EXTENT, field
+    grid = read(RESULTS/"surface.csv")
+    assert EXTENT[:2] == (-1.5, 1.)
+    visible = grid[(grid["mean_mu"] >= EXTENT[0]) & (grid["mean_mu"] <= EXTENT[1])]
+    assert len(visible) == 728
+    assert np.all(visible["replicates"] == 256)
+    for key in ("rho", "trust", "R_w_mu"):
+        x, y, z = field(visible, key)
+        assert np.isfinite(z).all()
+        for column in (0, -1):
+            edge = visible[visible["mean_mu"] == x[0, column]]
+            np.testing.assert_allclose(z[:, column], np.interp(y[:, column], edge["a"], edge[key]))

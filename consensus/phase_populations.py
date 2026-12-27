@@ -25,7 +25,7 @@ def extend(out=RESULTS):
     """Measure order directly in the same 256 simulated populations at each cell."""
     rows = np.genfromtxt(OUT/"surface.csv", names=True, delimiter=",")
     previous = {(r["mean_mu"], r["a"]): (r["consensus"], r["polarization"]) for r in rows}
-    xs = np.arange(-24, 9)/10
+    xs = np.arange(-24, 11)/10
     ys = np.union1d(rows["a"], np.arange(16, 31)/10)
     keys = [(x, a) for a in ys for x in xs]
     configs = np.array([(1., -x, a) for x, a in keys])

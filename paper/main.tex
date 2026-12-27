@@ -35,7 +35,7 @@ This distinction matters for multi-agent safety. Debate can improve reasoning on
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{\figdir/phase.pdf}
-\caption{\textbf{From LLM agreeableness to collective order.} Color shows the mean cosine overlap $C_w$ between agents' opinion vectors. The dashed line marks an opinion--trust overlap $R_{w,\mu}=0.7$ for orientation. Polarization (\textbf{I}) and consensus (\textbf{II}) both exhibit high $R_{w,\mu}$, but only the latter has high $C_w$. Orange markers locate nine-round posterior means, with approximate 95\% joint regions in white. The map averages 256 twelve-agent societies per cell. Right, each ray projects one agent's opinion or signed trust profile in matched 48-agent simulations. Both experiments use six issues and 2,000 updates per agent on average.}
+\caption{\textbf{From LLM agreeableness to collective order.} Color shows the mean cosine overlap $C_w$ between agents' opinion vectors. In polarization (\textbf{I}), two opposing camps cancel in the population average. In consensus (\textbf{II}), opinions point in a common direction. Orange markers locate the nine-round posterior means for Haiku and Luna (Table~\ref{tab:params}). The map averages 256 twelve-agent societies per cell. Right, each ray projects one agent's opinion or signed trust profile in matched 48-agent simulations. Both experiments use six issues and 2,000 updates per agent on average.}
 \label{fig:map}
 \end{figure*}
 
@@ -511,7 +511,7 @@ We draw 4,096 sets of population parameters and listener-specific relationships 
 \begin{figure}[h]
 \centering
 \includegraphics[width=.98\textwidth]{\figdir/orders.pdf}
-\caption{The three quantities in Eq.~\eqref{eq:orders} on a common color scale. At the lower right, opinions and trust both split into opposing camps. The pairwise products remain large. At high $a$, trust is nearly uniform while opinion alignment develops slowly. Each map uses the same 924 grid cells and 256 seeds per cell.}
+\caption{The three quantities in Eq.~\eqref{eq:orders} on a common color scale. At the lower right, opinions and trust both split into opposing camps. The pairwise products remain large. At high $a$, trust is nearly uniform while opinion alignment develops slowly. Each map shows the same 728 cells over $\mzero\in[-1.5,1]$, with 256 seeds per cell.}
 \end{figure}
 
 \paragraph{Why the parameters work together.}
