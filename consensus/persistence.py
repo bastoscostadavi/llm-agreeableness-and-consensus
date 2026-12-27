@@ -70,6 +70,9 @@ def aggregate(p, side):
     metrics = summaries(p,side)
     phase=metrics["phase"]
     unanimous=(side==side[:,:,:1]).all(2)
+    opposed=np.logical_or.reduce([(side[:,:,i]==-side[:,:,j]).all(-1)
+                                  for i,j in ((0,1),(1,2),(2,0))])
+    separated=(p.min(2)<=.25)&(p.max(2)>=.75)
     configs=(side[:,1:]!=side[:,:-1]).any((2,3))
     changes=np.column_stack([np.zeros(n,bool),configs])
     rows=[]
@@ -79,6 +82,9 @@ def aggregate(p, side):
                          **{str(k):int((phase[:,t]==j).sum()) for j,k in enumerate(LABELS)},
                          stable_groups=int(frozen.sum()) if frozen is not None else None,
                          unanimous_issues=int(unanimous[:,t].sum()),
+                         issues_separated=int(separated[:,t].sum()),
+                         groups_with_opposite_pair=int(opposed[:,t].sum()),
+                         groups_all_issues_split=int((~unanimous[:,t]).all(1).sum()),
                          mean_gap_pp=float(metrics["mean_gap"][:,t].mean()),
                          mean_margin_pp=float(metrics["mean_margin"][:,t].mean()),
                          ties=int((p[:,t]==.5).sum()),groups_with_sign_change=int(changes[:,t].sum())))
@@ -95,6 +101,8 @@ def aggregate(p, side):
                     flips_final_window=int(changes[g,-WINDOW:].sum()),
                     unanimous_at_9=int(unanimous[g,FIRST].sum()),
                     unanimous_final=int(unanimous[g,-1].sum()),
+                    opposite_pair_final=bool(opposed[g,-1]),
+                    separated_final=int(separated[g,-1].sum()),
                     gap_at_9_pp=float(metrics["mean_gap"][g,FIRST]),
                     gap_final_pp=float(metrics["mean_gap"][g,-1]))
         detail.append(record)
@@ -116,19 +124,45 @@ def aggregate(p, side):
                           split_to_unanimous=int((~first&final).sum()),
                           unanimous_to_split=int((first&~final).sum()),
                           stable_unanimous=int((same&final).sum()),
-                          stable_split=int((same&~final).sum()))
+                          stable_split=int((same&~final).sum()),
+                          separated_at_9=int(separated[:,FIRST].sum()),
+                          separated_final=int(separated[:,-1].sum()),
+                          never_unanimous=int((~unanimous[:,FIRST:]).all(1).sum()),
+                          always_split_last_window=int((~unanimous[:,-WINDOW-1:]).all(1).sum()),
+                          always_unanimous_last_window=int(unanimous[:,-WINDOW-1:].all(1).sum()))
     last_delta=100*np.abs(np.diff(p[:,-WINDOW-1:],axis=1))
     result["late"]=dict(reports=n*WINDOW*3,
         unchanged=int(n*WINDOW*3-np.count_nonzero(last_delta)),
         absolute_revision_pp=float(last_delta.sum()/(n*WINDOW*3)),
         sign_reversals=int(np.count_nonzero(np.diff(side[:,-WINDOW-1:],axis=1))))
+    diff=metrics["mean_gap"][:,-1]-metrics["mean_gap"][:,FIRST]
+    boot=np.random.default_rng(4109).choice(diff,size=(10000,n)).mean(1)
+    result["gap_change_pp"]=dict(mean=float(diff.mean()),median=float(np.median(diff)),
+        groups_increased=int((diff>1e-10).sum()),groups_decreased=int((diff< -1e-10).sum()),
+        paired_bootstrap_95=np.percentile(boot,[2.5,97.5]).tolist())
     return result,rows,detail
+
+
+def initial_means(family):
+    """Finite-group averages of the six latent edges before the first message."""
+    base = ROOT/"joint/results"
+    if family=="student":
+        base = base/"student"
+    with np.load(base/"adjusted/draws.npz") as draws:
+        mu = draws["mu_index"]*draws["step"]
+    return mu[:,:,~np.eye(3,dtype=bool)].mean(-1)
 
 
 def analyze(out=RESULTS,dest=DEST):
     p, ties = states(dest)
     side=signs(p,ties[:,None])
     results,rows,groups=aggregate(p,side)
+    for family in ("student","gaussian"):
+        means=initial_means(family)
+        for group,v in zip(groups,means.T,strict=True):
+            group[family+"_mu0_mean"]=float(v.mean())
+            group[family+"_mu0_lo"],group[family+"_mu0_hi"]=np.quantile(v,[.025,.975])
+            group[family+"_mu0_in_band"]=float((abs(v)<=.1+1e-12).mean())
     amb=ambiguity(p[:,-1])
     results["sensitivity"]={}
     for tol in sorted({r["tolerance_pp"] for r in amb}):

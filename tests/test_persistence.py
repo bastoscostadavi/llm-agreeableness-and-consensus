@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from consensus.continuation import FIRST, EXTRA, SOURCE, init, replay, turn
-from consensus.persistence import classify, ambiguity, aggregate, WINDOW
+from consensus.persistence import classify, ambiguity, aggregate, initial_means, WINDOW
 from consensus.triads import NAMES, load, vote
 
 
@@ -67,6 +67,27 @@ def test_reversals_count_against_stability():
     assert not groups[2]["unchanged_signs"] and groups[1]["unchanged_signs"]
 
 
+def test_stable_split_and_revision_denominators():
+    p=np.full((1,58,3,3),.75)
+    p[:,10:,0,0]=.25
+    p[:,-1,1,2]=.55
+    result,rows,groups=aggregate(p,np.sign(p-.5))
+    assert rows[9]["unanimous_issues"]==3
+    assert rows[10]["mean_gap_pp"]==pytest.approx(100/9)
+    assert rows[-1]["issues_separated"]==1
+    assert rows[-1]["stable_groups"]==1
+    assert groups[0]["last_flip"]==10
+    assert result["issues"]["unanimous_to_split"]==1
+    assert result["issues"]["stable_split"]==1
+    assert result["issues"]["stable_unanimous"]==2
+    assert result["late"]["unchanged"]==3*WINDOW-1
+    assert result["late"]["absolute_revision_pp"]==pytest.approx(20/(3*WINDOW))
+    assert result["late"]["sign_reversals"]==0
+    assert result["gap_change_pp"]["groups_increased"]==1
+    # The final 20-point move also widens the gap with each of the two other agents.
+    np.testing.assert_allclose(result["gap_change_pp"]["paired_bootstrap_95"],[140/9]*2)
+
+
 def test_identical_prefix_and_hidden_future():
     from consensus.initial_trust import roll
     from consensus.persistence_model import panel
@@ -98,3 +119,14 @@ def test_every_full_phase_matches_model_rule():
             candidates=[i for i in range(3) if np.all(side[(i+1)%3]==-side[i])
                         and np.all(side[(i+2)%3]==-side[i])]
             assert label==(2 if candidates else 0)
+
+
+def test_group_means_match_original_directed_edges():
+    import csv
+    from consensus.continuation import ROOT
+    for family,path in (("student","student/adjusted"),("gaussian","adjusted")):
+        with (ROOT/"joint/results"/path/"edges.csv").open() as source:
+            edges=list(csv.DictReader(source))
+        group_means=[np.mean([float(e["mean"]) for e in edges if int(e["group"])==g])
+                     for g in range(1,13)]
+        np.testing.assert_allclose(initial_means(family).mean(0),group_means)

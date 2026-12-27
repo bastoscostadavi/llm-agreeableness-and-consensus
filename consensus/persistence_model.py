@@ -54,7 +54,7 @@ def project(data, family, noisy, batch=128):
 def forecasts(out=RESULTS):
     data = panel()
     out.mkdir(exist_ok=True,parents=True)
-    rows, summary, by_group = [], [], []
+    rows, summary, by_group, frequencies = [], [], [], []
     for family in ("gaussian", "student"):
         for noisy in (False, True):
             paths, fixed = zip(*project(data,family,noisy))
@@ -65,6 +65,13 @@ def forecasts(out=RESULTS):
                 rows.append(dict(**info,round=t,**{str(k):float((phase[:,:,t]==j).mean())
                                                    for j,k in enumerate(LABELS)}))
             for j,k in enumerate(LABELS):
+                counts=(phase[:,:,FIRST:]==j).sum(axis=1)
+                for t,values in enumerate(counts.T,FIRST):
+                    hist=np.bincount(values,minlength=groups+1)
+                    frequencies.append(dict(**info,phase=k,round=t,
+                        lo=np.quantile(values,.025),hi=np.quantile(values,.975),
+                        mean_count=values.mean(),
+                        **{f"n_{i}":v for i,v in enumerate(hist)}))
                 mask = phase[:,:,-1]==j
                 count = mask.sum(1)
                 summary.append(dict(**info,phase=k,mean_count=count.mean(),stable_count=(mask&stable).sum(1).mean(),
@@ -76,6 +83,7 @@ def forecasts(out=RESULTS):
     write_csv(out/"model_trajectory.csv",rows)
     write_csv(out/"model_summary.csv",summary)
     write_csv(out/"model_groups.csv",by_group)
+    write_csv(out/"model_counts.csv",frequencies)
 
 
 if __name__=="__main__":
