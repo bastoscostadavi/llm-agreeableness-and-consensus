@@ -1,0 +1,824 @@
+{
+  "seed": 12104,
+  "schedule_seed": 752104,
+  "start": 9,
+  "end": 57,
+  "rounds": [
+    [
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 0,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 2,
+        "shown": true
+      },
+      {
+        "issue": 0,
+        "speaker": 0,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 1,
+        "speaker": 1,
+        "shown": true
+      }
+    ],
+    [
+      {
+        "issue": 2,
+        "speaker": 1,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      },
+      {
+        "issue": 2,
+        "speaker": 0,
+        "shown": true
+      }
+    ]
+  ]
+}

@@ -78,7 +78,7 @@ def signs(p,ties):
 
 
 def roll(panel, center, a=0., learn=1., autonomous=False, copy_rate=None, noise=0.,
-         opinion_gain=1., warmup=0, shift_channel="both"):
+         opinion_gain=1., warmup=0, shift_channel="both", innovations=None):
     """Independent opinion axes. Leading dimension is candidates, then groups and listeners."""
     if shift_channel not in ("both","opinion_only","trust_only"):
         raise ValueError("Invalid agreement shift channel")
@@ -98,7 +98,7 @@ def roll(panel, center, a=0., learn=1., autonomous=False, copy_rate=None, noise=
     batch,groups,actors=np.ogrid[:m,:n,:3]
     path=[p.copy()] if autonomous else []
     preds=[]
-    for t in range(9):
+    for t in range(panel["speaker"].shape[1]):
         i=t%3
         emit=panel["speaker"][:,t]
         ix=(batch,groups,actors,emit)
@@ -128,6 +128,8 @@ def roll(panel, center, a=0., learn=1., autonomous=False, copy_rate=None, noise=
             c[...,i]=old+shown*gain*old*frac*fc
         else:
             post=pre+expand(copy_rate)*((s+1)/2-pre)
+        if innovations is not None and t>=warmup:
+            post=np.clip(post+innovations[:,:,t-warmup,:],0.,1.)
         p[...,i]=np.where(shown,post,pre)
         preds.append(p[...,i].copy())
         if autonomous and t<warmup:

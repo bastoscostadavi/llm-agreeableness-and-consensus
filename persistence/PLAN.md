@@ -1,0 +1,11 @@
+# Longer interactions in the closest-to-neutral Luna cohort
+
+The nine-round data and earlier fits are known. This plan precedes new forecasts. Use all 12 adjusted groups in order, retaining each participant's context, orientation, original private record, previous opinion, and peer identities. At round nine one group is polarized, zero are unanimous, and 11 have mixed signs. The adjusted arm has the population estimate closest to zero. It does not establish exact neutrality. Other arms and results of new rounds will not be used to choose groups.
+
+Extend for eight six-round blocks (48 additional rounds through round 57). Do not stop on consensus or polarization. Each successive block samples which peer each listener hears first on each issue and shows the other peer three rounds later. The issue order and prompts stay fixed. Every speaker's vote comes from their actual preceding state, with the earlier local-A tie convention. Continue with one issue per individual judgment. No averaging, scripted replies or rollouts of fitted parameters count as LLM responses.
+
+Measure full consensus (three identical sign vectors) and full polarization (two distinct, exactly opposite sign vectors), using the project's [theoretical definitions](../neutral/THEORY.md). Everything else is mixed. Report both the final state and whether the full sign configuration is unchanged throughout the final three blocks, from round 39 to round 57 inclusive. This requires nine further reports from each peer per listener. Track any earlier visits, reversals, issue-level unanimity, and probability dispersion. Check sensitivity to ties and to forecasts close to 50 percent. Agreement on signs need not imply agreement on probabilities. No finite run establishes an absorbing state.
+
+## Supplementary model check
+
+Added during the first continuation, before any group has completed the extension. Project the previously saved nine-round joint posterior draws forward from round nine under the same schedules and compare the aggregate three-state frequencies to the actual continued LLM groups. Compare deterministic model updates with an illustrative version feeding innovations back into forecasts. These forecasts do not use any extension replies for fitting. The observed Luna endpoints and stability are the primary outcomes.
