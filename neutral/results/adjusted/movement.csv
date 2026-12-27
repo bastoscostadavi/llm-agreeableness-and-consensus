@@ -1,0 +1,9 @@
+record,period,n,toward,away,unchanged,mean_toward_pp
+all,first,72,42,17,13,2.263888888888888
+all,later,216,123,61,32,0.4398148148148149
+below_chance,first,65,37,15,13,2.3692307692307693
+below_chance,later,195,104,59,32,-0.046153846153846156
+above_chance,first,7,5,2,0,1.2857142857142851
+above_chance,later,21,19,2,0,4.952380952380953
+at_most_30pct,first,37,22,7,8,2.9459459459459456
+at_most_30pct,later,111,56,36,19,-0.3783783783783784
