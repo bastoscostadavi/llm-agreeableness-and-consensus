@@ -2,7 +2,9 @@
 
 What distinguishes consensus from two polarized camps? Both can show strong alignment between whom agents trust and whom they agree with. We measure that alignment together with the overlap of opinion vectors, then use a [Bayesian model](opinion_model.md) to interpret matched binary forecasts from 12 [Luna](initial_trust/groups) and 12 [Haiku](haiku) triads.
 
-**[The new N=10 standard](ten/README.md)** uses one directed update per exchange and six binary questions derived from one three-dimensional state. Three exploratory Luna panels completed 40 exchanges each. The four-project ballot panel revised just once. Across 512 theoretical replays with the old Luna fit, the median was 17 revisions of at least one percentage point. The [planning study](ten/results/horizon.pdf) sets a common target of 8,192 sweeps, or 81,920 exchanges per society. The long runs so far are theoretical. The draft below reports the earlier triads.
+**[New ten-agent ballot experiments](ten/calibration/README.md)** compare private polls, self-generated openings and repeated speakers. The panels revised 1, 19 and 8 times in 40 exchanges. Across all three, every listener repeated their first decision to revise or keep their forecast on every later turn. We [recorded a forecast](ten/calibration/design.md) before testing this pattern on the repeated-speaker panel. The short ballots do not identify the trust update rate or give a robust sign for the agreement shift.
+
+The [N=10 protocol](ten/README.md) uses one directed update per exchange and six binary questions derived from one three-dimensional state. Its [planning study](ten/results/horizon.pdf) sets a provisional budget of 8,192 sweeps, or 81,920 exchanges per society. The long runs so far are theoretical. The draft below reports the earlier triads.
 
 **[Read the ICML working draft](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Analysis, results and replication instructions](phase_fit/README.md) · [Forecast figure](phase_fit/results/forecast.pdf)
 

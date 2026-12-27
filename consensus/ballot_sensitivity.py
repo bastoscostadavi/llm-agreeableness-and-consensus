@@ -12,6 +12,9 @@ def fits():
     # Separate numerical replicates for the principal estimate.
     for j in range(3):
         yield f"free{j+1}", "free", dict(inner=8,seed=27009+129*j)
+    yield "repeat", "repeat", dict(inner=7)
+    yield "repeat_noties", "repeat", {}
+    yield "repeat_continuous", "repeat", dict(mode="continuous")
     yield "poll", "poll", {}
     yield "poll_continuous", "poll", dict(mode="continuous")
     yield "free_silent", "free", dict(mode="silent")
@@ -31,7 +34,7 @@ def evaluate(setting):
     events = rows[N:N+40]
     if label.startswith("omit"):
         events = [ev for ev in events if ev["listener"] != label[-1]]
-    if label == "free_noties":
+    if label.endswith("_noties"):
         # Remove the whole update of a tied sender. Keep recorded subsequent pre-states.
         events = [ev for ev in events if not ev["tie"]]
     stats = infer(events, **opts)[0]

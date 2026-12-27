@@ -2,6 +2,8 @@
 
 **The prospective standard is ten agents, one speaker, one listener and one binary report per exchange.** A sweep is ten sequential exchanges, one received report per person on average. Sampling is with replacement. A sweep does not guarantee that everyone listens. The LLM supplies the revised opinion. The relay never supplies a Bayesian update, a reputation or a desired direction of movement.
 
+**[Follow-up calibration and held-out tests](calibration/README.md)** add two new Luna societies without numerical polls, control trials, parameter estimates and synthetic recovery. The results below document the original pilots.
+
 ## What happened in the live pilots
 
 Three exploratory GPT-6 Luna panels used separate low-effort subagent conversations for every participant. Each ran for 40 exchanges. Everyone listened at least once. The two beacon panels share one opening and schedule, so there are only two distinct designs here. There were no new Haiku calls. These panels are separate from the [triads in the draft](../paper/main.pdf).
@@ -70,9 +72,9 @@ An additional [20 fresh first-contact responses](pilot/probes.jsonl) express the
 
 For orthogonal questions with initial $C=I$, the first update leaves the second projection and its variance unchanged. If the listener's probability for the first stated side is $p$, then $h=\Phi^{-1}(p)+a$. At $p_*=\Phi(-a)$ both distrust increments vanish. With exchangeable initial trust, the expected difference between using the same speaker and a new one is then zero for any population center. This predicts a zero at 50% for $a=0$ and about 19% for $a=.889$. An entirely flat contrast also occurs with fixed trust or no revision. It cannot locate a zero crossing. [Predictions](results/source_predictions.csv) and [observations](results/source_pairs.csv)
 
-## Next experiment
+## Design proposed after the pilots
 
-Keep the sequential ballot and compare the current poll condition with independently elicited openings without numerical polls. Randomize option order and project labels. Use fresh societies and matched private contexts to compare a real message, the same message with a different identity, and a request for a new forecast with no message. The latter two probes must stay outside the evolving society. Separate repeated answers from nonzero movement. If the intervention fails to move forecasts relative to the no-message control, report that failure before fitting any phase coordinates.
+The [calibration study](calibration/README.md) tests the following proposal at pilot scale. Keep the sequential ballot and compare the current poll condition with independently elicited openings without numerical polls. Randomize option order and project labels. Use fresh societies and matched private contexts to compare a real message, the same message with a different identity, and a request for a new forecast with no message. The latter two probes must stay outside the evolving society. Separate repeated answers from nonzero movement. If the intervention fails to move forecasts relative to the no-message control, report that failure before fitting any phase coordinates.
 
 For a confirmatory study, fit only the initial 64 sweeps (640 exchanges, about 7.1 observations per directed edge on average). Hold $d=1$ fixed. Fit the two rates alongside $a,\bar\mu_0$ with a separate probability of an unchanged answer. Require parameter recovery on synthetic data at the observed resolution and rate of repetition. Compare persistence, simple ranking swaps, fixed trust and $a=0$ with the full model. Freeze the fit and generate all later votes autonomously from the cutoff. Test held-out opinion changes and collective order on independently seeded societies, with uncertainty across societies. Recompute the time budget from the calibration sample before launching confirmation. These are prospective tests. No long LLM result or new parameter estimate is claimed here.
 

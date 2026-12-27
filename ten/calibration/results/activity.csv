@@ -1,0 +1,4 @@
+panel,moves,unchanged,always,never,mixed,later_decisions,matches_first,conditional_p_all_or_none,ties_sent,moves_excluding_tied_senders,strict_disagreements,aligned_revisions,agreeing_revisions
+free,19,21,5,5,0,30,30,4.2656133965318085e-10,6,17,3,19,15
+poll,1,39,1,9,0,30,30,0.025,0,1,23,1,0
+repeat,8,32,2,8,0,30,30,5.851399040253529e-07,11,8,1,8,4

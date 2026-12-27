@@ -19,7 +19,7 @@ from .ten_ballot import H, PLANES, PAIRS, SCALE, VARIANTS, agenda, coords
 from .ten_run import read, replay
 
 BASE = ROOT/"calibration"
-PANELS = {"free": BASE/"free", "poll": ROOT/"pilot"/"ballot"}
+PANELS = {"free": BASE/"free", "poll": ROOT/"pilot"/"ballot", "repeat": BASE/"repeat"}
 MODELS = ("full", "a_zero", "mu_zero", "fixed_trust")
 PARAMS = ("a", "mean_mu", "opinion_rate", "trust_rate", "scale_pp")
 
@@ -89,7 +89,7 @@ def informative_repeats(events, mode):
     return n
 
 
-def proposal(pars, weights, seed, limits, floor, model):
+def proposal(pars, weights, seed, limits, floor):
     """Independent truncated-normal proposals mixed with the original uniform priors."""
     u = qmc.Sobol(5, scramble=True, seed=seed).random_base2(int(np.log2(len(pars))))
     q = np.empty_like(pars)
@@ -130,11 +130,13 @@ def integrate(events, pars, inner, seed, mode):
 
 def infer(events, model="full", power=13, inner=6, seed=27009, mode="skip",
           limits=(-2., 3., -1.5, 1.), floor=1.):
+    if mode not in ("skip","silent","continuous") or not 0 < floor < 5:
+        raise ValueError("Check the repeat model and scale bounds")
     pars = design(power,seed,model,limits,floor)
     ll, edges = integrate(events, pars, inner, seed, mode)
     weights = np.exp(ll-logsumexp(ll))
     if weights@weights > 20/len(weights):
-        pars, correction = proposal(pars, weights, seed+91, limits, floor, model)
+        pars, correction = proposal(pars, weights, seed+91, limits, floor)
         ll, edges = integrate(events, pars, inner, seed+3, mode)
         ll += correction
     weights = np.exp(ll-logsumexp(ll))
@@ -162,7 +164,20 @@ def metrics(shares):
     return dict(strict=strict, ranked=rank, ties=ties, overlap=q)
 
 
-def predict(spec, rows, horizon, sample, draws=2048, seed=81267):
+def persistent_gate(events, draws, rng):
+    """Use the first received answer for each participant. Infer prevalence from seen listeners."""
+    first = {}
+    for ev in events:
+        first.setdefault(ev["listener"], ev["before"] != ev["after"])
+    k = sum(first.values())
+    q = rng.beta(1+k, 1+len(first)-k, draws)
+    result = rng.random((draws,N)) < q[:,None]
+    for name, moved in first.items():
+        result[:,NAMES.index(name)] = moved
+    return result
+
+
+def predict(spec, rows, horizon, sample, draws=2048, seed=81267, persistent=False):
     """Warm-start from sampled conditional hidden states, then generate every future vote."""
     pars, weights, edges = sample
     rng = np.random.default_rng(seed)
@@ -183,6 +198,7 @@ def predict(spec, rows, horizon, sample, draws=2048, seed=81267):
     c, mu, v = [np.stack(z,axis=1) for z in (cs, ms, vs)]
     moves = sum(ev["after"] != ev["before"] for ev in events)
     prob = rng.beta(1+moves,1+len(events)-moves,draws)
+    gate = persistent_gate(events, draws, rng) if persistent else None
     n = np.zeros(draws,int)
     out = {}
     for t,(e,r,i) in enumerate(agenda(spec,horizon)[len(events):],len(events)+1):
@@ -190,7 +206,7 @@ def predict(spec, rows, horizon, sample, draws=2048, seed=81267):
         # Signed margins are proportional to differences of shares. Round-off is
         # immaterial except for true ties, which follow the stored list order.
         s = np.where(w[:,e] @ x >= -1e-12,1,-1)
-        act = rng.random(draws) < prob
+        act = gate[:,r] if persistent else rng.random(draws) < prob
         n += act
         dw, c[act,r], mu[act,r,e], v[act,r,e] = update(
             c[act,r], mu[act,r,e], v[act,r,e], w[act,r], x, s[act], p[act])
