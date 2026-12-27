@@ -1,5 +1,7 @@
 # Do Luna and the model update at different rates?
 
+**[Full-history rate estimate](../trust_rate/README.md).** The analysis below fits the first nine rounds and tests the next 48. Fitting a continuous rate to all 57 rounds instead gives a mean of 0.0020 and a one-sided 95% upper limit of 0.0059 under the original uniform population.
+
 **The same number of reports can produce very different amounts of trust learning.** The original projection gave each agent exactly the reports scheduled for Luna and used unit update rates. A slower common rate still predicts too few mixed groups. Allowing trust to change much more slowly than opinions improves predictions. The data through round 57 leave open whether trust changes slowly or stays fixed.
 
 This is an exploratory reanalysis of the [12 continued groups](../README.md). We knew their outcomes when we designed these checks. No additional LLM responses were collected. All parameter fits below use only rounds 0–9. The comparisons use the 1,728 subsequent reports and are temporal tests on the same participants.
