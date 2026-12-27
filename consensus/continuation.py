@@ -4,10 +4,9 @@ import fcntl
 import json
 import os
 from pathlib import Path
-import random
 import time
 
-from .triads import NAMES, load, local, parse, prompt
+from .triads import NAMES, balanced_rounds, load, local, parse, prompt
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT/"neutral/adjusted"
@@ -19,14 +18,7 @@ WINDOW = 18
 
 
 def extension(seed):
-    rng = random.Random(740000 + seed)
-    rounds = []
-    for start in range(0, EXTRA, 6):
-        plan = [[rng.choice([j for j in range(3) if j != r]) for _ in range(3)] for r in range(3)]
-        for t in range(6):
-            i = t%3
-            rounds.append([dict(issue=i, speaker=plan[r][i] if t<3 else 3-r-plan[r][i],
-                                shown=True) for r in range(3)])
+    rounds = balanced_rounds(seed,EXTRA)
     return dict(seed=seed, schedule_seed=740000+seed, start=FIRST, end=END, rounds=rounds)
 
 

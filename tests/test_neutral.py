@@ -117,7 +117,7 @@ def test_full_recovery_without_noise():
 
 def test_paired_source_symmetry_and_repeated_cue():
     from consensus.triads import prompt
-    d=design(12101,dict(offset=0.,equal=False,pilot=False,paired=True))
+    d=design(12101,dict(offset=0.,equal=False,pilot=False,paired=True,timing="legacy"))
     scores=np.array(d["assigned_mu"],float)
     np.testing.assert_allclose(np.nansum(scores,axis=1),0)
     for r in range(3):

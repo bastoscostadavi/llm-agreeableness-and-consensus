@@ -66,7 +66,7 @@ def panels(root):
         events.append(group)
     state=np.array(states)/100
     e,shown,s=np.moveaxis(np.array(events),-1,0)
-    ix=np.arange(9)
+    ix=np.arange(state.shape[1]-1)
     before=np.stack([state[:,t,:,t%3] for t in ix],1)
     after=np.stack([state[:,t+1,:,t%3] for t in ix],1)
     return dict(state=state,ties=np.array(ties),speaker=e,shown=shown.astype(bool),

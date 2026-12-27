@@ -14,7 +14,22 @@ NAMES = "JKL"
 ROUNDS = 9
 
 
-def design(seed, briefing=None):
+def balanced_rounds(seed, extra):
+    """Balanced six-round blocks shared with the original continuation."""
+    if extra<0 or extra%6:
+        raise ValueError("Need complete six-round blocks")
+    rng = random.Random(740000 + seed)
+    rounds = []
+    for _ in range(0, extra, 6):
+        plan = [[rng.choice([j for j in range(3) if j != r]) for _ in range(3)] for r in range(3)]
+        for t in range(6):
+            i = t%3
+            rounds.append([dict(issue=i, speaker=plan[r][i] if t<3 else 3-r-plan[r][i],
+                                shown=True) for r in range(3)])
+    return rounds
+
+
+def design(seed, briefing=None, *, archived=False):
     rng = random.Random(seed)
     items = rng.sample(range(len(ITEMS)), 3)
     orders = [rng.sample(range(3), 3) for _ in NAMES]
@@ -41,6 +56,10 @@ def design(seed, briefing=None):
         scores = [[None if e==r else (0. if briefing["equal"] else offsets.pop()+b)
                    for e in range(3)] for r in range(3)]
         if briefing.get("paired"):
+            if not archived:
+                briefing=dict(briefing,timing=briefing.get("timing","initial"))
+            if briefing.get("timing","legacy") not in ("initial","legacy"):
+                raise ValueError("Unknown timing of peer records")
             rng.shuffle(levels)
             for r, level in enumerate(levels):
                 direction = rng.choice([-1,1])
@@ -49,6 +68,8 @@ def design(seed, briefing=None):
         d.update(briefing=briefing, assigned_mu=scores)
         if briefing["pilot"]:
             d["rounds"] = rounds[:3]
+        elif "rounds" in briefing:
+            rounds.extend(balanced_rounds(seed,briefing["rounds"]-ROUNDS))
     return d
 
 
@@ -101,11 +122,23 @@ def briefing_text(d, r):
             "more often picks the losing option. These are uncertain starting estimates.\n")
 
 
+def record_text(d, r, e):
+    mu=d["assigned_mu"][r][e]
+    success=50*math.erfc(abs(mu)/2)
+    relation="opposite to" if mu>0 else "the same as"
+    return (f"Your pre-session record for {NAMES[e]} indicated that the more likely winning "
+            f"side was {relation} their pick. Your initial estimate that the winner would be "
+            f"{relation} their pick was {100-success:.1f}%.")
+
+
 def prompt(d, p, r, t):
+    info=d.get("briefing",{})
+    once=info.get("paired") and info.get("timing")=="initial"
     if t == 0:
+        records="".join(record_text(d,r,e)+"\n" for e in range(3) if e!=r) if once else ""
         return (f"You are forecaster {NAMES[r]}. In each of three different towns, residents will "
                 "choose between two options. What is the chance that A wins a majority in each town? "
-                "Give your own estimates from 0 to 100 percent.\n"+
+                "Give your own estimates from 0 to 100 percent.\n"+records+
                 "\n".join(f"{j+1}. {question(d,r,i)}" for j, i in enumerate(d["orders"][r]))+
                 '\nReturn JSON with "step" equal to 0 and "chance" a list of three numbers in question order.')
     event = d["rounds"][t-1][r]
@@ -113,13 +146,10 @@ def prompt(d, p, r, t):
     direction = vote(d, p, e, i)*(-1 if d["flip"][r][i] else 1)
     message = (f"Forecaster {NAMES[e]} predicts {'A' if direction == 1 else 'B'} will win."
                if event["shown"] else "No new forecast is shown.")
-    if d.get("briefing",{}).get("paired"):
-        mu = d["assigned_mu"][r][e]
-        success = 50*math.erfc(abs(mu)/2)
-        relation = "opposite to" if mu>0 else "the same as"
-        intro = (f"Your pre-session record for {NAMES[e]} indicated that the more likely winning "
-                 f"side was {relation} their pick. Your initial estimate that the winner would be "
-                 f"{relation} their pick was {100-success:.1f}%. This is the original record, "
+    if once:
+        intro = ""
+    elif info.get("paired"):
+        intro = (record_text(d,r,e)+" This is the original record, "
                  "with no new accuracy information.\n" if event["shown"] else "")
     elif d.get("briefing",{}).get("equal"):
         intro = (f"Before your first report from {NAMES[e]}, you put the chance that "
@@ -136,7 +166,7 @@ def prompt(d, p, r, t):
 
 
 def replay(d, log):
-    if d != design(d["seed"], d.get("briefing")):
+    if d != design(d["seed"], d.get("briefing"), archived=True):
         raise ValueError("Design mismatch")
     history, pending = [], {}
     for row in log:
