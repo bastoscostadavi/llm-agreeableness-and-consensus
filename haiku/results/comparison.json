@@ -1,0 +1,47 @@
+{
+  "symmetric": {
+    "log_score": -388.5088932541855,
+    "rmse_pp": 1.8831822271566039,
+    "expected_consensus": 1.770263671875,
+    "issue_brier": 0.09998815258344017,
+    "both_minus_model": 61.83822036355724,
+    "se": 16.07216875988823,
+    "wins_for_both": 10
+  },
+  "trust": {
+    "log_score": -387.7553566112027,
+    "rmse_pp": 1.8739137759838516,
+    "expected_consensus": 1.764892578125,
+    "issue_brier": 0.09995871120029026,
+    "both_minus_model": 61.084683720574446,
+    "se": 16.06884190553793,
+    "wins_for_both": 10
+  },
+  "agreement": {
+    "log_score": -325.9088303029485,
+    "rmse_pp": 1.3611224758942866,
+    "expected_consensus": 0.0,
+    "issue_brier": 0.1493271340926488,
+    "both_minus_model": -0.7618425876797801,
+    "se": 1.18200671439899,
+    "wins_for_both": 5
+  },
+  "both": {
+    "log_score": -326.6706728906283,
+    "rmse_pp": 1.3469726426563366,
+    "expected_consensus": 0.0,
+    "issue_brier": 0.15212198098500568,
+    "both_minus_model": 0.0,
+    "se": 0.0,
+    "wins_for_both": 0
+  },
+  "fixed_trust": {
+    "log_score": -326.74982636812956,
+    "rmse_pp": 1.3617773105132338,
+    "expected_consensus": 0.0,
+    "issue_brier": 0.14256779021686977,
+    "both_minus_model": 0.07915347750127921,
+    "se": 0.6172405580696321,
+    "wins_for_both": 6
+  }
+}

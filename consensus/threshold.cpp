@@ -13,7 +13,8 @@ static double pdf(double x) { return 0.39894228040143268*std::exp(-0.5*x*x); }
 
 extern "C" int sweep3(int n, int p, int nc, int nt, const double* x, const double* init,
                      const double* noise, const int* schedule, const double* configs,
-                     const int* times, double* results) {
+                     const int* times, double* results, int fields) {
+    if (fields!=3 && fields!=9) return 1;
     for(int j=0; j<nc; ++j) {
         std::vector<double> w(init,init+3*n), C(n*9,0.), mu(n*n), V(n*n,1.);
         for(int i=0;i<3*n;++i) C[3*i+i%3]=1.;
@@ -59,8 +60,35 @@ extern "C" int sweep3(int n, int p, int nc, int nt, const double* x, const doubl
                 unanimous=unanimous && (count==0 || count==n);
                 pair+=1.-2.*count*(n-count)/(n*(n-1));
             }
-            double* dst=results+(it*nc+j)*3;
+            double* dst=results+(it*nc+j)*fields;
             dst[0]=unanimous; dst[1]=two && !unanimous; dst[2]=pair/p;
+            if (fields==9) {
+                // Unordered off-diagonal pairs. Use the full vectors before projection.
+                double rho=0., trust=0., alignment=0., square=0.;
+                const double pairs=n*(n-1)/2.;
+                for(int i=0;i<n;++i) {
+                    const double* a=w.data()+3*i;
+                    for(int l=0;l<i;++l) {
+                        const double* b=w.data()+3*l;
+                        double norm=std::sqrt(dot(a,a)*dot(b,b));
+                        if(!(norm>0.)) return 1;
+                        double overlap=dot(a,b)/norm;
+                        int ab=i*n+l, ba=l*n+i;
+                        double eta=-.5*(std::erf(mu[ab]/std::sqrt(2*(1+V[ab])))
+                                       +std::erf(mu[ba]/std::sqrt(2*(1+V[ba]))));
+                        rho+=overlap;
+                        square+=overlap*overlap;
+                        trust+=eta;
+                        alignment+=overlap*eta;
+                    }
+                }
+                dst[3]=rho/pairs;
+                dst[4]=trust/pairs;
+                dst[5]=alignment/pairs;
+                dst[6]=square/pairs;
+                dst[7]=std::sqrt(std::max(0.,(1.+(n-1)*dst[3])/n));
+                dst[8]=dst[5]-dst[3]*dst[4];
+            }
         }
     }
     return 0;

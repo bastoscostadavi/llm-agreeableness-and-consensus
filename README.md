@@ -1,14 +1,16 @@
 # From LLM Agreeableness to Multi-Agent Consensus
 
-Can early opinion changes predict which groups will eventually agree? We use a [Bayesian model of opinions and trust](opinion_model.md) to study [twelve groups of three GPT-6 Luna agents](initial_trust/groups) making binary forecasts. Each agent sees peer votes and reports probabilities. We infer trust from those revisions.
+What distinguishes consensus from two polarized camps? Both can show strong alignment between whom agents trust and whom they agree with. We measure that alignment together with the overlap of opinion vectors, then use a [Bayesian model](opinion_model.md) to interpret matched binary forecasts from 12 [Luna](initial_trust/groups) and 12 [Haiku](haiku) triads.
 
 **[Read the ICML working draft](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Analysis, results and replication instructions](phase_fit/README.md) · [Forecast figure](phase_fit/results/forecast.pdf)
 
-![Consensus probability and simulated opinion and trust vectors in I. Polarization and II. Consensus.](phase_fit/results/phase.png)
+![Opinion overlap and opinion–trust alignment with Luna and Haiku fits, plus simulated opinion and trust profiles.](phase_fit/results/phase.png)
 
-**[Where Luna falls](phase_fit/results/placement.pdf).** With the uniform half-width fixed at one, the nine-round fit yields mean initial distrust −0.85 and agreeableness +0.89. This point lies in the consensus region for twelve simulated agents. The experimental groups are smaller and observed for much less time. Four of twelve triads were unanimous on all three questions at round nine.
+**[Where the populations fall](phase_fit/results/placement.pdf).** At fixed uniform half-width one and unit gains, the nine-round posterior means are $(a,\bar\mu_0)=(0.889,-0.849)$ for Luna and $(2.446,-0.857)$ for Haiku. Negative initial distrust means net trust. Haiku changed 57 of 288 visible ratings, always toward its peer. Its fit is sensitive to the prior bounds and how unchanged ratings are modeled. See the [sensitivity checks](haiku/RESULTS.md).
 
-**Predicting later votes.** Fitting rounds 1–3 of every group and generating all subsequent interactions predicts 4.17 groups in consensus. Fitting rounds 1–6 predicts 2.44. Under a stricter definition that excludes 50% answers, only three groups agree. A model with unchanging trust remains competitive. These retrospective results motivate testing new model populations with forecasts recorded in advance.
+**[Why measure collective order?](phase_fit/results/orders.pdf)** After 2,000 updates per agent in twelve-agent simulations, the symmetric model and Luna fit have similar opinion–trust overlap (0.958 and 0.973). Their mean opinion overlaps are 0.002 and 0.984. In the same simulations at the Haiku fit, alignment is already high (0.917) while 196 of 512 societies still lack consensus. All 196 reach it by 12,000 updates. These theoretical projections differ from the observed nine-round endpoints of four unanimous Luna groups and zero unanimous Haiku groups.
+
+**Predicting later Luna votes.** Fitting rounds 1–3 of every group and generating all subsequent interactions predicts 4.17 groups in consensus. Fitting rounds 1–6 predicts 2.44. Under a stricter definition that excludes 50% answers, only three groups agree. A model with unchanging trust remains competitive. These retrospective results motivate testing new model populations with forecasts recorded in advance.
 
 ## Earlier experiments
 

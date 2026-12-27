@@ -2,7 +2,7 @@
 
 [Working draft](main.pdf) · [Source](main.tex) · [Analysis and reproduction](../phase_fit/README.md)
 
-The introduction points to Figure 1, which pairs the 12-agent phase map with simulated opinion and trust vectors from two 48-agent societies. A separate [placement plot](../phase_fit/results/placement.pdf) shows the nine-round Luna fit and its 95% credible region. Figure 2 tests predictions made using only the first three or six rounds. Appendix C documents the sensitivity to 50% answers.
+The seven main sections occupy eight pages. References begin on page nine. Figure 1 places both nine-round fits on the order-parameter map, next to simulated opinion and trust profiles. Figure 2 shows sample prompts and Figure 3 tests Luna forecasts. Appendix E covers Haiku sensitivity and the forecast to round 57. Appendix F compares three measures of collective order.
 
 To build from the repository root with LaTeX, BibTeX and latexmk, run
 
@@ -11,6 +11,6 @@ cd paper
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The ICML 2027 style files and both vector figures ([phase.pdf](../phase_fit/results/phase.pdf) and [forecast.pdf](../phase_fit/results/forecast.pdf)) are included. Building the manuscript requires no simulation runs.
+The ICML 2027 style files and all three plots ([phase.pdf](../phase_fit/results/phase.pdf), [forecast.pdf](../phase_fit/results/forecast.pdf) and [orders.pdf](../phase_fit/results/orders.pdf)) are included. Building the manuscript requires no simulations.
 
-This anonymous working draft covers one model population. Before extending the tables to more models, save each population's forecasts at rounds three and six, keep the tie rule explicit and report both endpoint definitions. The current Luna backtest was designed after the outcomes were known.
+The Luna and Haiku round-three and round-six forecasts are retrospective. The [Haiku round-57 forecasts](../haiku/RESULTS.md) were saved without consulting extension responses. Future replications should save forecasts before collecting later responses, keep the tie convention explicit and report both endpoint definitions.
