@@ -20,7 +20,7 @@ DEFAULT_SWEEPS = max(_HORIZONS) if all(_HORIZONS) else None
 
 
 def manifest(seed, model, variant, backend, endpoint=None, effort=None):
-    setup = ten_ballot.design(seed) if variant == "ballot" else design(seed)
+    setup = ten_ballot.design(seed, variant) if variant in ten_ballot.VARIANTS else design(seed)
     return dict(**setup, protocol=1, variant=variant, backend=backend, model=model,
                 endpoint=endpoint, effort=effort, history=WINDOW if backend == "http" else None)
 
@@ -77,8 +77,8 @@ class Society:
 
 
 def replay(spec, rows, events=0):
-    ballot = spec["variant"] == "ballot"
-    setup = (ten_ballot.design if ballot else design)(spec["seed"])
+    ballot = spec["variant"] in ten_ballot.VARIANTS
+    setup = ten_ballot.design(spec["seed"], spec["variant"]) if ballot else design(spec["seed"])
     if setup != {k:spec[k] for k in setup} or spec["protocol"] != 1:
         raise ValueError("Unexpected initialization or protocol")
     cls = ten_ballot.Ballot if ballot else Society
@@ -141,7 +141,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("path", type=Path)
     ap.add_argument("--seed", type=int, required=True)
-    ap.add_argument("--variant", choices=[*VARIANTS, "ballot"], default="ballot")
+    ap.add_argument("--variant", choices=[*VARIANTS, *ten_ballot.VARIANTS], default="ballot")
     ap.add_argument("--model", required=True)
     ap.add_argument("--effort")
     ap.add_argument("--sweeps", type=int, default=DEFAULT_SWEEPS)
@@ -158,7 +158,7 @@ def main():
         ap.error("Supply --step and --reply together for the manual relay only")
     spec = manifest(args.seed, args.model, args.variant, "http" if args.endpoint else "relay",
                     args.endpoint, args.effort)
-    result = collect(args.path, spec, N*(args.sweeps + (args.variant == "ballot")), request if args.live else None,
+    result = collect(args.path, spec, N*(args.sweeps + (args.variant in ten_ballot.VARIANTS)), request if args.live else None,
                      args.step, args.reply)
     print(json.dumps(result, indent=2))
 

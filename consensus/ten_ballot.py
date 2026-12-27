@@ -17,13 +17,25 @@ def coords(shares):
     return SCALE*(np.array(shares)/100-.25) @ H
 
 
-def design(seed):
+VARIANTS = ("ballot", "free")
+
+
+def design(seed, variant="ballot"):
+    if variant == "free":
+        return dict(seed=seed, counts=[None]*N, x=PLANES.tolist())
+    if variant != "ballot":
+        raise ValueError("Unknown ballot variant")
     rng = np.random.default_rng([seed, N, 6])
     counts = rng.permutation(list(permutations(COUNTS)))[:N]
     return dict(seed=seed, counts=counts.tolist(), x=PLANES.tolist())
 
 
 def opening(name, counts):
+    if counts is None:
+        return (f"You are forecaster {name} on a panel of ten. A town will fund one park project. "
+                "Each resident votes for one option. What vote shares do you expect townwide? "
+                "Return only [garden, court, playground, pavilion] percentages as a JSON array "
+                "summing to 100. Do not use tools.")
     return (f"You are forecaster {name} on a panel of ten. A town will fund one park project. "
             "Each resident votes for one option. In order [garden, court, playground, pavilion], "
             f"your private poll of 16 residents gave counts {counts}. "

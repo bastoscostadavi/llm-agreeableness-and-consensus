@@ -206,7 +206,7 @@ def ballot_report(path, out):
     out.mkdir(parents=True, exist_ok=True)
     spec, rows = read(path)
     replay(spec, rows)
-    if spec["variant"] != "ballot" or len(rows) < N:
+    if spec["variant"] not in ten_ballot.VARIANTS or len(rows) < N:
         raise ValueError("Expected a ballot with all openings")
     opening = [r["after"] for r in rows[:N]]
     w = list(opening)
